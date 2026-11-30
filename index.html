@@ -79,21 +79,8 @@ body{
     0%{height:5px;}
     100%{height:22px;}
 }
-@keyframes avatarHoloFloat{
-    0%,100%{transform:translateY(0px);}
-    50%{transform:translateY(-4px);}
-}
-@keyframes avatarSpeakPulse{
-    0%,100%{filter:drop-shadow(0 0 10px rgba(212,175,55,0.45));transform:scale(1);}
-    50%{filter:drop-shadow(0 0 22px rgba(245,214,156,0.9));transform:scale(1.03);}
-}
-@keyframes holoLineSweep{
-    0%{transform:translateY(-100%);opacity:0;}
-    30%{opacity:0.45;}
-    70%{opacity:0.45;}
-    100%{transform:translateY(220%);opacity:0;}
-}
 
+/* نافذة الشاشة التفاعلية المنبثقة (Floating Screen Modal) */
 .screen-modal-box{
     width:100%;max-width:390px;
     background:linear-gradient(165deg,rgba(18,18,22,0.97) 0%,rgba(7,7,9,0.99) 100%);
@@ -254,6 +241,7 @@ body{
     animation:zeroGravityFloatSlow 3.9s ease-in-out infinite;
 }
 
+/* صف الأيقونات الموحّد (4 أيقونات: الكل - الشاشة - المستشار - السلة) */
 .holo-categories-row{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;justify-items:center;padding:4px 8px;width:100%;gap:4px;}
 .cat-holo-unit{width:100%;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;cursor:pointer;user-select:none;transition:transform 0.2s ease;}
 .cat-holo-unit:active{transform:scale(0.92);}
@@ -344,68 +332,8 @@ body{
 .store-footer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.22);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#94a3b8;}
 .admin-lock-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);padding:5px 12px;border-radius:14px;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.6);animation:zeroGravityFloatSlow 4s ease-in-out infinite;}
 
-/* شخصية المستشار الهولوغرافية الذهبية المضيئة */
-.holo-stylist-stage{
-    position:relative;
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    background:radial-gradient(circle at 30% 45%, rgba(212,175,55,0.18) 0%, rgba(10,10,13,0.95) 75%);
-    border:1px solid rgba(212,175,55,0.45);
-    border-radius:18px;padding:10px 12px;margin-bottom:10px;overflow:hidden;
-}
-.holo-stylist-stage::before{
-    content:'';position:absolute;left:0;right:0;height:2px;
-    background:linear-gradient(90deg, transparent, rgba(245,214,156,0.75), transparent);
-    animation:holoLineSweep 3.4s linear infinite;pointer-events:none;z-index:2;
-}
-.stylist-avatar-wrap{
-    position:relative;width:82px;height:96px;flex-shrink:0;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    animation:avatarHoloFloat 3.6s ease-in-out infinite;
-}
-.stylist-avatar-svg{
-    width:78px;height:86px;
-    filter:drop-shadow(0 0 10px rgba(212,175,55,0.45));
-    transition:filter 0.25s ease, transform 0.25s ease;
-}
-.holo-stylist-stage.speaking .stylist-avatar-svg{
-    animation:avatarSpeakPulse 0.75s ease-in-out infinite;
-}
-.stylist-holo-base{
-    width:58px;height:7px;border-radius:50%;margin-top:-2px;
-    background:radial-gradient(ellipse at center, rgba(245,214,156,0.95) 0%, rgba(212,175,55,0.35) 65%, transparent 85%);
-    box-shadow:0 0 12px rgba(212,175,55,0.7);
-}
-.stylist-hud-col{
-    flex:1;display:flex;flex-direction:column;gap:6px;text-align:start;z-index:3;
-}
-.stylist-badge-row{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;
-}
-.stylist-name-tag{
-    font-size:11.5px;font-weight:900;color:var(--gold-light);
-    display:flex;align-items:center;gap:5px;
-}
-.stylist-status-pill{
-    font-family:'Orbitron',sans-serif!important;font-size:7.5px;font-weight:800;
-    color:#f5d69c;background:rgba(212,175,55,0.14);border:1px solid rgba(212,175,55,0.4);
-    padding:2px 7px;border-radius:999px;
-}
-.stylist-specs-mini{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
-}
-.stylist-spec-card{
-    background:rgba(7,7,9,0.82);border:1px solid rgba(212,175,55,0.32);
-    border-radius:10px;padding:5px 4px;text-align:center;
-}
-.stylist-spec-k{
-    font-family:'Orbitron',sans-serif!important;font-size:7px;color:#cbd5e1;display:block;
-}
-.stylist-spec-v{
-    font-size:9.5px;font-weight:800;color:var(--gold-light);display:block;margin-top:1px;
-}
-
-.voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
-.v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
+.voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:24px;margin-bottom:8px;}
+.v-bar{width:3.5px;height:6px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
 .voice-wave-bar-wrap.speaking .v-bar{animation:voiceEqualizer 0.55s ease-in-out infinite alternate;}
 .voice-wave-bar-wrap.speaking .v-bar:nth-child(2){animation-delay:0.1s;background:var(--gold-light);}
 .voice-wave-bar-wrap.speaking .v-bar:nth-child(3){animation-delay:0.2s;}
@@ -478,7 +406,7 @@ body{
 .primary-holo-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(212,175,55,0.25);}
 .cyan-holo-btn{width:100%;background:linear-gradient(135deg,#D4AF37,#8a661a);color:#070709;border:none;border-radius:14px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
 
-.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:110px;max-height:185px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:12px;min-height:125px;max-height:205px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
 .ai-msg-bubble{background:rgba(18,18,22,0.94);border:1px solid rgba(212,175,55,0.35);border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;color:#f1f5f9;line-height:1.6;}
 .ai-user-bubble{align-self:flex-end;background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.5);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:11px;color:var(--gold-light);font-weight:700;}
 .ai-quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
@@ -557,6 +485,7 @@ body{
 
     <!-- صف الأيقونات الموحد (4 أيقونات: الكل - الشاشة - المستشار - السلة) -->
     <nav class="holo-categories-row" id="categoriesRow">
+        <!-- 1. الكل -->
         <div class="cat-holo-unit gold-t active" data-cat="all" onclick="selectCategory('all',this)">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -566,6 +495,7 @@ body{
             <span class="cat-tag" id="catAll">الكل</span>
         </div>
 
+        <!-- 2. الشاشة (النافذة العائمة التفاعلية) -->
         <div class="cat-holo-unit cyan-t" onclick="openHoloScreenModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -575,6 +505,7 @@ body{
             <span class="cat-tag" id="catScreen">الشاشة</span>
         </div>
 
+        <!-- 3. المستشار -->
         <div class="cat-holo-unit cyan-t" onclick="openAiAssistantModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -585,6 +516,7 @@ body{
             <span class="cat-tag" id="catAdvisor">المستشار</span>
         </div>
 
+        <!-- 4. السلة -->
         <div class="cat-holo-unit gold-t" onclick="openCartModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -617,7 +549,7 @@ body{
     <footer class="store-footer"><span>EZWA © NAMER-IO • الرياض</span><button type="button" class="admin-lock-btn" onclick="openPinModal()">⚙️ إدارة المتجر 🔒</button></footer>
 </div>
 
-<!-- نافذة الشاشة التفاعلية المنبثقة -->
+<!-- نافذة الشاشة التفاعلية المنبثقة (تفتح عند الضغط على أيقونة الشاشة) -->
 <div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
     <div class="screen-modal-box" id="ezwaHoloStage" onclick="event.stopPropagation()">
         <div class="screen-top-controls">
@@ -661,64 +593,8 @@ body{
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<!-- نافذة مستشار عزوة الصوتي بالشخصية الهولوغرافية الذهبية -->
-<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()">
-    <div class="holo-projected-box ai-theme" onclick="event.stopPropagation()">
-        <div class="modal-top">
-            <h3>◈ مستشار عِزوة الافتراضي</h3>
-            <button type="button" class="close-x" onclick="closeAiModal()">×</button>
-        </div>
-
-        <div class="holo-stylist-stage" id="holoStylistStage">
-            <div class="stylist-avatar-wrap">
-                <svg class="stylist-avatar-svg" viewBox="0 0 110 124" fill="none">
-                    <defs>
-                        <linearGradient id="goldHoloGrad" x1="20" y1="10" x2="90" y2="115" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#fff0c2"/>
-                            <stop offset="50%" stop-color="#D4AF37"/>
-                            <stop offset="100%" stop-color="#8f6a1c"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- هالة رأس المستشار -->
-                    <circle cx="55" cy="30" r="16" fill="rgba(212,175,55,0.14)" stroke="url(#goldHoloGrad)" stroke-width="1.6"/>
-                    <!-- ملامح الوجه والشعر بأسلوب ستريت وير عصري -->
-                    <path d="M41 27C42 18 48 14 55 14C63 14 69 19 69 28C66 23 61 21 55 21C49 21 44 23 41 27Z" fill="url(#goldHoloGrad)" fill-opacity="0.75"/>
-                    <path d="M43 29C43 37 48 42 55 42C62 42 67 37 67 29" stroke="url(#goldHoloGrad)" stroke-width="1.5" fill="rgba(212,175,55,0.08)"/>
-                    <circle cx="50" cy="30" r="1.4" fill="#fff0c2"/>
-                    <circle cx="60" cy="30" r="1.4" fill="#fff0c2"/>
-                    <path d="M51 36.5C53.5 38 56.5 38 59 36.5" stroke="#fff0c2" stroke-width="1.4" stroke-linecap="round"/>
-                    <!-- جذع وكتفا المستشار (جاكت/تيشيرت بوكسي مضيء) -->
-                    <path d="M27 64L38 49L47 52L55 61L63 52L72 49L83 64L76 77L71 71V106H39V71L34 77L27 64Z" fill="rgba(212,175,55,0.16)" stroke="url(#goldHoloGrad)" stroke-width="1.7" stroke-linejoin="round"/>
-                    <!-- إشارة اليد نحو مواصفات القطعة -->
-                    <path d="M77 67L93 58L97 62L81 73" stroke="#fff0c2" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="96" cy="59" r="3" fill="rgba(245,214,156,0.35)" stroke="#fff0c2" stroke-width="1.2"/>
-                    <!-- خطوط هولوغرافية أفقية -->
-                    <line x1="32" y1="68" x2="78" y2="68" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-                    <line x1="36" y1="84" x2="74" y2="84" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-                </svg>
-                <div class="stylist-holo-base"></div>
-            </div>
-
-            <div class="stylist-hud-col">
-                <div class="stylist-badge-row">
-                    <span class="stylist-name-tag"><span>◈</span><span>خبير أزياء عِزوة</span></span>
-                    <span class="stylist-status-pill">HOLO LIVE</span>
-                </div>
-                <div class="stylist-specs-mini">
-                    <div class="stylist-spec-card"><span class="stylist-spec-k">FIT</span><span class="stylist-spec-v">بوكس فيت</span></div>
-                    <div class="stylist-spec-card"><span class="stylist-spec-k">FABRIC</span><span class="stylist-spec-v">قطن 100%</span></div>
-                    <div class="stylist-spec-card"><span class="stylist-spec-k">NFC</span><span class="stylist-spec-v">السدو السفلي</span></div>
-                </div>
-                <div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div>
-            </div>
-        </div>
-
-        <div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div>
-        <div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div>
-        <div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div>
-        <div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div>
-    </div>
-</div>
+<!-- نافذة مستشار عزوة الصوتي -->
+<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>🎙️ مستشار عِزوة الصوتي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div><div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div><div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div><div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div><div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
 <!-- نافذة تفاصيل المنتج -->
 <div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="detail-visual" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
@@ -786,6 +662,7 @@ function formatNationalAddress(city, postal, street) {
     return parts.length ? parts.join(' — ') : '-';
 }
 
+/* تحكم نافذة الشاشة التفاعلية المنبثقة */
 const screenModal = document.getElementById('holoScreenModal');
 const entranceStage = document.getElementById('ezwaHoloStage');
 const entranceVideo = document.getElementById('ezwaEntranceVideo');
@@ -1019,28 +896,22 @@ let selectedCardVariantIdx = {}, currentLang = 'ar', currentCat = 'all', cart = 
 let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', activeModalQty = 1;
 let activeZoomProdId = null, activeZoomVarIdx = 0, isVoiceMuted = false;
 
-function setStylistSpeakingState(speaking) {
-    const waveEl = document.getElementById('voiceWaveBars');
-    const stageEl = document.getElementById('holoStylistStage');
-    if (waveEl) waveEl.classList.toggle('speaking', speaking);
-    if (stageEl) stageEl.classList.toggle('speaking', speaking);
-}
-
 function speakAiVoice(plainText) {
     if (isVoiceMuted || !('speechSynthesis' in window)) return;
     try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plainText);
         utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US'; utter.rate = 0.98; utter.pitch = 1.02;
-        utter.onstart = () => setStylistSpeakingState(true);
-        utter.onend = () => setStylistSpeakingState(false);
-        utter.onerror = () => setStylistSpeakingState(false);
+        const waveEl = document.getElementById('voiceWaveBars');
+        utter.onstart = () => { if (waveEl) waveEl.classList.add('speaking'); };
+        utter.onend = () => { if (waveEl) waveEl.classList.remove('speaking'); };
+        utter.onerror = () => { if (waveEl) waveEl.classList.remove('speaking'); };
         window.speechSynthesis.speak(utter);
     } catch (e) {}
 }
 
 function stopAiVoice() {
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setStylistSpeakingState(false); } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); const waveEl = document.getElementById('voiceWaveBars'); if (waveEl) waveEl.classList.remove('speaking'); } catch (e) {}
 }
 
 function toggleVoiceMute() {
@@ -1056,9 +927,9 @@ function startVoiceRecognition() {
     stopAiVoice();
     const rec = new SpeechRec(); rec.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
     const btn = document.getElementById('micSpeakBtn'), lbl = document.getElementById('micBtnLabel');
-    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; setStylistSpeakingState(true); };
+    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; };
     rec.onresult = (event) => handleSpokenQuery(event.results[0][0].transcript);
-    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; setStylistSpeakingState(false); };
+    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; };
     rec.start();
 }
 
@@ -1133,7 +1004,7 @@ function selectCategory(cat, el) {
 }
 
 function openReturnPolicyModal() { document.getElementById('returnPolicyModal').classList.add('active'); }
-function openAiAssistantModal() { document.getElementById('aiModal').classList.add('active'); speakAiVoice('حياك الله في عِزوة، أنا مستشارك الافتراضي.'); }
+function openAiAssistantModal() { document.getElementById('aiModal').classList.add('active'); speakAiVoice('حياك الله في عِزوة، أنا مستشارك الصوتي.'); }
 function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
 function toggleSizeCalc() { document.getElementById('sizeCalcBox').classList.toggle('active'); }
 function appendAiChat(userTxt, botHtml) { const f = document.getElementById('aiChatFeed'); f.innerHTML += `<div class="ai-user-bubble">${userTxt}</div><div class="ai-msg-bubble">${botHtml}</div>`; f.scrollTop = f.scrollHeight; }
@@ -1153,7 +1024,7 @@ function applyRecommendedSize(size) { activeModalSize = size; closeAiModal(); if
 
 function askAiTopic(topic, customUserText) {
     if (topic === 'nfc') {
-        const r = 'كل قطعة مزوّدة بشريحة NFC في السدو السفلي لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
+        const r = 'كل قطعة مزوّدة بشريحة NFC مشفّرة لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
         appendAiChat(customUserText || 'ميزة NFC', r); speakAiVoice(r);
     } else if (topic === 'frame') {
         const r = 'تغليف البرواز المبتكر بديل فاخر للإهداء، ويُغسل التيشيرت مقلوباً بماء بارد.';
