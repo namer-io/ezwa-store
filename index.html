@@ -745,7 +745,7 @@ let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
 let holoVoiceFinished = false;
 
-const HOLO_WELCOME_PHRASE = 'حياك الله في عِزوة، أزياء رجالية فاخرة مدمجة بتقنية إن إف سي في السدو السفلي.';
+const HOLO_WELCOME_PHRASE = 'حياك الله في عِزوة.';
 
 function speakHoloWelcome(forceReplay = false) {
     if (!('speechSynthesis' in window)) return;
@@ -760,7 +760,7 @@ function speakHoloWelcome(forceReplay = false) {
 
         const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
         utter.lang = 'ar-SA';
-        utter.rate = 0.95;
+        utter.rate = 1.0;
         utter.pitch = 1.0;
 
         utter.onstart = () => {
@@ -802,7 +802,7 @@ function applyCustomHoloAvatar(e) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => speakHoloWelcome(false), 250);
+    setTimeout(() => speakHoloWelcome(false), 200);
 
     const onFirstInteraction = () => {
         if (!holoVoiceStarted && !holoVoiceFinished) {
@@ -811,7 +811,7 @@ window.addEventListener('DOMContentLoaded', () => {
     };
     document.addEventListener('pointerdown', onFirstInteraction, { once: true });
 
-    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 6500);
+    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 4500);
 });
 
 let uploadedReceiptName = '';
