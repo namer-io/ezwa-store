@@ -91,6 +91,10 @@ body.gate-locked #quantum-canvas{
     from{transform:rotate(0deg);}
     to{transform:rotate(360deg);}
 }
+@keyframes holoRiseUp{
+    0%{opacity:0;clip-path:inset(100% 0% 0% 0%);transform:translateY(18px);}
+    100%{opacity:1;clip-path:inset(0% 0% 0% 0%);transform:translateY(0px);}
+}
 
 .screen-modal-box{
     width:100%;max-width:390px;
@@ -468,13 +472,13 @@ body.gate-locked #quantum-canvas{
     .no-print { display: none !important; }
 }
 
-/* بوابة الإشارة الغامضة + الختم التفاعلي لفك الرمز */
+/* بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي */
 .signal-gate-overlay{
     position:fixed;inset:0;z-index:99999;
     background-color:#000000;
-    background-image:radial-gradient(circle at 50% 45%, rgba(212,175,55,0.08) 0%, #000000 66%);
+    background-image:radial-gradient(circle at 50% 42%, rgba(212,175,55,0.11) 0%, #000000 66%);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:24px;
+    text-align:center;padding:20px;
     transition:opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
 }
 .signal-gate-overlay.unlocked{
@@ -485,20 +489,26 @@ body.gate-locked #quantum-canvas{
     background:#0c0c10;border:1px solid rgba(212,175,55,0.35);
     color:#94a3b8;padding:5px 12px;border-radius:999px;font-size:10.5px;cursor:pointer;
 }
-.signal-sigil-wrap{
-    width:110px;height:110px;border-radius:50%;
-    border:1.5px solid rgba(212,175,55,0.55);
-    background:radial-gradient(circle, rgba(212,175,55,0.16), #000000);
-    box-shadow:0 0 38px rgba(212,175,55,0.28);
-    display:flex;align-items:center;justify-content:center;padding:15px;
-    opacity:0;transform:scale(0.85);
-    transition:opacity 1s ease, transform 1s ease;
-    animation:zeroGravityFloat 3.8s ease-in-out infinite;
+.holo-man-wrap{
+    width:136px;height:156px;
+    border-radius:26px;
+    border:1.5px solid rgba(212,175,55,0.62);
+    background:linear-gradient(180deg, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.22) 100%);
+    box-shadow:0 0 38px rgba(212,175,55,0.26), inset 0 -14px 24px rgba(212,175,55,0.16);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    opacity:0;
 }
-.signal-sigil-wrap.visible{opacity:1;transform:scale(1);}
-.signal-sigil-wrap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;}
+.holo-man-wrap.rising{
+    animation:holoRiseUp 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.holo-man-svg{width:118px;height:142px;}
+.holo-man-scan{
+    position:absolute;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent, rgba(245,214,156,0.85), transparent);
+    animation:holoScanMove 3.2s ease-in-out infinite;pointer-events:none;
+}
 .signal-quote{
-    margin-top:20px;font-family:'Readex Pro',sans-serif!important;
+    margin-top:16px;font-family:'Readex Pro',sans-serif!important;
     font-size:16.5px;font-weight:700;color:var(--gold-light);line-height:1.6;
     max-width:340px;opacity:0;transform:translateY(10px);
     transition:opacity 1s ease, transform 1s ease;
@@ -511,7 +521,7 @@ body.gate-locked #quantum-canvas{
 .signal-sub.visible{opacity:1;}
 .signal-bar-track{
     width:180px;height:2.5px;background:rgba(255,255,255,0.08);
-    border-radius:4px;overflow:hidden;margin:18px auto 22px auto;
+    border-radius:4px;overflow:hidden;margin:16px auto 18px auto;
 }
 .signal-bar-fill{
     width:0%;height:100%;
@@ -520,7 +530,7 @@ body.gate-locked #quantum-canvas{
 }
 
 .decode-seal-box{
-    display:flex;flex-direction:column;align-items:center;gap:10px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
     opacity:0;transform:translateY(14px);pointer-events:none;
     transition:opacity 0.75s ease, transform 0.75s ease;
 }
@@ -528,7 +538,7 @@ body.gate-locked #quantum-canvas{
     opacity:1;transform:translateY(0);pointer-events:auto;
 }
 .decode-seal-btn{
-    width:138px;height:138px;border-radius:50%;
+    width:130px;height:130px;border-radius:50%;
     background:radial-gradient(circle, rgba(212,175,55,0.18) 0%, #050507 72%);
     border:1.8px solid var(--gold-primary);
     box-shadow:0 0 32px rgba(212,175,55,0.32), inset 0 0 18px rgba(212,175,55,0.18);
@@ -549,18 +559,38 @@ body.gate-locked #quantum-canvas{
 .decode-seal-label{font-size:11px;font-weight:800;color:#ffffff;z-index:2;}
 .decode-seal-pct{
     font-family:'Orbitron',sans-serif!important;
-    font-size:18px;font-weight:900;color:var(--gold-light);z-index:2;
+    font-size:17px;font-weight:900;color:var(--gold-light);z-index:2;
 }
 .decode-hint-txt{font-size:10.5px;color:#94a3b8;}
 </style>
 </head>
 <body class="gate-locked">
-<!-- بوابة الإشارة الغامضة + الختم التفاعلي -->
+<!-- بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي -->
 <div class="signal-gate-overlay" id="ezwaSignalGate">
     <button type="button" class="signal-skip-top" onclick="unlockEzwaStore()">تخطي الإشارة ↷</button>
-    <div class="signal-sigil-wrap" id="sigGateLogo">
-        <img src="ezwa-logo.png" alt="عِزوة" onerror="this.outerHTML='<span style=\'font-size:24px;font-weight:900;color:#D4AF37;\'>عِـزوة</span>'">
+
+    <div class="holo-man-wrap" id="holoManWrap">
+        <div class="holo-man-scan"></div>
+        <svg viewBox="0 0 120 145" fill="none" class="holo-man-svg">
+            <!-- هالة هولوجرامية خلف الشاب -->
+            <ellipse cx="60" cy="134" rx="34" ry="6" fill="rgba(212,175,55,0.28)" stroke="#D4AF37" stroke-width="1.2"/>
+            <!-- الرأس والشعر -->
+            <circle cx="60" cy="34" r="15" fill="rgba(212,175,55,0.14)" stroke="#f5d69c" stroke-width="1.8"/>
+            <path d="M45 30C47 20 73 20 75 30C71 26 49 26 45 30Z" fill="#D4AF37" opacity="0.75"/>
+            <!-- العيون -->
+            <circle cx="55" cy="34" r="1.5" fill="#f5d69c"/>
+            <circle cx="65" cy="34" r="1.5" fill="#f5d69c"/>
+            <!-- الرقبة والكتفان (تيشيرت بوكس فيت ذهبي) -->
+            <path d="M55 49V55M65 49V55" stroke="#f5d69c" stroke-width="1.8"/>
+            <path d="M32 62L48 55H72L88 62L96 84L82 90L76 74V112H44V74L38 90L24 84L32 62Z" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- الأرجل -->
+            <path d="M48 112L45 132M72 112L75 132" stroke="#f5d69c" stroke-width="2" stroke-linecap="round"/>
+            <!-- خطوط مسح هولوجرامية -->
+            <line x1="22" y1="68" x2="98" y2="68" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="26" y1="96" x2="94" y2="96" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
     </div>
+
     <div class="signal-quote" id="sigGateQuote">«ليس كل من رأى عزوة… استطاع امتلاكها.»</div>
     <div class="signal-sub" id="sigGateSub">لا تبحث عن عزوة… دع عزوة تجدك</div>
     <div class="signal-bar-track"><div class="signal-bar-fill" id="sigGateBar"></div></div>
@@ -570,7 +600,7 @@ body.gate-locked #quantum-canvas{
             <span class="decode-seal-label">المس لفك الرمز</span>
             <span class="decode-seal-pct" id="decodeSealPct">0%</span>
         </button>
-        <span class="decode-hint-txt">اضغط على الختم لكشف عالم عِزوة</span>
+        <span class="decode-hint-txt">المس الشاشة للاستماع والضغط على الختم للدخول</span>
     </div>
 </div>
 
@@ -1354,7 +1384,7 @@ function animateParticles() {
 }
 animateParticles();
 
-// تشغيل بوابة الإشارة الغامضة + الختم التفاعلي لفك الرمز
+// بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي لفك الرمز
 (function initSignalGate() {
     const gate = document.getElementById('ezwaSignalGate');
     if (!gate) { document.body.classList.remove('gate-locked'); return; }
@@ -1364,7 +1394,7 @@ animateParticles();
         return;
     }
 
-    const logo = document.getElementById('sigGateLogo');
+    const holoMan = document.getElementById('holoManWrap');
     const quote = document.getElementById('sigGateQuote');
     const sub = document.getElementById('sigGateSub');
     const bar = document.getElementById('sigGateBar');
@@ -1372,7 +1402,24 @@ animateParticles();
     const sealBtn = document.getElementById('decodeSealBtn');
     const sealPct = document.getElementById('decodeSealPct');
 
+    const spokenPhrase = 'ليس كل من رأى عزوة… استطاع امتلاكها.';
+    let hasSpokenPhrase = false;
+
+    function speakGatePhrase() {
+        if (hasSpokenPhrase || !('speechSynthesis' in window)) return;
+        try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(spokenPhrase);
+            utter.lang = 'ar-SA';
+            utter.rate = 0.94;
+            utter.pitch = 0.96;
+            utter.onstart = () => { hasSpokenPhrase = true; };
+            window.speechSynthesis.speak(utter);
+        } catch (e) {}
+    }
+
     function playFootstepPulse() {
+        speakGatePhrase();
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
@@ -1391,6 +1438,7 @@ animateParticles();
             });
         } catch (e) {}
     }
+
     gate.addEventListener('pointerdown', playFootstepPulse, { once: true });
 
     let ms = 0;
@@ -1398,16 +1446,20 @@ animateParticles();
     const timer = setInterval(() => {
         ms += 100;
         if (bar) bar.style.width = Math.min((ms / totalMs) * 100, 100) + '%';
-        if (ms >= 1000 && logo) logo.classList.add('visible');
-        if (ms >= 2400 && quote) quote.classList.add('visible');
-        if (ms >= 3800 && sub) sub.classList.add('visible');
-        if (ms >= 5000 && sealBox) sealBox.classList.add('visible');
+        if (ms >= 800 && holoMan) holoMan.classList.add('rising');
+        if (ms >= 2200 && quote) {
+            quote.classList.add('visible');
+            speakGatePhrase();
+        }
+        if (ms >= 3600 && sub) sub.classList.add('visible');
+        if (ms >= 4800 && sealBox) sealBox.classList.add('visible');
         if (ms >= totalMs) clearInterval(timer);
     }, 100);
 
     let decodingActive = false;
     if (sealBtn) {
         sealBtn.addEventListener('click', () => {
+            speakGatePhrase();
             if (decodingActive) return;
             decodingActive = true;
             let pct = 0;
@@ -1424,6 +1476,7 @@ animateParticles();
 })();
 
 function unlockEzwaStore() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     const gate = document.getElementById('ezwaSignalGate');
     document.body.classList.remove('gate-locked');
     if (!gate) return;
