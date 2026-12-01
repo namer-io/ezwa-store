@@ -80,6 +80,7 @@ body{
     100%{height:22px;}
 }
 
+/* نافذة الشاشة التفاعلية المنبثقة (Floating Screen Modal) */
 .screen-modal-box{
     width:100%;max-width:390px;
     background:linear-gradient(165deg,rgba(18,18,22,0.97) 0%,rgba(7,7,9,0.99) 100%);
@@ -240,6 +241,7 @@ body{
     animation:zeroGravityFloatSlow 3.9s ease-in-out infinite;
 }
 
+/* صف الأيقونات الموحّد (4 أيقونات: الكل - الشاشة - المستشار - السلة) */
 .holo-categories-row{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;justify-items:center;padding:4px 8px;width:100%;gap:4px;}
 .cat-holo-unit{width:100%;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;cursor:pointer;user-select:none;transition:transform 0.2s ease;}
 .cat-holo-unit:active{transform:scale(0.92);}
@@ -270,10 +272,9 @@ body{
 
 .holo-products-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 4px;padding:18px 0 24px 0;width:100%;}
 .product-holo-stage{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding-top:26px;user-select:none;}
-.product-top-hud{position:absolute;top:0;left:6px;right:6px;display:flex;align-items:center;justify-content:space-between;gap:4px;z-index:8;}
-.nfc-cert-demo-btn{background:rgba(14,14,18,0.94);border:1px solid rgba(212,175,55,0.62);color:var(--gold-light);font-size:8.2px;font-weight:800;padding:3px 7px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.6);cursor:pointer;transition:all 0.2s;white-space:nowrap;}
-.nfc-cert-demo-btn:hover{border-color:var(--gold-light);color:#fff;background:rgba(212,175,55,0.18);}
-.zoom-micro-btn{background:rgba(14,14,18,0.92);border:1px solid rgba(212,175,55,0.65);color:var(--gold-light);width:23px;height:23px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.6);flex-shrink:0;}
+.product-top-hud{position:absolute;top:0;left:8px;right:8px;display:flex;align-items:center;justify-content:space-between;z-index:8;pointer-events:none;}
+.nfc-micro-chip{background:rgba(14,14,18,0.92);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);font-family:'Orbitron',sans-serif!important;font-size:7px;font-weight:800;padding:2px 7px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.6);animation:zeroGravityFloatSlow 3.5s ease-in-out infinite;}
+.zoom-micro-btn{background:rgba(14,14,18,0.92);border:1px solid rgba(212,175,55,0.65);color:var(--gold-light);width:23px;height:23px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 10px rgba(0,0,0,0.6);animation:zeroGravityFloatSlow 3.8s ease-in-out infinite;}
 
 .product-floater-visual{
     width:min(196px, 45vw);height:min(196px, 45vw);
@@ -331,21 +332,8 @@ body{
 .store-footer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.22);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#94a3b8;}
 .admin-lock-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);padding:5px 12px;border-radius:14px;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.6);animation:zeroGravityFloatSlow 4s ease-in-out infinite;}
 
-.nfc-twin-card{
-    background:linear-gradient(155deg,rgba(24,22,16,0.96) 0%,rgba(9,9,12,0.98) 100%);
-    border:1.3px solid rgba(212,175,55,0.72);
-    box-shadow:0 0 24px rgba(212,175,55,0.18), inset 0 0 14px rgba(212,175,55,0.08);
-    border-radius:18px;padding:12px 14px;margin-bottom:10px;text-align:start;
-}
-.twin-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
-.twin-serial-pill{font-family:'Orbitron',sans-serif!important;font-size:9.5px;font-weight:900;color:#070709;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));padding:2px 9px;border-radius:999px;}
-.twin-owner-name{font-size:13px;font-weight:900;color:#fff;margin-bottom:2px;}
-.twin-piece-title{font-size:10.5px;color:var(--gold-light);font-weight:700;margin-bottom:8px;}
-.twin-gift-banner{background:rgba(7,7,9,0.75);border-right:2.5px solid var(--gold-primary);padding:7px 10px;border-radius:8px;font-size:11px;color:#f1f5f9;line-height:1.5;margin-bottom:8px;}
-.twin-meta-footer{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;color:#cbd5e1;}
-
-.voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
-.v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
+.voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:24px;margin-bottom:8px;}
+.v-bar{width:3.5px;height:6px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
 .voice-wave-bar-wrap.speaking .v-bar{animation:voiceEqualizer 0.55s ease-in-out infinite alternate;}
 .voice-wave-bar-wrap.speaking .v-bar:nth-child(2){animation-delay:0.1s;background:var(--gold-light);}
 .voice-wave-bar-wrap.speaking .v-bar:nth-child(3){animation-delay:0.2s;}
@@ -418,7 +406,7 @@ body{
 .primary-holo-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(212,175,55,0.25);}
 .cyan-holo-btn{width:100%;background:linear-gradient(135deg,#D4AF37,#8a661a);color:#070709;border:none;border-radius:14px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
 
-.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:110px;max-height:185px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:12px;min-height:125px;max-height:205px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
 .ai-msg-bubble{background:rgba(18,18,22,0.94);border:1px solid rgba(212,175,55,0.35);border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;color:#f1f5f9;line-height:1.6;}
 .ai-user-bubble{align-self:flex-end;background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.5);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:11px;color:var(--gold-light);font-weight:700;}
 .ai-quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
@@ -474,6 +462,7 @@ body{
 <body>
 <div class="cyber-backdrop"></div><div class="cyber-grid-overlay"></div><canvas id="quantum-canvas"></canvas>
 <div class="store-shell">
+    <!-- الشريط العلوي: EN | المؤسس | توقيع وتقييم | تصميم خاص -->
     <div class="top-telemetry-bar">
         <div class="portal-tag"><span class="pulse-dot"></span><span>EZWA</span></div>
         <div class="top-actions">
@@ -494,7 +483,9 @@ body{
         <div class="retail-badge" id="uiRetailBadge">◈ إصدارات حصرية • شحن سريع ◈</div>
     </header>
 
+    <!-- صف الأيقونات الموحد (4 أيقونات: الكل - الشاشة - المستشار - السلة) -->
     <nav class="holo-categories-row" id="categoriesRow">
+        <!-- 1. الكل -->
         <div class="cat-holo-unit gold-t active" data-cat="all" onclick="selectCategory('all',this)">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -504,6 +495,7 @@ body{
             <span class="cat-tag" id="catAll">الكل</span>
         </div>
 
+        <!-- 2. الشاشة (النافذة العائمة التفاعلية) -->
         <div class="cat-holo-unit cyan-t" onclick="openHoloScreenModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -513,6 +505,7 @@ body{
             <span class="cat-tag" id="catScreen">الشاشة</span>
         </div>
 
+        <!-- 3. المستشار -->
         <div class="cat-holo-unit cyan-t" onclick="openAiAssistantModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -523,6 +516,7 @@ body{
             <span class="cat-tag" id="catAdvisor">المستشار</span>
         </div>
 
+        <!-- 4. السلة -->
         <div class="cat-holo-unit gold-t" onclick="openCartModal()">
             <div class="cat-cone"></div>
             <div class="cat-orb">
@@ -554,53 +548,8 @@ body{
 
     <footer class="store-footer"><span>EZWA © NAMER-IO • الرياض</span><button type="button" class="admin-lock-btn" onclick="openPinModal()">⚙️ إدارة المتجر 🔒</button></footer>
 </div>
-<!-- نافذة تجربة شهادة NFC الحية (التوأم الرقمي للقطعة) -->
-<div class="holo-modal-overlay" id="nfcTwinModal" onclick="closeModal('nfcTwinModal')">
-    <div class="holo-projected-box" onclick="event.stopPropagation()">
-        <div class="modal-top">
-            <h3>📡 شهادة NFC الرقمية للقطعة</h3>
-            <button type="button" class="close-x" onclick="closeModal('nfcTwinModal')">×</button>
-        </div>
 
-        <p style="font-size:11px;color:#cbd5e1;margin-bottom:9px;line-height:1.55;">
-            هذا هو الشكل الذي يظهر على جوال المقتني أو المُهدى إليه بمجرد لمس شريحة الـ NFC في <strong>السدو السفلي</strong>:
-        </p>
-
-        <div class="nfc-twin-card">
-            <div class="twin-card-top">
-                <span style="font-size:11.5px;font-weight:900;color:var(--gold-light);">◈ توثيق ملكية عِزوة</span>
-                <span class="twin-serial-pill" id="twinSerialDisplay">EZWA-014</span>
-            </div>
-            <div class="twin-owner-name" id="twinOwnerDisplay">المقتني: ضيف عِزوة المميّز</div>
-            <div class="twin-piece-title" id="twinPieceDisplay">تيشيرت بوكس فيت — المصمك (قطن 100 %)</div>
-            <div class="twin-gift-banner" id="twinMessageDisplay">
-                «قطعة أصلية من إصدارات عِزوة المحدودة، مبرمجة بشريحة NFC في السدو السفلي.»
-            </div>
-            <div class="twin-meta-footer">
-                <span>✓ مسجّلة سحابياً</span>
-                <span>السدو السفلي • NFC</span>
-            </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div class="admin-field" style="margin-bottom:6px;">
-                <label>جرّب كتابة اسم المقتني / المُهدى إليه:</label>
-                <input type="text" id="twinNameInput" placeholder="مثال: خالد العتيبي" oninput="updateLiveTwinPreview()">
-            </div>
-            <div class="admin-field" style="margin-bottom:6px;">
-                <label>رسالة الإهداء في الشريحة:</label>
-                <input type="text" id="twinMsgInput" placeholder="مثال: كل عام وأنت بخير" oninput="updateLiveTwinPreview()">
-            </div>
-        </div>
-
-        <button type="button" class="primary-holo-btn" onclick="applyTwinGiftAndOrder()">
-            <span>🛍️</span>
-            <span>اعتماد الإهداء وطلب هذه القطعة ◈</span>
-        </button>
-    </div>
-</div>
-
-<!-- نافذة الشاشة التفاعلية المنبثقة -->
+<!-- نافذة الشاشة التفاعلية المنبثقة (تفتح عند الضغط على أيقونة الشاشة) -->
 <div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
     <div class="screen-modal-box" id="ezwaHoloStage" onclick="event.stopPropagation()">
         <div class="screen-top-controls">
@@ -639,22 +588,22 @@ body{
 <div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
 
 <!-- نافذة تكبير القطعة -->
-<div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()"><div class="zoom-top-bar" onclick="event.stopPropagation()"><div class="zoom-title-pill" id="zoomTitlePill">معاينة</div><button type="button" class="zoom-close-btn" onclick="closeZoomLightbox()">×</button></div><div class="zoom-stage-area" id="zoomStageArea" onclick="event.stopPropagation();toggleZoomScale()"><div class="zoom-media-wrap" id="zoomMediaWrap"></div><div class="fabric-hotspot-tag">◈ قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %</div></div><div class="zoom-bottom-controls" onclick="event.stopPropagation()"><button type="button" class="tool-pill-btn" id="loupeToggleBtn" onclick="toggleZoomScale()">🔬 تكبير / تصغير</button><button type="button" class="primary-holo-btn" style="padding:10px 24px;" onclick="openOrderFromZoom()"><span>🛍️</span><span>اختر المقاس واطلب هذه القطعة</span></button></div></div>
+<div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()"><div class="zoom-top-bar" onclick="event.stopPropagation()"><div class="zoom-title-pill" id="zoomTitlePill">معاينة</div><button type="button" class="zoom-close-btn" onclick="closeZoomLightbox()">×</button></div><div class="zoom-stage-area" id="zoomStageArea" onclick="event.stopPropagation();toggleZoomScale()"><div class="zoom-media-wrap" id="zoomMediaWrap"></div><div class="fabric-hotspot-tag">◈ قصة بوكس فيت مدمج بـ NFC • قطن 100 %</div></div><div class="zoom-bottom-controls" onclick="event.stopPropagation()"><button type="button" class="tool-pill-btn" id="loupeToggleBtn" onclick="toggleZoomScale()">🔬 تكبير / تصغير</button><button type="button" class="primary-holo-btn" style="padding:10px 24px;" onclick="openOrderFromZoom()"><span>🛍️</span><span>اختر المقاس واطلب هذه القطعة</span></button></div></div>
 
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
 <!-- نافذة مستشار عزوة الصوتي -->
-<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ مستشار عِزوة الصوتي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div><div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:8px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div><div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div><div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div><div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div><div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
+<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>🎙️ مستشار عِزوة الصوتي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div><div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div><div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div><div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div><div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
 <!-- نافذة تفاصيل المنتج -->
 <div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="detail-visual" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
 <!-- نافذة السلة والطلب -->
-<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="admin-field"><label>رسالة الإهداء لبرمجة NFC (اختياري):</label><input type="text" id="cartNfcGiftNote" placeholder="تُبرمَج داخل شريحة السدو السفلي"></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div></div><div class="admin-field"><label>كود الإحالة (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
+<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div></div><div class="admin-field"><label>كود الإحالة (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
 
 <!-- نافذة الفاتورة -->
-<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invGiftSummaryRow" style="grid-column:1 / -1;display:none;color:var(--gold-light);"><strong>برمجة NFC:</strong> <span id="invGiftNoteVal">-</span></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة عبر واتساب</span></button></div></div></div>
+<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-11-30</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة عبر واتساب</span></button></div></div></div>
 
 <!-- نافذة قفل الإدارة -->
 <div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3>قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح لوحة الإدارة</button></form></div></div>
@@ -663,6 +612,7 @@ body{
 <div class="holo-modal-overlay" id="adminModal" onclick="closeModal('adminModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>إدارة متجر عِزوة</h3><button type="button" class="close-x" onclick="closeModal('adminModal')">×</button></div><div style="display:flex;gap:6px;margin-bottom:10px;"><button type="button" class="primary-holo-btn" style="padding:8px;font-size:11px;" onclick="switchAdminTab('orders')">📦 الطلبات</button><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:8px;font-size:11px;" onclick="switchAdminTab('products')">👕 القطع</button></div><div id="adminOrdersTab"><div id="adminOrdersList"></div></div><div id="adminProductsTab" style="display:none;"><form onsubmit="addNewProduct(event)" style="border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;"><div class="admin-field"><label>اسم القطعة:</label><input type="text" id="npName" required></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div><div class="admin-field"><label>السعر:</label><input type="number" id="npPrice" required value="199"></div></div><div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div><div class="admin-field"><label>اللون:</label><input type="text" id="npColorName" value="أسود"></div><div class="admin-field"><label>اسم الصورة:</label><input type="text" id="npImg" style="direction:ltr;"></div><button type="submit" class="primary-holo-btn">➕ إضافة</button></form><div id="adminProductsList"></div><button type="button" class="cyan-holo-btn" onclick="exportUpdatedHtmlCode()">📋 نسخ الكود المحدّث</button></div></div></div>
 
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
+
 <script>
 const STORE_CONFIG = {
     formspreeEndpoint: "https://formspree.io/f/xaqaazbz",
@@ -712,40 +662,7 @@ function formatNationalAddress(city, postal, street) {
     return parts.length ? parts.join(' — ') : '-';
 }
 
-/* تجربة شهادة NFC الحية (التوأم الرقمي للقطعة) */
-let activeTwinProductId = null;
-
-function openNfcTwinDemo(prodId, serialOverride) {
-    const prod = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
-    activeTwinProductId = prod ? prod.id : null;
-    const serial = serialOverride || ('EZWA-0' + (PRODUCTS.indexOf(prod) + 14));
-    document.getElementById('twinSerialDisplay').innerText = serial;
-    document.getElementById('twinPieceDisplay').innerText = prod ? prod.nameAr : 'تيشيرت بوكس فيت — المصمك (قطن 100 %)';
-    document.getElementById('twinNameInput').value = '';
-    document.getElementById('twinMsgInput').value = '';
-    updateLiveTwinPreview();
-    document.getElementById('nfcTwinModal').classList.add('active');
-}
-
-function updateLiveTwinPreview() {
-    const nameVal = document.getElementById('twinNameInput').value.trim();
-    const msgVal = document.getElementById('twinMsgInput').value.trim();
-    document.getElementById('twinOwnerDisplay').innerText = nameVal ? `المقتني: ${nameVal}` : 'المقتني: ضيف عِزوة المميّز';
-    document.getElementById('twinMessageDisplay').innerText = msgVal
-        ? `«${msgVal}»`
-        : '«قطعة أصلية من إصدارات عِزوة المحدودة، مبرمجة بشريحة NFC في السدو السفلي.»';
-}
-
-function applyTwinGiftAndOrder() {
-    const nameVal = document.getElementById('twinNameInput').value.trim();
-    const msgVal = document.getElementById('twinMsgInput').value.trim();
-    const combinedNote = [nameVal ? `باسم: ${nameVal}` : '', msgVal ? `رسالة: ${msgVal}` : ''].filter(Boolean).join(' — ');
-    const giftInput = document.getElementById('cartNfcGiftNote');
-    if (giftInput && combinedNote) giftInput.value = combinedNote;
-    closeModal('nfcTwinModal');
-    if (activeTwinProductId) openProductModal(activeTwinProductId);
-}
-
+/* تحكم نافذة الشاشة التفاعلية المنبثقة */
 const screenModal = document.getElementById('holoScreenModal');
 const entranceStage = document.getElementById('ezwaHoloStage');
 const entranceVideo = document.getElementById('ezwaEntranceVideo');
@@ -937,8 +854,8 @@ async function submitCustomApparelOrder(e) {
 }
 
 const COLLECTOR_REGISTRY = {
-    "EZWA-001": { title: "إصدار المصمك المحدود — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (قصر المصمك — طباعة)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• الخامة: قطن 100% فاخر" },
-    "EZWA-199": { title: "إصدار عِزوة الملكي — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (المصمك / EZWA — طباعة)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• التغليف المعتمد: برواز الصورة المبتكر" }
+    "EZWA-001": { title: "إصدار المصمك المحدود — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (قصر المصمك)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• الخامة: قطن 100% فاخر" },
+    "EZWA-199": { title: "إصدار عِزوة الملكي — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (المصمك / EZWA)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• التغليف المعتمد: برواز الصورة المبتكر" }
 };
 
 function openCollectorVaultModal() {
@@ -963,14 +880,14 @@ function verifyCollectorSerial() {
 }
 
 const DEFAULT_PRODUCTS = [
-    { id: "ezwa-masmak-197063", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — المصمك (خلفي)", nameEn: "EZWA Box Fit Tee — Masmak Back", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "أسود", colorEn: "Black", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197063.png" }] },
-    { id: "ezwa-masmak-197057", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — EZWA (أمامي)", nameEn: "EZWA Box Fit Tee — Front", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "أسود", colorEn: "Black", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197057.png" }] },
-    { id: "ezwa-masmak-197066", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — المصمك (إصدار 2)", nameEn: "EZWA Box Fit Tee — Masmak Edition", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "داكن", colorEn: "Dark", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197066.png" }] },
-    { id: "ezwa-masmak-197067", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — EZWA (إصدار 2)", nameEn: "EZWA Box Fit Tee — EZWA Edition", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "داكن", colorEn: "Dark", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197067.png" }] }
+    { id: "ezwa-masmak-197063", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — المصمك (خلفي)", nameEn: "EZWA Box Fit Tee — Masmak Back", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "أسود", colorEn: "Black", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197063.png" }] },
+    { id: "ezwa-masmak-197057", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — EZWA (أمامي)", nameEn: "EZWA Box Fit Tee — Front", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "أسود", colorEn: "Black", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197057.png" }] },
+    { id: "ezwa-masmak-197066", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — المصمك (إصدار 2)", nameEn: "EZWA Box Fit Tee — Masmak Edition", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "داكن", colorEn: "Dark", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197066.png" }] },
+    { id: "ezwa-masmak-197067", cat: "tshirts", nameAr: "تيشيرت بوكس فيت — EZWA (إصدار 2)", nameEn: "EZWA Box Fit Tee — EZWA Edition", price: 199, sizes: ["S", "M", "L", "XL"], descAr: "قصة بوكس فيت مدمج بـ NFC • قطن 100 % • السعر 199 ﷼", descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR", variants: [{ colorAr: "داكن", colorEn: "Dark", swatch: "#151518", bodyHex: "#151518", sleeveHex: "#151518", image: "197067.png" }] }
 ];
 
 let PRODUCTS = [];
-try { const savedProds = localStorage.getItem('ezwa_retail_products_v13'); PRODUCTS = savedProds ? JSON.parse(savedProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); } catch(e) { PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+try { const savedProds = localStorage.getItem('ezwa_retail_products_v11'); PRODUCTS = savedProds ? JSON.parse(savedProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); } catch(e) { PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
 
 let savedOrders = [];
 try { const rawOrders = localStorage.getItem('ezwa_store_orders_v1'); if (rawOrders) savedOrders = JSON.parse(rawOrders); } catch(e) {}
@@ -985,14 +902,17 @@ function speakAiVoice(plainText) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plainText);
         utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US'; utter.rate = 0.98; utter.pitch = 1.02;
-        utter.onstart = () => document.getElementById('voiceWaveBars').classList.add('speaking');
-        utter.onend = () => document.getElementById('voiceWaveBars').classList.remove('speaking');
-        utter.onerror = () => document.getElementById('voiceWaveBars').classList.remove('speaking');
+        const waveEl = document.getElementById('voiceWaveBars');
+        utter.onstart = () => { if (waveEl) waveEl.classList.add('speaking'); };
+        utter.onend = () => { if (waveEl) waveEl.classList.remove('speaking'); };
+        utter.onerror = () => { if (waveEl) waveEl.classList.remove('speaking'); };
         window.speechSynthesis.speak(utter);
     } catch (e) {}
 }
 
-function stopAiVoice() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {} }
+function stopAiVoice() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); const waveEl = document.getElementById('voiceWaveBars'); if (waveEl) waveEl.classList.remove('speaking'); } catch (e) {}
+}
 
 function toggleVoiceMute() {
     isVoiceMuted = !isVoiceMuted;
@@ -1007,9 +927,9 @@ function startVoiceRecognition() {
     stopAiVoice();
     const rec = new SpeechRec(); rec.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
     const btn = document.getElementById('micSpeakBtn'), lbl = document.getElementById('micBtnLabel');
-    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; document.getElementById('voiceWaveBars').classList.add('speaking'); };
+    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; };
     rec.onresult = (event) => handleSpokenQuery(event.results[0][0].transcript);
-    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; document.getElementById('voiceWaveBars').classList.remove('speaking'); };
+    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; };
     rec.start();
 }
 
@@ -1064,10 +984,7 @@ function renderProducts() {
         const sizesTxt = (p.sizes || ["S","M","L","XL"]).join(' • ');
         return `
         <div class="product-holo-stage">
-            <div class="product-top-hud">
-                <button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button>
-                <button type="button" class="nfc-cert-demo-btn" onclick="openNfcTwinDemo('${p.id}')">📡 جرّب شهادة NFC</button>
-            </div>
+            <div class="product-top-hud"><button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button><span class="nfc-micro-chip">NFC ◈</span></div>
             <div class="product-floater-visual" id="vis-${p.id}" onclick="openZoomLightbox('${p.id}', ${vIdx})">${renderVariantVisual(p, vIdx)}</div>
             <div class="product-holo-beam"></div><div class="product-holo-pad"></div>
             <div class="product-holo-meta" onclick="openProductModal('${p.id}')">
@@ -1087,7 +1004,7 @@ function selectCategory(cat, el) {
 }
 
 function openReturnPolicyModal() { document.getElementById('returnPolicyModal').classList.add('active'); }
-function openAiAssistantModal() { document.getElementById('aiModal').classList.add('active'); speakAiVoice('حياك الله في عِزوة، كيف أساعدك؟'); }
+function openAiAssistantModal() { document.getElementById('aiModal').classList.add('active'); speakAiVoice('حياك الله في عِزوة، أنا مستشارك الصوتي.'); }
 function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
 function toggleSizeCalc() { document.getElementById('sizeCalcBox').classList.toggle('active'); }
 function appendAiChat(userTxt, botHtml) { const f = document.getElementById('aiChatFeed'); f.innerHTML += `<div class="ai-user-bubble">${userTxt}</div><div class="ai-msg-bubble">${botHtml}</div>`; f.scrollTop = f.scrollHeight; }
@@ -1098,7 +1015,7 @@ function calculateSmartSize() {
     const order = ['S', 'M', 'L', 'XL'];
     let idx = w < 62 && h < 172 ? 0 : (w < 75 && h < 178 ? 1 : (w < 90 ? 2 : 3));
     const finalSize = order[idx];
-    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} ◈</button>`);
+    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC • قطن 100 %<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} ◈</button>`);
     speakAiVoice(`مقاسك المثالي في عِزوة هو ${finalSize}.`);
     document.getElementById('sizeCalcBox').classList.remove('active');
 }
@@ -1107,7 +1024,7 @@ function applyRecommendedSize(size) { activeModalSize = size; closeAiModal(); if
 
 function askAiTopic(topic, customUserText) {
     if (topic === 'nfc') {
-        const r = 'كل قطعة مزوّدة بشريحة NFC في السدو السفلي لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
+        const r = 'كل قطعة مزوّدة بشريحة NFC مشفّرة لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
         appendAiChat(customUserText || 'ميزة NFC', r); speakAiVoice(r);
     } else if (topic === 'frame') {
         const r = 'تغليف البرواز المبتكر بديل فاخر للإهداء، ويُغسل التيشيرت مقلوباً بماء بارد.';
@@ -1193,7 +1110,6 @@ async function submitDirectStoreOrder() {
     const paymentMethod = document.getElementById('paymentMethodSelect').value;
     const transferRef = document.getElementById('transferRefInput').value.trim();
     const pkg = document.getElementById('packagingOption').value;
-    const nfcGiftNote = document.getElementById('cartNfcGiftNote').value.trim();
     const refCode = document.getElementById('referralInputCode').value.trim();
     if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
 
@@ -1201,11 +1117,11 @@ async function submitDirectStoreOrder() {
     const invoiceNo = 'EZ-' + Math.floor(100000 + Math.random() * 900000), todayStr = new Date().toLocaleDateString('ar-SA');
     const totalItems = cart.reduce((s, i) => s + i.qty, 0), totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
     const paymentLabel = transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod;
-    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, nfcGiftNote, referral: refCode || 'لا يوجد', items: JSON.parse(JSON.stringify(cart)), totalItems, totalPrice };
+    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || 'لا يوجد', items: JSON.parse(JSON.stringify(cart)), totalItems, totalPrice };
 
     try {
         await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, برمجة_NFC: nfcGiftNote || 'بدون إهداء', الإجمالي_النهائي: `${totalPrice} ر.س` })
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, الإجمالي_النهائي: `${totalPrice} ر.س` })
         });
     } catch (e) {}
 
@@ -1224,16 +1140,11 @@ function showGeneratedInvoice(order) {
     document.getElementById('invClientAddressFull').innerText = order.fullAddress || '-';
     document.getElementById('invPackaging').innerText = order.packaging;
     document.getElementById('invPaymentMethod').innerText = order.paymentMethod || 'تحويل بنكي (الراجحي)';
-    const giftRow = document.getElementById('invGiftSummaryRow');
-    if (giftRow) {
-        giftRow.style.display = order.nfcGiftNote ? 'block' : 'none';
-        document.getElementById('invGiftNoteVal').innerText = order.nfcGiftNote || '-';
-    }
     document.getElementById('invBankSummaryRow').style.display = (order.isBankTransfer !== false) ? 'flex' : 'none';
     document.getElementById('invGrandTotalVal').innerText = order.totalPrice + ' ر.س';
     document.getElementById('invItemsTbody').innerHTML = order.items.map(item => `<tr><td>${item.nameAr} (${item.size})</td><td>${item.qty}</td><td>${item.qty * item.price} ر.س</td></tr>`).join('');
     document.getElementById('invWaShareBtn').onclick = () => {
-        const msg = `*فاتورة عِزوة* #${order.invoiceNo}\nالعميل: ${order.clientName}\nالعنوان الوطني: ${order.fullAddress}\nالدفع: ${order.paymentMethod}${order.nfcGiftNote ? `\nبرمجة NFC: ${order.nfcGiftNote}` : ''}\nالإجمالي: ${order.totalPrice} ر.س`;
+        const msg = `*فاتورة عِزوة* #${order.invoiceNo}\nالعميل: ${order.clientName}\nالعنوان الوطني: ${order.fullAddress}\nالدفع: ${order.paymentMethod}\nالإجمالي: ${order.totalPrice} ر.س`;
         window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
     };
     document.getElementById('invoiceModal').classList.add('active');
@@ -1257,11 +1168,11 @@ function renderAdminProductsList() {
 }
 function addNewProduct(e) {
     e.preventDefault();
-    PRODUCTS.unshift({ id: 'ezwa-' + Date.now(), cat: 'tshirts', nameAr: document.getElementById('npName').value.trim(), nameEn: document.getElementById('npName').value.trim(), price: Number(document.getElementById('npPrice').value), sizes: document.getElementById('npSizes').value.split(',').map(s => s.trim()).filter(Boolean), descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 %", descEn: "Box Fit • NFC • 100% Cotton", variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'أسود', colorEn: 'Black', swatch: '#D4AF37', bodyHex: '#151518', image: document.getElementById('npImg').value.trim() }] });
-    try { localStorage.setItem('ezwa_retail_products_v13', JSON.stringify(PRODUCTS)); } catch(e) {}
+    PRODUCTS.unshift({ id: 'ezwa-' + Date.now(), cat: 'tshirts', nameAr: document.getElementById('npName').value.trim(), nameEn: document.getElementById('npName').value.trim(), price: Number(document.getElementById('npPrice').value), sizes: document.getElementById('npSizes').value.split(',').map(s => s.trim()).filter(Boolean), descAr: "قصة بوكس فيت مدمج بـ NFC • قطن 100 %", descEn: "Box Fit • NFC • 100% Cotton", variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'أسود', colorEn: 'Black', swatch: '#D4AF37', bodyHex: '#151518', image: document.getElementById('npImg').value.trim() }] });
+    try { localStorage.setItem('ezwa_retail_products_v11', JSON.stringify(PRODUCTS)); } catch(e) {}
     renderProducts(); renderAdminProductsList(); e.target.reset(); showToast('تمت إضافة القطعة ◈');
 }
-function deleteProduct(idx) { PRODUCTS.splice(idx, 1); try { localStorage.setItem('ezwa_retail_products_v13', JSON.stringify(PRODUCTS)); } catch(e) {} renderProducts(); renderAdminProductsList(); }
+function deleteProduct(idx) { PRODUCTS.splice(idx, 1); try { localStorage.setItem('ezwa_retail_products_v11', JSON.stringify(PRODUCTS)); } catch(e) {} renderProducts(); renderAdminProductsList(); }
 function exportUpdatedHtmlCode() { navigator.clipboard.writeText('<!DOCTYPE html>\n' + document.documentElement.outerHTML).then(() => showToast('تم نسخ الكود المحدّث ◈')); }
 
 function toggleLang() {
@@ -1310,13 +1221,7 @@ function animateParticles() {
 }
 animateParticles();
 
-window.onload = function() {
-    renderProducts();
-    updateCartUI();
-    const params = new URLSearchParams(window.location.search);
-    const certSerial = params.get('cert');
-    if (certSerial) openNfcTwinDemo(PRODUCTS[0].id, certSerial.toUpperCase());
-};
+window.onload = function() { renderProducts(); updateCartUI(); };
 </script>
 </body>
 </html>
