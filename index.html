@@ -455,9 +455,80 @@ body{
     .invoice-holo-sheet * { color: #000 !important; }
     .no-print { display: none !important; }
 }
+
+/* بوابة الإشارة الغامضة - لا تبحث عن عزوة */
+.signal-gate-overlay{
+    position:fixed;inset:0;z-index:5000;
+    background:radial-gradient(circle at 50% 45%, rgba(212,175,55,0.12) 0%, #050507 68%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;
+    transition:opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+}
+.signal-gate-overlay.unlocked{
+    opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none;
+}
+.signal-skip-top{
+    position:fixed;top:16px;left:16px;
+    background:rgba(16,16,20,0.85);border:1px solid rgba(212,175,55,0.35);
+    color:#94a3b8;padding:5px 12px;border-radius:999px;font-size:10.5px;cursor:pointer;
+}
+.signal-sigil-wrap{
+    width:118px;height:118px;border-radius:50%;
+    border:1.5px solid rgba(212,175,55,0.55);
+    background:radial-gradient(circle, rgba(212,175,55,0.18), rgba(5,5,7,0.95));
+    box-shadow:0 0 38px rgba(212,175,55,0.28);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+    opacity:0;transform:scale(0.85);
+    transition:opacity 1.1s ease, transform 1.1s ease;
+    animation:zeroGravityFloat 3.8s ease-in-out infinite;
+}
+.signal-sigil-wrap.visible{opacity:1;transform:scale(1);}
+.signal-sigil-wrap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;}
+.signal-quote{
+    margin-top:22px;font-family:'Readex Pro',sans-serif!important;
+    font-size:17px;font-weight:700;color:var(--gold-light);line-height:1.6;
+    max-width:340px;opacity:0;transform:translateY(10px);
+    transition:opacity 1s ease, transform 1s ease;
+}
+.signal-quote.visible{opacity:1;transform:translateY(0);}
+.signal-sub{
+    margin-top:8px;font-size:11.5px;color:#cbd5e1;
+    opacity:0;transition:opacity 1s ease;
+}
+.signal-sub.visible{opacity:1;}
+.signal-bar-track{
+    width:190px;height:2.5px;background:rgba(255,255,255,0.08);
+    border-radius:4px;overflow:hidden;margin:22px auto;
+}
+.signal-bar-fill{
+    width:0%;height:100%;
+    background:linear-gradient(90deg, var(--gold-matte), var(--gold-light));
+    transition:width 0.15s linear;
+}
+.signal-enter-btn{
+    padding:12px 28px;border-radius:14px;border:1.5px solid var(--gold-light);
+    background:linear-gradient(135deg, var(--gold-light), var(--gold-matte));
+    color:#070709;font-size:13.5px;font-weight:900;cursor:pointer;
+    box-shadow:0 0 28px rgba(212,175,55,0.45);
+    opacity:0;transform:translateY(12px);pointer-events:none;
+    transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.signal-enter-btn.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
 </style>
 </head>
 <body>
+<!-- بوابة الإشارة الغامضة (8 ثوانٍ) -->
+<div class="signal-gate-overlay" id="ezwaSignalGate">
+    <button type="button" class="signal-skip-top" onclick="unlockEzwaStore()">تخطي الإشارة ↷</button>
+    <div class="signal-sigil-wrap" id="sigGateLogo">
+        <img src="ezwa-logo.png" alt="عِزوة" onerror="this.outerHTML='<span style=\'font-size:24px;font-weight:900;color:#D4AF37;\'>عِـزوة</span>'">
+    </div>
+    <div class="signal-quote" id="sigGateQuote">«ليس كل من رأى عزوة… استطاع امتلاكها.»</div>
+    <div class="signal-sub" id="sigGateSub">لا تبحث عن عزوة… دع عزوة تجدك</div>
+    <div class="signal-bar-track"><div class="signal-bar-fill" id="sigGateBar"></div></div>
+    <button type="button" class="signal-enter-btn" id="sigGateBtn" onclick="unlockEzwaStore()">◈ اكتشف ما وراء الرمز ◈</button>
+</div>
+
 <div class="cyber-backdrop"></div><div class="cyber-grid-overlay"></div><canvas id="quantum-canvas"></canvas>
 <div class="store-shell">
     <div class="top-telemetry-bar">
@@ -540,6 +611,7 @@ body{
 
     <footer class="store-footer"><span>EZWA © NAMER-IO • الرياض</span><button type="button" class="admin-lock-btn" onclick="openPinModal()">⚙️ إدارة المتجر 🔒</button></footer>
 </div>
+
 <!-- نافذة الشاشة التفاعلية المنبثقة -->
 <div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
     <div class="screen-modal-box" id="ezwaHoloStage" onclick="event.stopPropagation()">
@@ -1234,6 +1306,62 @@ function animateParticles() {
     requestAnimationFrame(animateParticles);
 }
 animateParticles();
+
+// تشغيل بوابة الإشارة الغامضة (8 ثوانٍ)
+(function initSignalGate() {
+    const gate = document.getElementById('ezwaSignalGate');
+    if (!gate) return;
+    if (new URLSearchParams(window.location.search).get('direct') === '1') {
+        gate.remove();
+        return;
+    }
+
+    const logo = document.getElementById('sigGateLogo');
+    const quote = document.getElementById('sigGateQuote');
+    const sub = document.getElementById('sigGateSub');
+    const bar = document.getElementById('sigGateBar');
+    const btn = document.getElementById('sigGateBtn');
+
+    function playFootstepPulse() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ac = new AudioCtx();
+            [0, 0.65, 1.3, 1.95].forEach(offset => {
+                const osc = ac.createOscillator();
+                const gain = ac.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(68, ac.currentTime + offset);
+                osc.frequency.exponentialRampToValueAtTime(28, ac.currentTime + offset + 0.18);
+                gain.gain.setValueAtTime(0.18, ac.currentTime + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + offset + 0.22);
+                osc.connect(gain); gain.connect(ac.destination);
+                osc.start(ac.currentTime + offset);
+                osc.stop(ac.currentTime + offset + 0.24);
+            });
+        } catch (e) {}
+    }
+    gate.addEventListener('pointerdown', playFootstepPulse, { once: true });
+
+    let ms = 0;
+    const totalMs = 8000;
+    const timer = setInterval(() => {
+        ms += 100;
+        if (bar) bar.style.width = Math.min((ms / totalMs) * 100, 100) + '%';
+        if (ms >= 1500 && logo) logo.classList.add('visible');
+        if (ms >= 3200 && quote) quote.classList.add('visible');
+        if (ms >= 5000 && sub) sub.classList.add('visible');
+        if (ms >= 6800 && btn) btn.classList.add('visible');
+        if (ms >= totalMs) clearInterval(timer);
+    }, 100);
+})();
+
+function unlockEzwaStore() {
+    const gate = document.getElementById('ezwaSignalGate');
+    if (!gate) return;
+    gate.classList.add('unlocked');
+    setTimeout(() => gate.remove(), 850);
+}
 
 window.onload = function() { renderProducts(); updateCartUI(); };
 </script>
