@@ -498,6 +498,7 @@ body{
 .iban-code-str{font-family:'Orbitron',sans-serif!important;font-size:9.5px;font-weight:800;color:var(--gold-light);direction:ltr;overflow-x:auto;white-space:nowrap;}
 .copy-iban-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:7px;padding:4px 9px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;}
 
+/* الفاتورة وبوليصة الشحن */
 .invoice-holo-sheet{background:linear-gradient(165deg,#15151b 0%,#070709 100%);border:1.5px solid var(--gold-primary);border-radius:18px;padding:16px;text-align:start;box-shadow:0 0 28px rgba(212,175,55,0.22);}
 .inv-header-row{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed rgba(212,175,55,0.4);padding-bottom:10px;margin-bottom:10px;}
 .inv-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:#cbd5e1;background:rgba(18,18,22,0.85);padding:9px;border-radius:12px;margin-bottom:10px;}
@@ -505,6 +506,19 @@ body{
 .inv-items-table th{text-align:start;color:var(--gold-light);border-bottom:1px solid rgba(212,175,55,0.3);padding:5px 2px;}
 .inv-items-table td{padding:6px 2px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.08);}
 .inv-total-banner{display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,0.16);border:1px solid var(--gold-primary);border-radius:12px;padding:9px 12px;font-weight:900;color:var(--gold-light);font-size:13.5px;}
+
+.waybill-sheet{
+    background:#0c0c10;border:2px solid var(--gold-primary);border-radius:16px;padding:14px;
+    text-align:start;display:flex;flex-direction:column;gap:8px;
+}
+.waybill-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px dashed rgba(212,175,55,0.45);padding-bottom:8px;}
+.waybill-barcode{
+    font-family:'Orbitron',sans-serif!important;font-size:13px;font-weight:900;letter-spacing:2px;
+    color:var(--gold-light);background:#070709;border:1px solid rgba(212,175,55,0.45);
+    padding:6px 10px;border-radius:8px;text-align:center;direction:ltr;
+}
+.waybill-box{background:rgba(20,20,26,0.92);border:1px solid rgba(212,175,55,0.32);border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.6;}
+.waybill-box strong{color:var(--gold-light);}
 
 .holo-modal-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.88);backdrop-filter:blur(12px);z-index:3500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
 .holo-modal-overlay.active{display:flex;animation:holoReveal 0.32s cubic-bezier(0.16,1,0.3,1);}
@@ -572,10 +586,11 @@ body{
 
 @media print {
     body * { visibility: hidden; }
-    #invoiceModal, #invoiceModal * { visibility: visible; }
-    #invoiceModal { position: absolute; inset: 0; background: #fff !important; padding: 0; }
-    .invoice-holo-sheet { background: #fff !important; color: #000 !important; border: 2px solid #000; box-shadow: none; }
-    .invoice-holo-sheet * { color: #000 !important; }
+    #invoiceModal.active, #invoiceModal.active *,
+    #waybillModal.active, #waybillModal.active * { visibility: visible; }
+    #invoiceModal.active, #waybillModal.active { position: absolute; inset: 0; background: #fff !important; padding: 0; }
+    .invoice-holo-sheet, .waybill-sheet { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; box-shadow: none !important; }
+    .invoice-holo-sheet *, .waybill-sheet * { color: #000 !important; background: transparent !important; }
     .no-print { display: none !important; }
 }
 </style>
@@ -803,10 +818,45 @@ body{
 <!-- نافذة الفاتورة -->
 <div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
 
+<!-- نافذة بوليصة الشحن -->
+<div class="holo-modal-overlay" id="waybillModal" onclick="closeModal('waybillModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top no-print">
+            <h3>📦 بوليصة شحن — EZWA</h3>
+            <button type="button" class="close-x" onclick="closeModal('waybillModal')">×</button>
+        </div>
+        <div class="waybill-sheet" id="waybillPrintArea">
+            <div class="waybill-top">
+                <div>
+                    <div style="font-size:15px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div>
+                    <div style="font-size:10px;color:#cbd5e1;">المرسل: متجر عِزوة • الرياض</div>
+                    <div style="font-size:10px;color:#cbd5e1;">جوال المرسل: <span dir="ltr">+966502777884</span></div>
+                </div>
+                <img id="wbQrImg" src="" alt="QR الشحنة" style="width:62px;height:62px;border-radius:8px;border:1px solid rgba(212,175,55,0.55);">
+            </div>
+            <div class="waybill-barcode" id="wbTrackingCode">WB-EZ-000000</div>
+            <div class="waybill-box">
+                <div><strong>المستلم:</strong> <span id="wbClientName">-</span></div>
+                <div><strong>الجوال:</strong> <span dir="ltr" id="wbClientPhone">-</span></div>
+                <div><strong>العنوان الوطني:</strong> <span id="wbAddress">-</span></div>
+            </div>
+            <div class="waybill-box">
+                <div><strong>عدد القطع:</strong> <span id="wbItemsCount">0</span> قطعة</div>
+                <div><strong>التغليف:</strong> <span id="wbPackaging">-</span></div>
+                <div><strong>الدفع / التحصيل:</strong> <span id="wbPaymentCod">-</span></div>
+                <div><strong>تاريخ الإصدار:</strong> <span id="wbDate">-</span></div>
+            </div>
+        </div>
+        <div class="no-print" style="margin-top:10px;">
+            <button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ البوليصة (PDF)</span></button>
+        </div>
+    </div>
+</div>
+
 <!-- نافذة قفل الإدارة ولوحة التحكم -->
 <div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pinModalTitle">قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح</button></form></div></div>
 
-<!-- نافذة إدارة المتجر (الطلبات + إصدار وإدارة بطاقات VIP) -->
+<!-- نافذة إدارة المتجر (الطلبات والفواتير وبوليصة الشحن + إصدار وإدارة بطاقات VIP) -->
 <div class="holo-modal-overlay" id="storeMgmtModal" onclick="closeModal('storeMgmtModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -1775,11 +1825,11 @@ async function submitDirectStoreOrder() {
     const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
     const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
     const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
-    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
+    const orderRecord = { invoiceNo, waybillNo: 'WB-' + invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
 
     try {
         await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, رقم_البوليصة: orderRecord.waybillNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
         });
     } catch (e) {}
 
@@ -1825,6 +1875,25 @@ function showGeneratedInvoice(order) {
     document.getElementById('invoiceModal').classList.add('active');
 }
 
+function openOrderWaybill(idx) {
+    const ord = savedOrders[idx];
+    if (!ord) return;
+    const wbNo = ord.waybillNo || ('WB-' + ord.invoiceNo);
+    const isCod = !(ord.isBankTransfer !== false);
+    document.getElementById('wbTrackingCode').innerText = wbNo;
+    document.getElementById('wbClientName').innerText = ord.clientName || '-';
+    document.getElementById('wbClientPhone').innerText = ord.clientPhone || '-';
+    document.getElementById('wbAddress').innerText = ord.fullAddress || '-';
+    document.getElementById('wbItemsCount').innerText = ord.totalItems || (ord.items ? ord.items.reduce((s, i) => s + i.qty, 0) : 1);
+    document.getElementById('wbPackaging').innerText = ord.packaging || 'تغليف عِزوة الفاخر';
+    document.getElementById('wbPaymentCod').innerText = isCod ? `تحصيل عند الاستلام (${ord.totalPrice} ر.س)` : 'مدفوع مسبقاً (تحويل بنكي)';
+    document.getElementById('wbDate').innerText = ord.date || new Date().toLocaleDateString('ar-SA');
+    const qrPayload = `WAYBILL:${wbNo}|TO:${ord.clientName}|PHONE:${ord.clientPhone}|ADDR:${ord.fullAddress}`;
+    document.getElementById('wbQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(qrPayload)}`;
+    closeModal('storeMgmtModal');
+    document.getElementById('waybillModal').classList.add('active');
+}
+
 function openPinModal(target = 'store_mgmt') {
     pendingPinTarget = target;
     const title = document.getElementById('pinModalTitle');
@@ -1852,7 +1921,7 @@ function verifyAdminPin(e) {
     } else document.getElementById('pinErr').style.display = 'block';
 }
 
-/* دوال إدارة المتجر (الطلبات + بطاقات VIP) */
+/* دوال إدارة المتجر (الطلبات والفواتير وبوليصة الشحن + بطاقات VIP) */
 function switchStoreMgmtTab(tab) {
     document.getElementById('smOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
     document.getElementById('smVipSection').style.display = tab === 'vip' ? 'block' : 'none';
@@ -1862,7 +1931,7 @@ function switchStoreMgmtTab(tab) {
 
 function renderAdminOrdersList() {
     document.getElementById('adminOrdersList').innerHTML = savedOrders.length === 0 ? `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">لا توجد طلبات محلية بعد.</div>`
-        : savedOrders.map((ord, idx) => `<div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><strong>#${ord.invoiceNo}</strong><span>${ord.totalPrice} ر.س</span></div><div style="font-size:10.5px;">${ord.clientName} — ${ord.fullAddress || ''}</div><button type="button" class="pill-mini-btn vip-gold" onclick="viewSavedOrderInvoice(${idx})">🧾 عرض الفاتورة</button></div>`).join('');
+        : savedOrders.map((ord, idx) => `<div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:6px;"><div style="display:flex;justify-content:space-between;"><strong>#${ord.invoiceNo}</strong><span>${ord.totalPrice} ر.س</span></div><div style="font-size:10.5px;">${ord.clientName} — ${ord.fullAddress || ''}</div><div style="display:flex;gap:6px;"><button type="button" class="pill-mini-btn vip-gold" style="flex:1;justify-content:center;" onclick="viewSavedOrderInvoice(${idx})">🧾 عرض الفاتورة</button><button type="button" class="pill-mini-btn" style="flex:1;justify-content:center;" onclick="openOrderWaybill(${idx})">📦 بوليصة الشحن</button></div></div>`).join('');
 }
 
 function viewSavedOrderInvoice(idx) { const ord = savedOrders[idx]; if (ord) { closeModal('storeMgmtModal'); showGeneratedInvoice(ord); } }
