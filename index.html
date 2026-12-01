@@ -91,8 +91,8 @@ body.gate-locked #quantum-canvas{
     from{transform:rotate(0deg);}
     to{transform:rotate(360deg);}
 }
-@keyframes holoRiseUp{
-    0%{opacity:0;clip-path:inset(100% 0% 0% 0%);transform:translateY(18px);}
+@keyframes holoLightRise{
+    0%{opacity:0;clip-path:inset(100% 0% 0% 0%);transform:translateY(16px);}
     100%{opacity:1;clip-path:inset(0% 0% 0% 0%);transform:translateY(0px);}
 }
 
@@ -472,7 +472,7 @@ body.gate-locked #quantum-canvas{
     .no-print { display: none !important; }
 }
 
-/* بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي */
+/* بوابة الإسقاط الهولوجرامي الضوئي + الختم التفاعلي */
 .signal-gate-overlay{
     position:fixed;inset:0;z-index:99999;
     background-color:#000000;
@@ -489,20 +489,29 @@ body.gate-locked #quantum-canvas{
     background:#0c0c10;border:1px solid rgba(212,175,55,0.35);
     color:#94a3b8;padding:5px 12px;border-radius:999px;font-size:10.5px;cursor:pointer;
 }
-.holo-man-wrap{
-    width:136px;height:156px;
+.holo-prism-stage{
+    width:142px;height:152px;
     border-radius:26px;
-    border:1.5px solid rgba(212,175,55,0.62);
-    background:linear-gradient(180deg, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.22) 100%);
-    box-shadow:0 0 38px rgba(212,175,55,0.26), inset 0 -14px 24px rgba(212,175,55,0.16);
-    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-    opacity:0;
+    border:1.5px solid rgba(212,175,55,0.58);
+    background:linear-gradient(180deg, rgba(212,175,55,0.04) 0%, rgba(212,175,55,0.18) 100%);
+    box-shadow:0 0 36px rgba(212,175,55,0.24), inset 0 -14px 24px rgba(212,175,55,0.14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;opacity:0;
 }
-.holo-man-wrap.rising{
-    animation:holoRiseUp 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
+.holo-prism-stage.rising{
+    animation:holoLightRise 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
 }
-.holo-man-svg{width:118px;height:142px;}
-.holo-man-scan{
+.holo-prism-rays{
+    width:92px;height:96px;
+    display:flex;align-items:center;justify-content:center;
+    animation:zeroGravityFloat 3.8s ease-in-out infinite;
+}
+.holo-prism-base{
+    width:86px;height:8px;border-radius:50%;margin-top:4px;
+    background:radial-gradient(ellipse at center,#f5d69c 0%,#D4AF37 55%,transparent 85%);
+    box-shadow:0 0 18px rgba(212,175,55,0.85);
+}
+.holo-prism-scan{
     position:absolute;left:0;right:0;height:2px;
     background:linear-gradient(90deg, transparent, rgba(245,214,156,0.85), transparent);
     animation:holoScanMove 3.2s ease-in-out infinite;pointer-events:none;
@@ -565,30 +574,20 @@ body.gate-locked #quantum-canvas{
 </style>
 </head>
 <body class="gate-locked">
-<!-- بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي -->
+<!-- بوابة الإسقاط الهولوجرامي الضوئي الناطق + الختم التفاعلي -->
 <div class="signal-gate-overlay" id="ezwaSignalGate">
     <button type="button" class="signal-skip-top" onclick="unlockEzwaStore()">تخطي الإشارة ↷</button>
 
-    <div class="holo-man-wrap" id="holoManWrap">
-        <div class="holo-man-scan"></div>
-        <svg viewBox="0 0 120 145" fill="none" class="holo-man-svg">
-            <!-- هالة هولوجرامية خلف الشاب -->
-            <ellipse cx="60" cy="134" rx="34" ry="6" fill="rgba(212,175,55,0.28)" stroke="#D4AF37" stroke-width="1.2"/>
-            <!-- الرأس والشعر -->
-            <circle cx="60" cy="34" r="15" fill="rgba(212,175,55,0.14)" stroke="#f5d69c" stroke-width="1.8"/>
-            <path d="M45 30C47 20 73 20 75 30C71 26 49 26 45 30Z" fill="#D4AF37" opacity="0.75"/>
-            <!-- العيون -->
-            <circle cx="55" cy="34" r="1.5" fill="#f5d69c"/>
-            <circle cx="65" cy="34" r="1.5" fill="#f5d69c"/>
-            <!-- الرقبة والكتفان (تيشيرت بوكس فيت ذهبي) -->
-            <path d="M55 49V55M65 49V55" stroke="#f5d69c" stroke-width="1.8"/>
-            <path d="M32 62L48 55H72L88 62L96 84L82 90L76 74V112H44V74L38 90L24 84L32 62Z" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- الأرجل -->
-            <path d="M48 112L45 132M72 112L75 132" stroke="#f5d69c" stroke-width="2" stroke-linecap="round"/>
-            <!-- خطوط مسح هولوجرامية -->
-            <line x1="22" y1="68" x2="98" y2="68" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="26" y1="96" x2="94" y2="96" stroke="rgba(245,214,156,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-        </svg>
+    <div class="holo-prism-stage" id="holoPrismStage">
+        <div class="holo-prism-scan"></div>
+        <div class="holo-prism-rays">
+            <svg viewBox="0 0 100 100" fill="none" width="84" height="84">
+                <polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#D4AF37" stroke-width="1.8" fill="rgba(212,175,55,0.08)"/>
+                <polygon points="50,24 76,39 76,61 50,76 24,61 24,39" stroke="#f5d69c" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <text x="50" y="55" text-anchor="middle" fill="#f5d69c" font-family="Tajawal" font-weight="900" font-size="18">عِزوة</text>
+            </svg>
+        </div>
+        <div class="holo-prism-base"></div>
     </div>
 
     <div class="signal-quote" id="sigGateQuote">«ليس كل من رأى عزوة… استطاع امتلاكها.»</div>
@@ -1209,9 +1208,7 @@ function openProductModal(id) {
     const prod = PRODUCTS.find(p => p.id === id); if (!prod) return;
     activeModalProduct = prod; activeModalVarIdx = 0;
     if (!(prod.sizes || ["S","M","L","XL"]).includes(activeModalSize)) activeModalSize = 'L';
-    activeModalQty = 1;
-    updateProductModalContent();
-    document.getElementById('productModal').classList.add('active');
+    activeModalQty = 1; updateProductModalContent(); document.getElementById('productModal').classList.add('active');
 }
 function selectModalSize(sz) { activeModalSize = sz; updateProductModalContent(); }
 function updateProductModalContent() {
@@ -1384,7 +1381,7 @@ function animateParticles() {
 }
 animateParticles();
 
-// بوابة الشاب الهولوجرامي الناطق + الختم التفاعلي لفك الرمز
+// بوابة الإسقاط الهولوجرامي الضوئي الناطق + الختم التفاعلي لفك الرمز
 (function initSignalGate() {
     const gate = document.getElementById('ezwaSignalGate');
     if (!gate) { document.body.classList.remove('gate-locked'); return; }
@@ -1394,7 +1391,7 @@ animateParticles();
         return;
     }
 
-    const holoMan = document.getElementById('holoManWrap');
+    const prismStage = document.getElementById('holoPrismStage');
     const quote = document.getElementById('sigGateQuote');
     const sub = document.getElementById('sigGateSub');
     const bar = document.getElementById('sigGateBar');
@@ -1446,7 +1443,7 @@ animateParticles();
     const timer = setInterval(() => {
         ms += 100;
         if (bar) bar.style.width = Math.min((ms / totalMs) * 100, 100) + '%';
-        if (ms >= 800 && holoMan) holoMan.classList.add('rising');
+        if (ms >= 800 && prismStage) prismStage.classList.add('rising');
         if (ms >= 2200 && quote) {
             quote.classList.add('visible');
             speakGatePhrase();
