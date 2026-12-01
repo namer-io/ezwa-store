@@ -553,7 +553,7 @@ body{
     <input type="file" id="holoCustomAvatarInput" accept="image/*,video/*" style="display:none" onchange="applyCustomHoloAvatar(event)">
     <div class="holo-welcome-actions">
         <button type="button" class="primary-holo-btn" style="width:auto;padding:12px 32px;" onclick="dismissHoloWelcome()">دخول المتجر ◈</button>
-        <button type="button" class="screen-pill-btn" style="height:42px;padding:0 18px;" onclick="document.getElementById('holoCustomAvatarInput').click()">📁 استبدال الشخصية بصورتي / فيديوي</button>
+        <button type="button" class="screen-pill-btn" style="height:42px;padding:0 18px;" onclick="document.getElementById('holoCustomAvatarInput').click()">📁 إسقاط صورتي / فيديوي</button>
     </div>
 </div>
 
@@ -742,24 +742,46 @@ const STORE_CONFIG = {
 };
 
 let holoWelcomeTimer = null;
-let holoVoicePlayed = false;
+let holoVoiceStarted = false;
+let holoVoiceFinished = false;
 
-function speakHoloWelcome() {
-    if (!('speechSynthesis' in window) || holoVoicePlayed) return;
+const HOLO_WELCOME_PHRASE = 'حياك الله في عِزوة، أزياء رجالية فاخرة مدمجة بتقنية إن إف سي في السدو السفلي.';
+
+function speakHoloWelcome(forceReplay = false) {
+    if (!('speechSynthesis' in window)) return;
+    if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
+
     try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance('حياك الله في عِزوة، أزياء رجالية فاخرة مدمجة بتقنية إن إف سي في السدو السفلي.');
+        if (forceReplay) {
+            window.speechSynthesis.cancel();
+            holoVoiceStarted = false;
+            holoVoiceFinished = false;
+        }
+
+        const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
         utter.lang = 'ar-SA';
-        utter.rate = 0.98;
-        utter.pitch = 1.02;
-        utter.onstart = () => { holoVoicePlayed = true; };
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+
+        utter.onstart = () => {
+            holoVoiceStarted = true;
+        };
+        utter.onend = () => {
+            holoVoiceFinished = true;
+        };
+        utter.onerror = () => {
+            holoVoiceStarted = false;
+        };
+
         window.speechSynthesis.speak(utter);
     } catch (e) {}
 }
 
 function dismissHoloWelcome() {
-    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    if (holoWelcomeTimer) {
+        clearTimeout(holoWelcomeTimer);
+        holoWelcomeTimer = null;
+    }
     const el = document.getElementById('holoWelcomeOverlay');
     if (el) el.classList.add('hidden');
 }
@@ -775,15 +797,21 @@ function applyCustomHoloAvatar(e) {
             ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real"></video>`
             : `<img src="${url}" alt="هولوجرام عِزوة" class="avatar-real">`;
     }
-    holoVoicePlayed = false;
-    speakHoloWelcome();
+    speakHoloWelcome(true);
     showToast('تم تفعيل الإسقاط الهولوجرامي الخاص بك ◈');
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    speakHoloWelcome();
-    document.addEventListener('pointerdown', speakHoloWelcome, { once: true });
-    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 5000);
+    setTimeout(() => speakHoloWelcome(false), 250);
+
+    const onFirstInteraction = () => {
+        if (!holoVoiceStarted && !holoVoiceFinished) {
+            speakHoloWelcome(false);
+        }
+    };
+    document.addEventListener('pointerdown', onFirstInteraction, { once: true });
+
+    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 6500);
 });
 
 let uploadedReceiptName = '';
