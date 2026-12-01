@@ -313,6 +313,12 @@ body{
     box-shadow:0 6px 16px rgba(0,0,0,0.55);
     animation:zeroGravityFloatSlow 3.9s ease-in-out infinite;
 }
+.vip-active-banner{
+    display:none;align-items:center;justify-content:center;gap:8px;margin-top:6px;padding:5px 14px;
+    border-radius:16px;background:rgba(212,175,55,0.18);border:1px solid var(--gold-light);
+    color:var(--gold-light);font-size:10.5px;font-weight:800;
+}
+.vip-active-banner.active{display:inline-flex;}
 
 .holo-categories-row{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;justify-items:center;padding:4px 8px;width:100%;gap:4px;}
 .cat-holo-unit{width:100%;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;cursor:pointer;user-select:none;transition:transform 0.2s ease;}
@@ -377,6 +383,14 @@ body{
 .product-holo-bundle{font-size:9.2px;color:#cbd5e1;font-weight:600;}
 .product-holo-price{margin-top:2px;font-size:12.5px;font-weight:900;color:var(--gold-light);}
 
+.vip-teaser-card{
+    grid-column:1 / -1;
+    background:linear-gradient(155deg,rgba(22,20,14,0.95),rgba(10,10,14,0.98));
+    border:1px dashed rgba(212,175,55,0.7);
+    border-radius:16px;padding:12px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+
 .holo-verification-card{
     margin-top:10px;padding:14px 16px;
     background:linear-gradient(160deg,rgba(18,18,22,0.92) 0%,rgba(7,7,9,0.96) 100%);
@@ -401,8 +415,38 @@ body{
 .policy-links-bar .holo-policy-btn:nth-child(3){animation-delay:0.5s;}
 .holo-policy-btn:hover{border-color:var(--gold-light);color:#fff;}
 
-.store-footer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.22);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#94a3b8;}
-.admin-lock-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);padding:5px 12px;border-radius:14px;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.6);animation:zeroGravityFloatSlow 4s ease-in-out infinite;}
+.store-footer{
+    margin-top:10px;padding-top:10px;
+    border-top:1px solid rgba(212,175,55,0.22);
+    display:flex;flex-direction:column;gap:8px;
+    font-size:10px;color:#94a3b8;
+}
+.store-footer-top{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.store-footer-btns{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;}
+.admin-lock-btn{
+    flex:1;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);
+    color:var(--gold-light);padding:7px 8px;border-radius:14px;font-size:10px;font-weight:800;
+    cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.6);text-align:center;
+}
+.admin-lock-btn.vip-btn{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));
+    color:#070709;border-color:var(--gold-light);
+}
+
+/* بطاقة VIP الرقمية النظيفة */
+.vip-member-card-sheet{
+    background:linear-gradient(160deg,#191712 0%,#08080a 55%,#12100b 100%);
+    border:1.5px solid var(--gold-primary);
+    box-shadow:0 0 28px rgba(212,175,55,0.22);
+    border-radius:20px;padding:18px 16px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+}
+.vip-card-logo{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.45));}
+.vip-card-name{font-size:17px;font-weight:900;color:#fff;}
+.vip-card-meta{font-size:11.5px;color:#e2e8f0;line-height:1.7;}
+.vip-card-meta strong{color:var(--gold-light);}
+.vip-card-qr{width:104px;height:104px;padding:6px;background:#070709;border:1px solid rgba(212,175,55,0.55);border-radius:12px;}
+.vip-card-footer{font-size:11px;font-weight:800;color:var(--gold-light);margin-top:2px;}
 
 .voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
 .v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
@@ -465,7 +509,7 @@ body{
 .holo-modal-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.88);backdrop-filter:blur(12px);z-index:3500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
 .holo-modal-overlay.active{display:flex;animation:holoReveal 0.32s cubic-bezier(0.16,1,0.3,1);}
 
-.holo-projected-box{width:100%;max-width:405px;background:linear-gradient(160deg,rgba(18,18,22,0.96) 0%,rgba(7,7,9,0.98) 100%);border:1.5px solid rgba(212,175,55,0.72);box-shadow:0 16px 42px rgba(0,0,0,0.85),0 0 38px rgba(212,175,55,0.2),inset 0 0 18px rgba(212,175,55,0.1);border-radius:26px;padding:18px;position:relative;max-height:86vh;overflow-y:auto;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
+.holo-projected-box{width:100%;max-width:410px;background:linear-gradient(160deg,rgba(18,18,22,0.96) 0%,rgba(7,7,9,0.98) 100%);border:1.5px solid rgba(212,175,55,0.72);box-shadow:0 16px 42px rgba(0,0,0,0.85),0 0 38px rgba(212,175,55,0.2),inset 0 0 18px rgba(212,175,55,0.1);border-radius:26px;padding:18px;position:relative;max-height:86vh;overflow-y:auto;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
 .holo-projected-box:focus-within{animation:none;}
 .holo-projected-box.ai-theme{border-color:rgba(212,175,55,0.78);}
 .modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;}
@@ -577,6 +621,11 @@ body{
         <h1 class="ezwa-main-title" id="uiStoreTitle">عِـزوة — EZWA</h1>
         <p class="ezwa-sub-tagline" id="uiStoreSub">أزياء رجالية فاخرة مدمجة بتقنية NFC وتوثيق الملكية السحابي</p>
         <div class="retail-badge" id="uiRetailBadge">◈ إصدارات حصرية • شحن سريع ◈</div>
+        <div class="vip-active-banner" id="vipActiveBanner">
+            <span id="vipBannerText">👑 عضوية VIP مفعّلة</span>
+            <button type="button" class="copy-iban-btn" onclick="openVipCardModal()">عرض البطاقة</button>
+            <button type="button" class="del-item-btn" onclick="clearVipSession()">خروج</button>
+        </div>
     </header>
 
     <nav class="holo-categories-row" id="categoriesRow">
@@ -637,7 +686,17 @@ body{
         <a href="https://wa.me/966502777884" target="_blank" rel="noopener noreferrer" class="holo-policy-btn" id="uiSupportBtn">💬 واتساب</a>
     </div>
 
-    <footer class="store-footer"><span>EZWA © NAMER-IO • الرياض</span><button type="button" class="admin-lock-btn" onclick="openPinModal()">⚙️ إدارة المتجر 🔒</button></footer>
+    <footer class="store-footer">
+        <div class="store-footer-top">
+            <span>EZWA © NAMER-IO • الرياض</span>
+            <span id="vipStatusMini">عضوية VIP: غير مفعّلة</span>
+        </div>
+        <div class="store-footer-btns">
+            <button type="button" class="admin-lock-btn" onclick="openPinModal('orders')">⚙️ إدارة المتجر 🔒</button>
+            <button type="button" class="admin-lock-btn" onclick="openPinModal('dashboard')">🎛️ لوحة التحكم</button>
+            <button type="button" class="admin-lock-btn vip-btn" onclick="openVipCardModal()">👑 بطاقة VIP</button>
+        </div>
+    </footer>
 </div>
 <!-- نافذة الشاشة التفاعلية المنبثقة -->
 <div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
@@ -664,6 +723,31 @@ body{
         <div class="screen-tabs-row">
             <button type="button" class="screen-tab-chip active" id="scrTab0" onclick="selectScreenTab(0)">◈ هوية عِزوة</button>
             <button type="button" class="screen-tab-chip" id="scrTab1" onclick="selectScreenTab(1)">◈ تشكيلة المصمك</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة بطاقة تميّز VIP الرقمية وتفعيل العضوية -->
+<div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>👑 بطاقة تميّز VIP — EZWA</h3>
+            <button type="button" class="close-x" onclick="closeModal('vipCardModal')">×</button>
+        </div>
+
+        <div class="admin-field">
+            <label>تفعيل عضويتك برقم العضوية (مثال: EZWA-VIP-101):</label>
+            <div style="display:flex;gap:6px;">
+                <input type="text" id="vipActivateCodeInput" placeholder="EZWA-VIP-101" style="direction:ltr;text-transform:uppercase;">
+                <button type="button" class="primary-holo-btn" style="width:auto;padding:0 14px;" onclick="activateVipMemberByCode()">تفعيل</button>
+            </div>
+        </div>
+
+        <div id="vipCardPreviewContainer" style="margin-top:10px;"></div>
+
+        <div style="display:flex;gap:6px;margin-top:10px;" id="vipCardActionsRow">
+            <button type="button" class="cyan-holo-btn" style="margin-top:0;" onclick="copyVipLink()">🔗 نسخ رابط التفعيل</button>
+            <button type="button" class="primary-holo-btn" style="padding:10px;" onclick="shareVipCardWhatsapp()">💬 واتساب</button>
         </div>
     </div>
 </div>
@@ -714,16 +798,56 @@ body{
 <div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="detail-visual" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
 <!-- نافذة السلة والطلب -->
-<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
+<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
 
 <!-- نافذة الفاتورة -->
-<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
+<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
 
-<!-- نافذة قفل الإدارة -->
-<div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3>قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح لوحة الإدارة</button></form></div></div>
+<!-- نافذة قفل الإدارة ولوحة التحكم -->
+<div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pinModalTitle">قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح</button></form></div></div>
 
-<!-- نافذة لوحة الإدارة -->
-<div class="holo-modal-overlay" id="adminModal" onclick="closeModal('adminModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>إدارة متجر عِزوة</h3><button type="button" class="close-x" onclick="closeModal('adminModal')">×</button></div><div style="display:flex;gap:6px;margin-bottom:10px;"><button type="button" class="primary-holo-btn" style="padding:8px;font-size:11px;" onclick="switchAdminTab('orders')">📦 الطلبات</button><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:8px;font-size:11px;" onclick="switchAdminTab('products')">👕 القطع</button></div><div id="adminOrdersTab"><div id="adminOrdersList"></div></div><div id="adminProductsTab" style="display:none;"><form onsubmit="addNewProduct(event)" style="border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;"><div class="admin-field"><label>اسم القطعة:</label><input type="text" id="npName" required></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div><div class="admin-field"><label>السعر:</label><input type="number" id="npPrice" required value="199"></div></div><div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div><div class="admin-field"><label>اللون:</label><input type="text" id="npColorName" value="برغندي"></div><div class="admin-field"><label>صورة الأمام:</label><input type="text" id="npImg" style="direction:ltr;"></div><button type="submit" class="primary-holo-btn">➕ إضافة</button></form><div id="adminProductsList"></div><button type="button" class="cyan-holo-btn" onclick="exportUpdatedHtmlCode()">📋 نسخ الكود المحدّث</button></div></div></div>
+<!-- نافذة إدارة المتجر -->
+<div class="holo-modal-overlay" id="adminModal" onclick="closeModal('adminModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>⚙️ إدارة متجر عِزوة</h3><button type="button" class="close-x" onclick="closeModal('adminModal')">×</button></div><div style="display:flex;gap:6px;margin-bottom:10px;"><button type="button" class="primary-holo-btn" style="padding:8px;font-size:11px;" onclick="switchAdminTab('orders')">📦 الطلبات</button><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:8px;font-size:11px;" onclick="switchAdminTab('products')">👕 القطع</button></div><div id="adminOrdersTab"><div id="adminOrdersList"></div></div><div id="adminProductsTab" style="display:none;"><form onsubmit="addNewProduct(event)" style="border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;"><div class="admin-field"><label>اسم القطعة:</label><input type="text" id="npName" required></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div><div class="admin-field"><label>السعر:</label><input type="number" id="npPrice" required value="199"></div></div><div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div><div class="admin-field"><label>اللون:</label><input type="text" id="npColorName" value="برغندي"></div><div class="admin-field"><label>صورة الأمام:</label><input type="text" id="npImg" style="direction:ltr;"></div><div class="admin-field"><label>حالة الوصول المبكر (VIP):</label><select id="npEarlyAccess"><option value="public">متاح للجميع</option><option value="hidden">إخفاء كامل عن غير الأعضاء</option><option value="teaser">تنبيه تشويقي للزوار</option></select></div><button type="submit" class="primary-holo-btn">➕ إضافة</button></form><div id="adminProductsList"></div><button type="button" class="cyan-holo-btn" onclick="exportUpdatedHtmlCode()">📋 نسخ الكود المحدّث</button></div></div></div>
+
+<!-- نافذة لوحة التحكم الشاملة (الإصدارات المبكرة + أعضاء VIP + الإعدادات) -->
+<div class="holo-modal-overlay" id="controlPanelModal" onclick="closeModal('controlPanelModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>🎛️ لوحة التحكم — EZWA</h3>
+            <button type="button" class="close-x" onclick="closeModal('controlPanelModal')">×</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
+            <button type="button" class="tool-pill-btn active" id="cpTabVipBtn" onclick="switchControlPanelTab('vip')">👑 بطاقات VIP</button>
+            <button type="button" class="tool-pill-btn" id="cpTabEarlyBtn" onclick="switchControlPanelTab('early')">⚡ الوصول المبكر</button>
+            <button type="button" class="tool-pill-btn" id="cpTabSettingsBtn" onclick="switchControlPanelTab('settings')">⚙️ الإعدادات</button>
+        </div>
+
+        <div id="cpVipSection">
+            <form onsubmit="createVipMemberCard(event)" style="border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;">
+                <div class="admin-field"><label>اسم العميل المميز *:</label><input type="text" id="vipMemberNameInput" required></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div class="admin-field"><label>رقم العضوية (اختياري):</label><input type="text" id="vipMemberIdInput" placeholder="EZWA-VIP-102" style="direction:ltr;text-transform:uppercase;"></div>
+                    <div class="admin-field"><label>نسبة الخصم (%):</label><input type="number" id="vipDiscountInput" min="0" max="70" value="15"></div>
+                </div>
+                <div class="admin-field"><label>تاريخ الانضمام:</label><input type="text" id="vipJoinDateInput" value="2026/12/01" style="direction:ltr;"></div>
+                <button type="submit" class="primary-holo-btn">✨ إصدار بطاقة VIP</button>
+            </form>
+            <div id="vipMembersList"></div>
+        </div>
+
+        <div id="cpEarlySection" style="display:none;">
+            <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;line-height:1.5;">تحكم في ظهور كل قطعة للزوار العاديين مقارنة بأعضاء VIP:</div>
+            <div id="cpEarlyProductsList"></div>
+        </div>
+
+        <div id="cpSettingsSection" style="display:none;">
+            <div class="admin-field"><label>عنوان المتجر:</label><input type="text" id="cpStoreTitleInput"></div>
+            <div class="admin-field"><label>رقم واتساب الطلبات والاستفسارات:</label><input type="text" id="cpWhatsappInput" style="direction:ltr;"></div>
+            <button type="button" class="primary-holo-btn" onclick="saveControlPanelSettings()">💾 حفظ الإعدادات</button>
+            <button type="button" class="cyan-holo-btn" onclick="exportUpdatedHtmlCode()">📋 نسخ الكود المحدّث</button>
+        </div>
+    </div>
+</div>
 
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
 <script>
@@ -800,19 +924,6 @@ function applyCustomHoloAvatar(e) {
     speakHoloWelcome(true);
     showToast('تم تفعيل الإسقاط الهولوجرامي الخاص بك ◈');
 }
-
-window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => speakHoloWelcome(false), 200);
-
-    const onFirstInteraction = () => {
-        if (!holoVoiceStarted && !holoVoiceFinished) {
-            speakHoloWelcome(false);
-        }
-    };
-    document.addEventListener('pointerdown', onFirstInteraction, { once: true });
-
-    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 4500);
-});
 
 let uploadedReceiptName = '';
 
@@ -1089,6 +1200,7 @@ const DEFAULT_PRODUCTS = [
         nameAr: "تيشيرت بوكس فيت — المصمك",
         nameEn: "EZWA Box Fit Tee — Masmak",
         price: 199,
+        earlyAccessMode: "public",
         sizes: ["S", "M", "L", "XL"],
         videoUrl: STORE_CONFIG.defaultProductVideo,
         storyAr: "<strong>الخامة والطباعة:</strong> قطن 100% فاخر بقَصّة بوكس فيت مريحة وطباعة عالية الدقة.<br><strong>تقنية NFC:</strong> شريحة NFC مدمجة في السدو السفلي لتوثيق الملكية.<br><strong>القصة:</strong> مستوحى من رمزية قصر المصمك بهوية عِزوة المعاصرة، ويُغسل مقلوباً بماء بارد للحفاظ على الطباعة والسدو.",
@@ -1120,8 +1232,23 @@ const DEFAULT_PRODUCTS = [
     }
 ];
 
+const DEFAULT_VIP_MEMBERS = [
+    {
+        id: "EZWA-VIP-101",
+        name: "نواف العتيبي",
+        joinDate: "2026/12/01",
+        discount: 15
+    }
+];
+
 let PRODUCTS = [];
 try { const savedProds = localStorage.getItem('ezwa_retail_products_v15'); PRODUCTS = savedProds ? JSON.parse(savedProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); } catch(e) { PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+
+let vipMembers = [];
+try { const rawVip = localStorage.getItem('ezwa_vip_members_v1'); vipMembers = rawVip ? JSON.parse(rawVip) : JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS)); } catch(e) { vipMembers = JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS)); }
+
+let activeVipMember = null;
+try { const rawActiveVip = sessionStorage.getItem('ezwa_active_vip_v1'); if (rawActiveVip) activeVipMember = JSON.parse(rawActiveVip); } catch(e) {}
 
 let savedOrders = [];
 try { const rawOrders = localStorage.getItem('ezwa_store_orders_v1'); if (rawOrders) savedOrders = JSON.parse(rawOrders); } catch(e) {}
@@ -1129,7 +1256,93 @@ try { const rawOrders = localStorage.getItem('ezwa_store_orders_v1'); if (rawOrd
 let selectedCardVariantIdx = {}, currentLang = 'ar', currentCat = 'all', cart = [];
 let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', activeModalQty = 1;
 let activeZoomProdId = null, activeZoomVarIdx = 0, activeZoomSide = 'front', activeZoomMode = 'photo', customUploadedVideoUrl = '';
-let isVoiceMuted = false;
+let isVoiceMuted = false, pendingPinTarget = 'orders';
+
+function syncVipSessionUI() {
+    const banner = document.getElementById('vipActiveBanner');
+    const bannerTxt = document.getElementById('vipBannerText');
+    const mini = document.getElementById('vipStatusMini');
+    if (activeVipMember) {
+        if (banner) banner.classList.add('active');
+        if (bannerTxt) bannerTxt.innerText = `👑 VIP: ${activeVipMember.name} (${activeVipMember.discount}% خصم)`;
+        if (mini) mini.innerText = `عضوية VIP: ${activeVipMember.id}`;
+    } else {
+        if (banner) banner.classList.remove('active');
+        if (mini) mini.innerText = 'عضوية VIP: غير مفعّلة';
+    }
+    try {
+        if (activeVipMember) sessionStorage.setItem('ezwa_active_vip_v1', JSON.stringify(activeVipMember));
+        else sessionStorage.removeItem('ezwa_active_vip_v1');
+    } catch(e) {}
+    renderProducts();
+    updateCartUI();
+}
+
+function activateVipMemberByCode(codeOverride) {
+    const inp = document.getElementById('vipActivateCodeInput');
+    const code = (codeOverride || (inp ? inp.value : '') || '').trim().toUpperCase();
+    if (!code) { showToast('أدخل رقم العضوية أولاً'); return; }
+    const found = vipMembers.find(m => m.id.toUpperCase() === code);
+    if (!found) { showToast('رقم العضوية غير مسجل'); return; }
+    activeVipMember = found;
+    syncVipSessionUI();
+    renderVipCardSheet(found);
+    showToast(`تم تفعيل عضوية VIP للمميز ${found.name} ◈`);
+}
+
+function clearVipSession() {
+    activeVipMember = null;
+    syncVipSessionUI();
+    showToast('تم إلغاء تفعيل عضوية VIP');
+}
+
+function buildVipVerifyUrl(memberId) {
+    const base = window.location.href.split('#')[0].split('?')[0];
+    return `${base}?vip=${encodeURIComponent(memberId)}`;
+}
+
+function renderVipCardSheet(member) {
+    const container = document.getElementById('vipCardPreviewContainer');
+    if (!container) return;
+    const target = member || activeVipMember || vipMembers[0];
+    if (!target) {
+        container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px;">أدخل رقم عضوية VIP لتفعيلها أو إصدار بطاقة من لوحة التحكم.</div>`;
+        return;
+    }
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(buildVipVerifyUrl(target.id))}`;
+    container.innerHTML = `
+        <div class="vip-member-card-sheet">
+            <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
+            <div class="vip-card-name">${target.name}</div>
+            <div class="vip-card-meta">
+                <div>تاريخ الانضمام: <strong>${target.joinDate}</strong></div>
+                <div>رقم العضوية: <strong dir="ltr">${target.id}</strong></div>
+            </div>
+            <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
+            <div class="vip-card-footer">صادرة من متجر عزوة</div>
+        </div>
+    `;
+}
+
+function openVipCardModal() {
+    const inp = document.getElementById('vipActivateCodeInput');
+    if (inp && activeVipMember) inp.value = activeVipMember.id;
+    renderVipCardSheet(activeVipMember || vipMembers[0]);
+    document.getElementById('vipCardModal').classList.add('active');
+}
+
+function copyVipLink() {
+    const target = activeVipMember || vipMembers[0];
+    if (!target) return;
+    navigator.clipboard.writeText(buildVipVerifyUrl(target.id)).then(() => showToast('تم نسخ رابط تفعيل العضوية ◈'));
+}
+
+function shareVipCardWhatsapp() {
+    const target = activeVipMember || vipMembers[0];
+    if (!target) return;
+    const msg = `بطاقة عضوية VIP — متجر عِزوة (EZWA)\nالاسم: ${target.name}\nرقم العضوية: ${target.id}\nتاريخ الانضمام: ${target.joinDate}\nرابط التفعيل: ${buildVipVerifyUrl(target.id)}\nصادرة من متجر عزوة`;
+    window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+}
 
 function speakAiVoice(plainText) {
     if (isVoiceMuted || !('speechSynthesis' in window)) return;
@@ -1215,21 +1428,29 @@ function renderVariantVisual(prod, varIdx, side = 'front') {
 function renderProducts() {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
-    const filtered = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
+    const byCat = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
     const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
     let cardsHtml = '';
+    let hasTeaser = false;
 
-    filtered.forEach(p => {
+    byCat.forEach(p => {
+        const mode = p.earlyAccessMode || 'public';
+        const isVip = Boolean(activeVipMember);
+        if (mode !== 'public' && !isVip) {
+            if (mode === 'teaser') hasTeaser = true;
+            return;
+        }
         const variants = (p.variants && p.variants.length) ? p.variants : [{}];
         variants.forEach((activeVar, vIdx) => {
             const name = currentLang === 'ar' ? p.nameAr : (p.nameEn || p.nameAr);
             const colorLabel = activeVar ? (currentLang === 'ar' ? activeVar.colorAr : activeVar.colorEn) : '';
             const sizesTxt = (p.sizes || ["S","M","L","XL"]).join(' • ');
+            const vipTag = (mode !== 'public' && isVip) ? ' • VIP' : '';
             cardsHtml += `
             <div class="product-holo-stage">
                 <div class="product-top-hud">
                     <button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button>
-                    <span class="nfc-micro-chip">NFC ◈</span>
+                    <span class="nfc-micro-chip">NFC${vipTag} ◈</span>
                 </div>
                 <div class="product-floater-visual" id="vis-${p.id}-${vIdx}" onclick="openZoomLightbox('${p.id}', ${vIdx})">${renderVariantVisual(p, vIdx, 'front')}</div>
                 <div class="product-holo-beam"></div><div class="product-holo-pad"></div>
@@ -1241,6 +1462,18 @@ function renderProducts() {
             </div>`;
         });
     });
+
+    if (hasTeaser) {
+        cardsHtml += `
+            <div class="vip-teaser-card">
+                <div style="text-align:start;">
+                    <div style="font-size:12px;font-weight:900;color:var(--gold-light);">👑 إصدار مبكر متاح لأعضاء VIP</div>
+                    <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">فعّل رقم عضويتك لعرض الإصدار الحصري قبل طرحه للجميع.</div>
+                </div>
+                <button type="button" class="copy-iban-btn" onclick="openVipCardModal()">تفعيل VIP</button>
+            </div>
+        `;
+    }
 
     grid.innerHTML = cardsHtml;
 }
@@ -1428,17 +1661,52 @@ function addCurrentProductToCart() {
     updateCartUI(); closeModal('productModal'); showToast('تمت إضافة القطعة إلى السلة ◈');
 }
 
+function getCartPricing() {
+    const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const vipDiscountPct = activeVipMember ? Number(activeVipMember.discount || 0) : 0;
+    const discountAmount = Math.round((subtotal * vipDiscountPct) / 100);
+    const finalTotal = Math.max(0, subtotal - discountAmount);
+    return { subtotal, vipDiscountPct, discountAmount, finalTotal };
+}
+
+function applyReferralOrVipFromCart() {
+    const inp = document.getElementById('referralInputCode');
+    if (!inp) return;
+    const code = inp.value.trim().toUpperCase();
+    const matched = vipMembers.find(m => m.id.toUpperCase() === code);
+    if (matched) {
+        activeVipMember = matched;
+        syncVipSessionUI();
+        showToast(`تم تطبيق خصم عضوية VIP (${matched.discount}%) ◈`);
+    } else {
+        updateCartUI();
+    }
+}
+
 function updateCartUI() {
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0), totalAmount = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+    const { vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
     const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
-    const badge = document.getElementById('cartCountBadge'), grandTotal = document.getElementById('cmGrandTotal');
+    const badge = document.getElementById('cartCountBadge');
+    const grandTotal = document.getElementById('cmGrandTotal');
+    const discBox = document.getElementById('cartDiscountSummary');
     if (badge) badge.innerText = totalItems;
-    if (grandTotal) grandTotal.innerText = `${totalAmount} ${curr}`;
-    refreshBankQrCodes(totalAmount);
+    if (discBox) {
+        if (activeVipMember && discountAmount > 0) {
+            discBox.style.display = 'flex';
+            discBox.innerHTML = `<span>خصم VIP (${activeVipMember.name} — ${vipDiscountPct}%):</span><span>−${discountAmount} ${curr}</span>`;
+        } else {
+            discBox.style.display = 'none';
+        }
+    }
+    if (grandTotal) grandTotal.innerText = `${finalTotal} ${curr}`;
+    refreshBankQrCodes(finalTotal);
 }
 
 function openCartModal() {
     const c = document.getElementById('cartItemsContainer'), curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
+    const refInp = document.getElementById('referralInputCode');
+    if (refInp && activeVipMember && !refInp.value) refInp.value = activeVipMember.id;
     if (!c) return;
     c.innerHTML = cart.length === 0
         ? `<p style="text-align:center;color:#94a3b8;font-size:12px;padding:16px 0;">السلة فارغة حالياً</p>`
@@ -1463,14 +1731,16 @@ async function submitDirectStoreOrder() {
 
     const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
     const invoiceNo = 'EZ-' + Math.floor(100000 + Math.random() * 900000), todayStr = new Date().toLocaleDateString('ar-SA');
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0), totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+    const { subtotal, vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
     const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
     const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
-    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || 'لا يوجد', items: JSON.parse(JSON.stringify(cart)), totalItems, totalPrice };
+    const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
+    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
 
     try {
         await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, الإجمالي_النهائي: `${totalPrice} ر.س` })
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
         });
     } catch (e) {}
 
@@ -1495,24 +1765,55 @@ function showGeneratedInvoice(order) {
     document.getElementById('invClientAddressFull').innerText = order.fullAddress || '-';
     document.getElementById('invPackaging').innerText = order.packaging;
     document.getElementById('invPaymentMethod').innerText = order.paymentMethod || 'تحويل بنكي (الراجحي)';
+    const vipLine = document.getElementById('invVipLine');
+    if (vipLine) {
+        if (order.vipInfo) {
+            vipLine.style.display = 'block';
+            vipLine.innerText = `👑 عضوية VIP: ${order.vipInfo}`;
+        } else {
+            vipLine.style.display = 'none';
+        }
+    }
     document.getElementById('invBankSummaryRow').style.display = (order.isBankTransfer !== false) ? 'flex' : 'none';
     document.getElementById('invGrandTotalVal').innerText = order.totalPrice + ' ر.س';
     document.getElementById('invItemsTbody').innerHTML = order.items.map(item => `<tr><td>${item.nameAr} (${item.size})</td><td>${item.qty}</td><td>${item.qty * item.price} ر.س</td></tr>`).join('');
     document.getElementById('invWaShareBtn').onclick = () => {
         const receiptReminder = order.isBankTransfer ? '\n*(مرفق صورة إيصال التحويل البنكي)*' : '';
-        const msg = `*فاتورة عِزوة* #${order.invoiceNo}\nالعميل: ${order.clientName}\nالعنوان الوطني: ${order.fullAddress}\nالدفع: ${order.paymentMethod}\nالإجمالي: ${order.totalPrice} ر.س${receiptReminder}`;
+        const vipPart = order.vipInfo ? `\nعضوية VIP: ${order.vipInfo}` : '';
+        const msg = `*فاتورة عِزوة* #${order.invoiceNo}\nالعميل: ${order.clientName}\nالعنوان الوطني: ${order.fullAddress}\nالدفع: ${order.paymentMethod}${vipPart}\nالإجمالي: ${order.totalPrice} ر.س${receiptReminder}`;
         window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
     };
     document.getElementById('invoiceModal').classList.add('active');
 }
 
-function openPinModal() { document.getElementById('adminPinInput').value = ''; document.getElementById('pinErr').style.display = 'none'; document.getElementById('pinModal').classList.add('active'); }
+function openPinModal(target = 'orders') {
+    pendingPinTarget = target;
+    const title = document.getElementById('pinModalTitle');
+    if (title) title.innerText = target === 'dashboard' ? 'قفل لوحة التحكم' : 'قفل إدارة المتجر';
+    document.getElementById('adminPinInput').value = '';
+    document.getElementById('pinErr').style.display = 'none';
+    document.getElementById('pinModal').classList.add('active');
+}
+
 function verifyAdminPin(e) {
     e.preventDefault();
     if (document.getElementById('adminPinInput').value.trim() === STORE_CONFIG.adminPin) {
-        closeModal('pinModal'); renderAdminOrdersList(); renderAdminProductsList(); switchAdminTab('orders'); document.getElementById('adminModal').classList.add('active');
+        closeModal('pinModal');
+        if (pendingPinTarget === 'dashboard') {
+            renderVipMembersList();
+            renderEarlyProductsList();
+            loadSettingsForm();
+            switchControlPanelTab('vip');
+            document.getElementById('controlPanelModal').classList.add('active');
+        } else {
+            renderAdminOrdersList();
+            renderAdminProductsList();
+            switchAdminTab('orders');
+            document.getElementById('adminModal').classList.add('active');
+        }
     } else document.getElementById('pinErr').style.display = 'block';
 }
+
 function switchAdminTab(tab) { document.getElementById('adminOrdersTab').style.display = tab === 'orders' ? 'block' : 'none'; document.getElementById('adminProductsTab').style.display = tab === 'products' ? 'block' : 'none'; }
 function renderAdminOrdersList() {
     document.getElementById('adminOrdersList').innerHTML = savedOrders.length === 0 ? `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">لا توجد طلبات محلية بعد.</div>`
@@ -1525,11 +1826,119 @@ function renderAdminProductsList() {
 function addNewProduct(e) {
     e.preventDefault();
     const imgVal = document.getElementById('npImg').value.trim();
-    PRODUCTS.unshift({ id: 'ezwa-' + Date.now(), cat: 'tshirts', nameAr: document.getElementById('npName').value.trim(), nameEn: document.getElementById('npName').value.trim(), price: Number(document.getElementById('npPrice').value), sizes: document.getElementById('npSizes').value.split(',').map(s => s.trim()).filter(Boolean), videoUrl: STORE_CONFIG.defaultProductVideo, descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 %", descEn: "Box Fit • NFC • 100% Cotton", variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'برغندي', colorEn: 'Burgundy', swatch: '#D4AF37', bodyHex: '#151518', frontImage: imgVal, backImage: imgVal, image: imgVal }] });
+    const earlyMode = document.getElementById('npEarlyAccess') ? document.getElementById('npEarlyAccess').value : 'public';
+    PRODUCTS.unshift({ id: 'ezwa-' + Date.now(), cat: 'tshirts', nameAr: document.getElementById('npName').value.trim(), nameEn: document.getElementById('npName').value.trim(), price: Number(document.getElementById('npPrice').value), earlyAccessMode: earlyMode, sizes: document.getElementById('npSizes').value.split(',').map(s => s.trim()).filter(Boolean), videoUrl: STORE_CONFIG.defaultProductVideo, descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 %", descEn: "Box Fit • NFC • 100% Cotton", variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'برغندي', colorEn: 'Burgundy', swatch: '#D4AF37', bodyHex: '#151518', frontImage: imgVal, backImage: imgVal, image: imgVal }] });
     try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
     renderProducts(); renderAdminProductsList(); e.target.reset(); showToast('تمت إضافة القطعة ◈');
 }
 function deleteProduct(idx) { PRODUCTS.splice(idx, 1); try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {} renderProducts(); renderAdminProductsList(); }
+
+/* دوال لوحة التحكم الشاملة */
+function switchControlPanelTab(tab) {
+    document.getElementById('cpVipSection').style.display = tab === 'vip' ? 'block' : 'none';
+    document.getElementById('cpEarlySection').style.display = tab === 'early' ? 'block' : 'none';
+    document.getElementById('cpSettingsSection').style.display = tab === 'settings' ? 'block' : 'none';
+    document.getElementById('cpTabVipBtn').classList.toggle('active', tab === 'vip');
+    document.getElementById('cpTabEarlyBtn').classList.toggle('active', tab === 'early');
+    document.getElementById('cpTabSettingsBtn').classList.toggle('active', tab === 'settings');
+}
+
+function createVipMemberCard(e) {
+    e.preventDefault();
+    const name = document.getElementById('vipMemberNameInput').value.trim();
+    const customId = document.getElementById('vipMemberIdInput').value.trim().toUpperCase();
+    const discount = Number(document.getElementById('vipDiscountInput').value) || 0;
+    const joinDate = document.getElementById('vipJoinDateInput').value.trim() || new Date().toLocaleDateString('ar-SA');
+    if (!name) return;
+    const id = customId || `EZWA-VIP-${Math.floor(100 + Math.random() * 899)}`;
+    const newMember = { id, name, joinDate, discount };
+    vipMembers.unshift(newMember);
+    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+    e.target.reset();
+    document.getElementById('vipDiscountInput').value = '15';
+    document.getElementById('vipJoinDateInput').value = '2026/12/01';
+    renderVipMembersList();
+    showToast(`تم إصدار بطاقة ${id} لـ ${name} ◈`);
+}
+
+function renderVipMembersList() {
+    const list = document.getElementById('vipMembersList');
+    if (!list) return;
+    list.innerHTML = vipMembers.map((m, idx) => `
+        <div class="admin-prod-item">
+            <div>
+                <div style="font-weight:900;color:var(--gold-light);">${m.name} <span dir="ltr">(${m.id})</span></div>
+                <div style="font-size:10px;color:#cbd5e1;">خصم ${m.discount}% • انضمام: ${m.joinDate}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+                <button type="button" class="copy-iban-btn" onclick="previewMemberFromDashboard(${idx})">معاينة</button>
+                <button type="button" class="del-item-btn" onclick="deleteVipMember(${idx})">حذف</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function previewMemberFromDashboard(idx) {
+    const m = vipMembers[idx];
+    if (!m) return;
+    activeVipMember = m;
+    syncVipSessionUI();
+    closeModal('controlPanelModal');
+    openVipCardModal();
+}
+
+function deleteVipMember(idx) {
+    vipMembers.splice(idx, 1);
+    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+    renderVipMembersList();
+}
+
+function renderEarlyProductsList() {
+    const list = document.getElementById('cpEarlyProductsList');
+    if (!list) return;
+    list.innerHTML = PRODUCTS.map((p, idx) => {
+        const mode = p.earlyAccessMode || 'public';
+        return `
+            <div class="admin-prod-item" style="gap:8px;">
+                <div style="flex:1;">
+                    <div style="font-weight:800;">${p.nameAr}</div>
+                    <div style="font-size:10px;color:#cbd5e1;">${p.price} ر.س</div>
+                </div>
+                <select onchange="updateProductEarlyMode(${idx}, this.value)" style="width:auto;padding:5px 8px;font-size:10.5px;background:#0c0c10;color:#fff;border:1px solid rgba(212,175,55,0.45);border-radius:8px;">
+                    <option value="public" ${mode === 'public' ? 'selected' : ''}>متاح للجميع</option>
+                    <option value="hidden" ${mode === 'hidden' ? 'selected' : ''}>إخفاء كامل للزوار</option>
+                    <option value="teaser" ${mode === 'teaser' ? 'selected' : ''}>تنبيه تشويقي للزوار</option>
+                </select>
+            </div>
+        `;
+    }).join('');
+}
+
+function updateProductEarlyMode(idx, mode) {
+    if (!PRODUCTS[idx]) return;
+    PRODUCTS[idx].earlyAccessMode = mode;
+    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+    renderProducts();
+    showToast('تم تحديث حالة وصول القطعة ◈');
+}
+
+function loadSettingsForm() {
+    const titleEl = document.getElementById('uiStoreTitle');
+    const tInp = document.getElementById('cpStoreTitleInput');
+    const wInp = document.getElementById('cpWhatsappInput');
+    if (tInp && titleEl) tInp.value = titleEl.innerText;
+    if (wInp) wInp.value = STORE_CONFIG.whatsappNumber;
+}
+
+function saveControlPanelSettings() {
+    const titleEl = document.getElementById('uiStoreTitle');
+    const tInp = document.getElementById('cpStoreTitleInput');
+    const wInp = document.getElementById('cpWhatsappInput');
+    if (tInp && titleEl && tInp.value.trim()) titleEl.innerText = tInp.value.trim();
+    if (wInp && wInp.value.trim()) STORE_CONFIG.whatsappNumber = wInp.value.trim().replace(/\D/g, '');
+    showToast('تم حفظ إعدادات المتجر ◈');
+}
+
 function exportUpdatedHtmlCode() { navigator.clipboard.writeText('<!DOCTYPE html>\n' + document.documentElement.outerHTML).then(() => showToast('تم نسخ الكود المحدّث ◈')); }
 
 function toggleLang() {
@@ -1578,7 +1987,32 @@ function animateParticles() {
 }
 animateParticles();
 
-window.onload = function() { renderProducts(); updateCartUI(); };
+window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => speakHoloWelcome(false), 200);
+    const onFirstInteraction = () => {
+        if (!holoVoiceStarted && !holoVoiceFinished) speakHoloWelcome(false);
+    };
+    document.addEventListener('pointerdown', onFirstInteraction, { once: true });
+    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 4500);
+
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const vipParam = params.get('vip');
+        if (vipParam) {
+            const found = vipMembers.find(m => m.id.toUpperCase() === vipParam.toUpperCase());
+            if (found) {
+                activeVipMember = found;
+                dismissHoloWelcome();
+            }
+        }
+    } catch(e) {}
+});
+
+window.onload = function() {
+    syncVipSessionUI();
+    renderProducts();
+    updateCartUI();
+};
 </script>
 </body>
 </html>
