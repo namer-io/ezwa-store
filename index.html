@@ -1050,27 +1050,32 @@ function renderProducts() {
     if (!grid) return;
     const filtered = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
     const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
-    grid.innerHTML = filtered.map(p => {
-        const vIdx = selectedCardVariantIdx[p.id] || 0;
-        const activeVar = (p.variants || [])[vIdx] || (p.variants || [])[0];
-        const name = currentLang === 'ar' ? p.nameAr : (p.nameEn || p.nameAr);
-        const colorLabel = activeVar ? (currentLang === 'ar' ? activeVar.colorAr : activeVar.colorEn) : '';
-        const sizesTxt = (p.sizes || ["S","M","L","XL"]).join(' • ');
-        return `
-        <div class="product-holo-stage">
-            <div class="product-top-hud">
-                <button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button>
-                <span class="nfc-micro-chip">NFC ◈</span>
-            </div>
-            <div class="product-floater-visual" id="vis-${p.id}" onclick="openZoomLightbox('${p.id}', ${vIdx})">${renderVariantVisual(p, vIdx, 'front')}</div>
-            <div class="product-holo-beam"></div><div class="product-holo-pad"></div>
-            <div class="product-holo-meta" onclick="openProductModal('${p.id}')">
-                <div class="product-holo-name">${name}</div>
-                <div class="product-holo-bundle">${colorLabel ? colorLabel + ' • ' : ''}<span dir="ltr">${sizesTxt}</span></div>
-                <div class="product-holo-price">${p.price} ${curr}</div>
-            </div>
-        </div>`;
-    }).join('');
+    let cardsHtml = '';
+
+    filtered.forEach(p => {
+        const variants = (p.variants && p.variants.length) ? p.variants : [{}];
+        variants.forEach((activeVar, vIdx) => {
+            const name = currentLang === 'ar' ? p.nameAr : (p.nameEn || p.nameAr);
+            const colorLabel = activeVar ? (currentLang === 'ar' ? activeVar.colorAr : activeVar.colorEn) : '';
+            const sizesTxt = (p.sizes || ["S","M","L","XL"]).join(' • ');
+            cardsHtml += `
+            <div class="product-holo-stage">
+                <div class="product-top-hud">
+                    <button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button>
+                    <span class="nfc-micro-chip">NFC ◈</span>
+                </div>
+                <div class="product-floater-visual" id="vis-${p.id}-${vIdx}" onclick="openZoomLightbox('${p.id}', ${vIdx})">${renderVariantVisual(p, vIdx, 'front')}</div>
+                <div class="product-holo-beam"></div><div class="product-holo-pad"></div>
+                <div class="product-holo-meta" onclick="openProductModal('${p.id}', ${vIdx})">
+                    <div class="product-holo-name">${name}</div>
+                    <div class="product-holo-bundle">${colorLabel ? colorLabel + ' • ' : ''}<span dir="ltr">${sizesTxt}</span></div>
+                    <div class="product-holo-price">${p.price} ${curr}</div>
+                </div>
+            </div>`;
+        });
+    });
+
+    grid.innerHTML = cardsHtml;
 }
 
 function selectCategory(cat, el) {
