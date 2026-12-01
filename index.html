@@ -99,19 +99,26 @@ body{
     margin-bottom:10px;
 }
 .holo-figure-wrap{
-    width:210px;height:230px;
-    display:flex;align-items:center;justify-content:center;
+    width:215px;height:238px;
+    display:flex;align-items:flex-end;justify-content:center;
     position:relative;z-index:3;
+    margin-bottom:-10px;
     animation:zeroGravityFloat 3.6s ease-in-out infinite;
     filter:drop-shadow(0 0 22px rgba(212,175,55,0.75));
 }
 .holo-figure-wrap img.avatar-real,
 .holo-figure-wrap video.avatar-real{
-    width:100%;height:100%;object-fit:contain;
+    width:100%;height:100%;object-fit:contain;object-position:bottom center;
     mix-blend-mode:lighten;
     filter:contrast(1.12) brightness(1.06) saturate(1.15);
-    -webkit-mask-image:radial-gradient(ellipse 76% 84% at 50% 48%, #000 72%, transparent 98%);
-    mask-image:radial-gradient(ellipse 76% 84% at 50% 48%, #000 72%, transparent 98%);
+    -webkit-mask-image:
+        linear-gradient(to bottom, #000 72%, transparent 99%),
+        radial-gradient(ellipse 76% 86% at 50% 48%, #000 72%, transparent 99%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+        linear-gradient(to bottom, #000 72%, transparent 99%),
+        radial-gradient(ellipse 76% 86% at 50% 48%, #000 72%, transparent 99%);
+    mask-composite:intersect;
     border-radius:14px;
 }
 .holo-scan-line-overlay{
@@ -120,13 +127,13 @@ body{
     animation:fastScanMove 4s linear infinite;
 }
 .holo-stage-beam-glow{
-    width:180px;height:55px;margin-top:-22px;
+    width:184px;height:52px;margin-top:-18px;
     background:linear-gradient(to top, rgba(212,175,55,0.55) 0%, transparent 100%);
     clip-path:polygon(10% 0%, 90% 0%, 75% 100%, 25% 100%);
     animation:holoBeamFlicker 2.2s infinite alternate;z-index:2;
 }
 .holo-stage-emitter-base{
-    width:140px;height:16px;border-radius:50%;
+    width:146px;height:16px;border-radius:50%;
     background:radial-gradient(ellipse at center, #f5d69c 0%, #D4AF37 45%, #070709 80%);
     border:1.5px solid var(--gold-light);
     box-shadow:0 0 30px rgba(212,175,55,1);
@@ -735,9 +742,24 @@ const STORE_CONFIG = {
 };
 
 let holoWelcomeTimer = null;
+let holoVoicePlayed = false;
+
+function speakHoloWelcome() {
+    if (!('speechSynthesis' in window) || holoVoicePlayed) return;
+    try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('حياك الله في عِزوة، أزياء رجالية فاخرة مدمجة بتقنية إن إف سي في السدو السفلي.');
+        utter.lang = 'ar-SA';
+        utter.rate = 0.98;
+        utter.pitch = 1.02;
+        utter.onstart = () => { holoVoicePlayed = true; };
+        window.speechSynthesis.speak(utter);
+    } catch (e) {}
+}
 
 function dismissHoloWelcome() {
     if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     const el = document.getElementById('holoWelcomeOverlay');
     if (el) el.classList.add('hidden');
 }
@@ -753,10 +775,14 @@ function applyCustomHoloAvatar(e) {
             ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real"></video>`
             : `<img src="${url}" alt="هولوجرام عِزوة" class="avatar-real">`;
     }
+    holoVoicePlayed = false;
+    speakHoloWelcome();
     showToast('تم تفعيل الإسقاط الهولوجرامي الخاص بك ◈');
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    speakHoloWelcome();
+    document.addEventListener('pointerdown', speakHoloWelcome, { once: true });
     holoWelcomeTimer = setTimeout(dismissHoloWelcome, 5000);
 });
 
