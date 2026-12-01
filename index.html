@@ -80,6 +80,64 @@ body{
     100%{height:22px;}
 }
 
+/* شاشة الترحيب الهولوجرامية الافتتاحية */
+.holo-welcome-overlay{
+    position:fixed;inset:0;z-index:4500;
+    background:radial-gradient(circle at 50% 42%, rgba(212,175,55,0.16) 0%, #050507 68%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;text-align:center;
+    transition:opacity 0.65s ease, visibility 0.65s ease;
+}
+.holo-welcome-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.holo-avatar-stage{
+    position:relative;width:230px;height:250px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    margin-bottom:14px;
+}
+.holo-figure-wrap{
+    width:185px;height:205px;display:flex;align-items:center;justify-content:center;
+    position:relative;z-index:3;
+    filter:drop-shadow(0 0 18px rgba(212,175,55,0.65));
+    animation:zeroGravityFloat 3.4s ease-in-out infinite;
+}
+.holo-figure-wrap img, .holo-figure-wrap video{
+    width:100%;height:100%;object-fit:contain;border-radius:18px;
+    mix-blend-mode:screen;filter:sepia(0.85) saturate(2.1) hue-rotate(8deg) contrast(1.2);
+}
+.holo-scan-grid{
+    position:absolute;inset:8px 20px 26px 20px;pointer-events:none;z-index:4;
+    background:repeating-linear-gradient(to bottom, rgba(212,175,55,0.09) 0px, rgba(212,175,55,0.09) 1px, transparent 2px, transparent 5px);
+    mask-image:radial-gradient(ellipse at center, #000 55%, transparent 92%);
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 55%, transparent 92%);
+}
+.holo-stage-beam{
+    width:170px;height:46px;margin-top:-18px;
+    background:linear-gradient(to top, rgba(212,175,55,0.52) 0%, transparent 100%);
+    clip-path:polygon(8% 0%, 92% 0%, 70% 100%, 30% 100%);
+    animation:holoBeamFlicker 2.2s infinite alternate;z-index:2;
+}
+.holo-stage-base{
+    width:124px;height:14px;border-radius:50%;
+    background:radial-gradient(ellipse at center, #f5d69c 0%, #D4AF37 45%, #070709 80%);
+    border:1.5px solid var(--gold-light);
+    box-shadow:0 0 26px rgba(212,175,55,0.9);
+    position:relative;z-index:2;
+}
+.holo-stage-base::after{
+    content:'';position:absolute;inset:-7px;border-radius:50%;
+    border:1.2px solid rgba(212,175,55,0.65);animation:emitterPulseRing 1.9s infinite;
+}
+.holo-welcome-title{
+    font-family:'Readex Pro',sans-serif!important;font-size:20px;font-weight:700;
+    background:linear-gradient(180deg,#ffffff 20%,#f5d69c 70%,#c9a24b 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:6px;
+}
+.holo-welcome-sub{
+    font-size:12px;color:#e2e8f0;max-width:310px;line-height:1.65;margin-bottom:16px;
+}
+.holo-welcome-actions{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;}
+
 .screen-modal-box{
     width:100%;max-width:390px;
     background:linear-gradient(165deg,rgba(18,18,22,0.97) 0%,rgba(7,7,9,0.99) 100%);
@@ -463,6 +521,44 @@ body{
 </style>
 </head>
 <body>
+<div class="holo-welcome-overlay" id="holoWelcomeOverlay">
+    <div class="holo-avatar-stage">
+        <div class="holo-scan-grid"></div>
+        <div class="holo-scanline"></div>
+        <div class="holo-figure-wrap" id="holoFigureWrap">
+            <svg viewBox="0 0 200 220" width="180" height="200" fill="none">
+                <defs>
+                    <linearGradient id="holoGoldGrad" x1="100" y1="15" x2="100" y2="205" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="45%" stop-color="#f5d69c"/>
+                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.25"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="88" r="64" stroke="url(#holoGoldGrad)" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
+                <ellipse cx="100" cy="46" rx="31" ry="8" stroke="#f5d69c" stroke-width="2.6"/>
+                <ellipse cx="100" cy="51" rx="32" ry="8" stroke="#D4AF37" stroke-width="2"/>
+                <path d="M68 48 C56 76, 44 122, 36 164 L66 152 L76 112" stroke="url(#holoGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M132 48 C144 76, 156 122, 164 164 L134 152 L124 112" stroke="url(#holoGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M76 56 V84 C76 99, 87 110, 100 110 C113 110, 124 99, 124 84 V56" stroke="url(#holoGoldGrad)" stroke-width="1.6"/>
+                <path d="M44 186 C52 146, 74 132, 100 132 C126 132, 148 146, 156 186" stroke="url(#holoGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="100,146 112,158 100,170 88,158" stroke="#f5d69c" stroke-width="1.5" fill="rgba(212,175,55,0.16)"/>
+                <text x="100" y="161" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">عزوة</text>
+            </svg>
+        </div>
+        <div class="holo-stage-beam"></div>
+        <div class="holo-stage-base"></div>
+    </div>
+
+    <div class="holo-welcome-title">حيّاك الله في عِـزوة — EZWA</div>
+    <p class="holo-welcome-sub">أزياء رجالية بقَصّة بوكس فيت، طباعة دقيقة، وشريحة NFC مدمجة في السدو السفلي لتوثيق ملكية قطعتك.</p>
+
+    <input type="file" id="holoCustomAvatarInput" accept="image/*,video/*" style="display:none" onchange="applyCustomHoloAvatar(event)">
+    <div class="holo-welcome-actions">
+        <button type="button" class="primary-holo-btn" style="width:auto;padding:10px 26px;" onclick="dismissHoloWelcome()">دخول المتجر ◈</button>
+        <button type="button" class="screen-pill-btn" style="height:38px;padding:0 14px;" onclick="document.getElementById('holoCustomAvatarInput').click()">📁 إسقاط صورتي / فيديوي</button>
+    </div>
+</div>
+
 <div class="cyber-backdrop"></div><div class="cyber-grid-overlay"></div><canvas id="quantum-canvas"></canvas>
 <div class="store-shell">
     <div class="top-telemetry-bar">
@@ -646,6 +742,32 @@ const STORE_CONFIG = {
     bankDoc: "FL-749408046",
     bankIban: "SA6280000448608016270480"
 };
+
+let holoWelcomeTimer = null;
+
+function dismissHoloWelcome() {
+    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
+    const el = document.getElementById('holoWelcomeOverlay');
+    if (el) el.classList.add('hidden');
+}
+
+function applyCustomHoloAvatar(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
+    const url = URL.createObjectURL(file);
+    const wrap = document.getElementById('holoFigureWrap');
+    if (wrap) {
+        wrap.innerHTML = file.type.startsWith('video/')
+            ? `<video src="${url}" autoplay loop muted playsinline></video>`
+            : `<img src="${url}" alt="هولوجرام عِزوة">`;
+    }
+    showToast('تم تفعيل الإسقاط الهولوجرامي الخاص بك ◈');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 4000);
+});
 
 let uploadedReceiptName = '';
 
