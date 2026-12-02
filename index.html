@@ -888,7 +888,8 @@ body{
         </div>
     </div>
 </div>
-    <!-- نافذة تعديل قطعة قائمة وصورها -->
+
+<!-- نافذة تعديل قطعة قائمة وصورها -->
 <div class="holo-modal-overlay" id="editProductModal" onclick="closeModal('editProductModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -2207,7 +2208,10 @@ async function saveEditedProduct(e) {
     const newName = document.getElementById('epName').value.trim();
     const newPrice = Number(document.getElementById('epPrice').value) || p.price;
     const newColor = document.getElementById('epColorName').value.trim() || 'برغندي';
-    const newSizes = document.getElementById('epSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+    const newSizes = document.getElementById('epSizes').value
+        .split(/[,،/\s]+/)
+        .map(s => s.trim().toUpperCase())
+        .filter(Boolean);
     const newFront = document.getElementById('epImg').value.trim();
     const newBack = document.getElementById('epBackImg').value.trim() || newFront;
     const newEarly = document.getElementById('epEarlyAccess').value || 'public';
@@ -2243,6 +2247,10 @@ async function addNewProduct(e) {
     const imgVal = document.getElementById('npImg').value.trim();
     const backImgVal = document.getElementById('npBackImg').value.trim() || imgVal;
     const earlyMode = document.getElementById('npEarlyAccess') ? document.getElementById('npEarlyAccess').value : 'public';
+    const parsedSizes = document.getElementById('npSizes').value
+        .split(/[,،/\s]+/)
+        .map(s => s.trim().toUpperCase())
+        .filter(Boolean);
     PRODUCTS.unshift({
         id: 'ezwa-' + Date.now(),
         cat: 'tshirts',
@@ -2250,7 +2258,7 @@ async function addNewProduct(e) {
         nameEn: document.getElementById('npName').value.trim(),
         price: Number(document.getElementById('npPrice').value),
         earlyAccessMode: earlyMode,
-        sizes: document.getElementById('npSizes').value.split(',').map(s => s.trim()).filter(Boolean),
+        sizes: parsedSizes.length ? parsedSizes : ["S", "M", "L", "XL"],
         videoUrl: STORE_CONFIG.defaultProductVideo,
         descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 %",
         descEn: "Box Fit • NFC • 100% Cotton",
