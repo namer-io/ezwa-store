@@ -888,6 +888,44 @@ body{
         </div>
     </div>
 </div>
+    <!-- نافذة تعديل قطعة قائمة وصورها -->
+<div class="holo-modal-overlay" id="editProductModal" onclick="closeModal('editProductModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>✏️ تعديل القطعة والصور</h3>
+            <button type="button" class="close-x" onclick="closeModal('editProductModal')">×</button>
+        </div>
+        <form onsubmit="saveEditedProduct(event)">
+            <input type="hidden" id="epIndex">
+            <div class="admin-field"><label>اسم القطعة *:</label><input type="text" id="epName" required></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="admin-field"><label>السعر (ر.س) *:</label><input type="number" id="epPrice" required></div>
+                <div class="admin-field"><label>اللون:</label><input type="text" id="epColorName"></div>
+            </div>
+            <div class="admin-field"><label>المقاسات:</label><input type="text" id="epSizes" required style="direction:ltr;"></div>
+            <div class="admin-field">
+                <label>صورة الأمام (رابط أو اسم الملف):</label>
+                <input type="text" id="epImg" style="direction:ltr;">
+                <input type="file" id="epFrontFileInput" accept="image/*" style="display:none" onchange="handleEditProductImageFile(event, 'front')">
+                <button type="button" class="screen-pill-btn" id="epFrontFileBtn" style="margin-top:5px;" onclick="document.getElementById('epFrontFileInput').click()"><span>📁</span><span>رفع صورة أمام جديدة من الجهاز</span></button>
+            </div>
+            <div class="admin-field">
+                <label>صورة الخلف (اختياري):</label>
+                <input type="text" id="epBackImg" style="direction:ltr;">
+                <input type="file" id="epBackFileInput" accept="image/*" style="display:none" onchange="handleEditProductImageFile(event, 'back')">
+                <button type="button" class="screen-pill-btn" id="epBackFileBtn" style="margin-top:5px;" onclick="document.getElementById('epBackFileInput').click()"><span>📁</span><span>رفع صورة خلف جديدة من الجهاز</span></button>
+            </div>
+            <div class="admin-field"><label>حالة الوصول المبكر (VIP):</label>
+                <select id="epEarlyAccess">
+                    <option value="public">متاح للجميع</option>
+                    <option value="hidden">إخفاء كامل عن غير الأعضاء</option>
+                    <option value="teaser">تنبيه تشويقي للزوار</option>
+                </select>
+            </div>
+            <button type="submit" class="primary-holo-btn" id="epSaveBtn">💾 حفظ التعديلات</button>
+        </form>
+    </div>
+</div>
 
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
 <script>
@@ -2112,12 +2150,94 @@ function renderAdminProductsList() {
                     <option value="hidden" ${mode === 'hidden' ? 'selected' : ''}>إخفاء للزوار</option>
                     <option value="teaser" ${mode === 'teaser' ? 'selected' : ''}>تنبيه تشويقي</option>
                 </select>
-                <button type="button" class="del-item-btn" onclick="deleteProduct(${idx})">حذف</button>
+               <button type="button" class="copy-iban-btn" onclick="openEditProductModal(${idx})">تعديل</button> <button type="button" class="del-item-btn" onclick="deleteProduct(${idx})">حذف</button>
             </div>
         `;
     }).join('');
 }
+async function handleEditProductImageFile(e, side) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const isBack = side === 'back';
+    const btn = document.getElementById(isBack ? 'epBackFileBtn' : 'epFrontFileBtn');
+    const inp = document.getElementById(isBack ? 'epBackImg' : 'epImg');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
+    }
+    const url = await uploadImageFileToCloud(file);
+    if (url && inp) {
+        inp.value = url;
+        showToast(isBack ? 'تم تجهيز صورة الخلف الجديدة ◈' : 'تم تجهيز صورة الأمام الجديدة ◈');
+    }
+    if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml || '<span>📁</span><span>رفع صورة من الجهاز</span>';
+    }
+}
 
+function openEditProductModal(idx) {
+    const p = PRODUCTS[idx];
+    if (!p) return;
+    const v = (p.variants && p.variants[0]) || {};
+    document.getElementById('epIndex').value = idx;
+    document.getElementById('epName').value = p.nameAr || '';
+    document.getElementById('epPrice').value = p.price || 199;
+    document.getElementById('epColorName').value = v.colorAr || '';
+    document.getElementById('epSizes').value = (p.sizes || ["S", "M", "L", "XL"]).join(', ');
+    document.getElementById('epImg').value = v.frontImage || v.image || '';
+    document.getElementById('epBackImg').value = v.backImage || '';
+    document.getElementById('epEarlyAccess').value = p.earlyAccessMode || 'public';
+    document.getElementById('editProductModal').classList.add('active');
+}
+
+async function saveEditedProduct(e) {
+    e.preventDefault();
+    const idx = Number(document.getElementById('epIndex').value);
+    const p = PRODUCTS[idx];
+    if (!p) return;
+
+    const btn = document.getElementById('epSaveBtn');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'جاري الحفظ...';
+    }
+
+    const newName = document.getElementById('epName').value.trim();
+    const newPrice = Number(document.getElementById('epPrice').value) || p.price;
+    const newColor = document.getElementById('epColorName').value.trim() || 'برغندي';
+    const newSizes = document.getElementById('epSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+    const newFront = document.getElementById('epImg').value.trim();
+    const newBack = document.getElementById('epBackImg').value.trim() || newFront;
+    const newEarly = document.getElementById('epEarlyAccess').value || 'public';
+
+    p.nameAr = newName;
+    p.nameEn = newName;
+    p.price = newPrice;
+    p.sizes = newSizes.length ? newSizes : (p.sizes || ["S", "M", "L", "XL"]);
+    p.earlyAccessMode = newEarly;
+
+    if (!Array.isArray(p.variants) || !p.variants.length) {
+        p.variants = [{ colorAr: newColor, colorEn: newColor, swatch: '#D4AF37', bodyHex: '#151518' }];
+    }
+    p.variants[0].colorAr = newColor;
+    p.variants[0].colorEn = newColor;
+    p.variants[0].frontImage = newFront;
+    p.variants[0].backImage = newBack;
+    p.variants[0].image = newFront;
+
+    await persistProductsState();
+    renderProducts();
+    renderAdminProductsList();
+
+    if (btn) {
+        btn.disabled = false;
+        btn.innerText = '💾 حفظ التعديلات';
+    }
+    closeModal('editProductModal');
+    showToast('تم حفظ تعديلات القطعة والصور ◈');
+}
 async function addNewProduct(e) {
     e.preventDefault();
     const imgVal = document.getElementById('npImg').value.trim();
