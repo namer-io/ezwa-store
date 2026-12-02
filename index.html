@@ -1276,14 +1276,7 @@ function dismissHoloWelcome() {
     stopHoloWelcomeVoice();
     const el = document.getElementById('holoWelcomeOverlay');
     if (el) el.classList.add('hidden');
-}    if (holoWelcomeTimer) {
-        clearTimeout(holoWelcomeTimer);
-        holoWelcomeTimer = null;
-    }
-    const el = document.getElementById('holoWelcomeOverlay');
-    if (el) el.classList.add('hidden');
 }
-
 function applyCustomHoloAvatar(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
