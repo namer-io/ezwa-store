@@ -863,7 +863,30 @@ body{
     </div>
 
     <div class="zoom-stage-area" id="zoomStageArea" onclick="handleZoomStageClick()">
-        <div class="zoom-media-wrap" id="zoomMediaWrap"></div>
+        <div class="zoom-media-wrap" id="zoomMediaWrap">
+            <!-- نقاط التفاصيل التفاعلية على القطعة -->
+            <div class="ezwa-hotspots-layer" id="ezwaHotspotsLayer" onclick="event.stopPropagation()">
+                <button type="button" class="ezwa-hotspot-dot" style="top: 26%; left: 32%;" data-point="boxfit" onclick="selectEzwaHotspot('boxfit')">
+                    <span>1</span>
+                </button>
+                <button type="button" class="ezwa-hotspot-dot" style="top: 44%; left: 52%;" data-point="print" onclick="selectEzwaHotspot('print')">
+                    <span>2</span>
+                </button>
+                <button type="button" class="ezwa-hotspot-dot" style="top: 82%; left: 50%;" data-point="nfc" onclick="selectEzwaHotspot('nfc')">
+                    <span>3</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقة عرض تفاصيل النقطة المختارة -->
+        <div class="ezwa-hotspot-card" id="ezwaHotspotCard" onclick="event.stopPropagation()" style="display:none;">
+            <div class="ezwa-hotspot-card-head">
+                <strong id="ezwaHotspotTitle">تفصيل القطعة</strong>
+                <button type="button" class="ezwa-hotspot-close" onclick="closeEzwaHotspotCard()">×</button>
+            </div>
+            <p id="ezwaHotspotDesc"></p>
+        </div>
+
         <div class="fabric-hotspot-tag" id="zoomHotspotTag">◈ قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %</div>
     </div>
 
@@ -878,6 +901,10 @@ body{
         </div>
         <button type="button" class="primary-holo-btn" style="padding:10px 24px;" onclick="openOrderFromZoom()">
             <span>🛍️</span>
+            <span>اطلب الآن</span>
+        </button>
+    </div>
+</div>
             <span>اختر المقاس واطلب هذه القطعة</span>
         </button>
     </div>
@@ -2234,6 +2261,43 @@ function closeZoomLightbox() {
     if (vid) vid.pause();
     document.getElementById('zoomLightbox').classList.remove('active');
     document.getElementById('zoomStageArea').classList.remove('zoomed-in');
+}
+
+const EZWA_HOTSPOT_DETAILS = {
+    boxfit: {
+        title: "1. قصّة البوكس فيت (Box Fit)",
+        desc: "قصّة عصرية مريحة ومحددة الحضور تمنح حركة مرنة ومظهراً متوازناً يليق بأزياء عِزوة الرجالية."
+    },
+    print: {
+        title: "2. طباعة عالية الثبات",
+        desc: "شعار وتصاميم عِزوة منفّذة بطباعة دقيقة وثابتة على القماش دون تطريز."
+    },
+    nfc: {
+        title: "3. شريحة NFC في السدو السفلي",
+        desc: "شريحة ذكية مدمجة أسفل في السدو السفلي لتوثيق القطعة والوصول السريع لتجربتها الرقمية."
+    }
+};
+
+function selectEzwaHotspot(key) {
+    const info = EZWA_HOTSPOT_DETAILS[key];
+    const card = document.getElementById('ezwaHotspotCard');
+    const titleEl = document.getElementById('ezwaHotspotTitle');
+    const descEl = document.getElementById('ezwaHotspotDesc');
+    if (!info || !card || !titleEl || !descEl) return;
+
+    titleEl.textContent = info.title;
+    descEl.textContent = info.desc;
+    card.style.display = 'block';
+
+    document.querySelectorAll('.ezwa-hotspot-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.dataset.point === key);
+    });
+}
+
+function closeEzwaHotspotCard() {
+    const card = document.getElementById('ezwaHotspotCard');
+    if (card) card.style.display = 'none';
+    document.querySelectorAll('.ezwa-hotspot-dot').forEach(dot => dot.classList.remove('active'));
 }
 
 function openOrderFromZoom() {
