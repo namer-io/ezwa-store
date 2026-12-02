@@ -1242,6 +1242,12 @@ function speakHoloWelcome(forceReplay = false) {
             audio.src = clipUrl;
             ezwaWelcomeAudio = audio;
 
+          const audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = clipUrl;
+            audio.playbackRate = 1.25;
+            ezwaWelcomeAudio = audio;
+
             audio.onended = () => {
                 holoVoiceFinished = true;
                 ezwaWelcomeAudio = null;
