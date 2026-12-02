@@ -155,8 +155,7 @@ body{
 }
 .holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-/* عرض الصورة الهولوجرامية 201918.jfif بحركة وتفاعل */
-.ezwa-photo-holo-stage{
+<img src="201918.png" alt="شخصية عِزوة الهولوجرامية" class="avatar-real" id="holoAvatarImg" onerror="this.src='ezwa-logo.png';">.ezwa-photo-holo-stage{
     position:relative;
     width:100%;
     max-width:340px;
@@ -625,8 +624,7 @@ body{
     <div class="holo-avatar-stage">
         <div class="holo-scan-line-overlay"></div>
         <div class="holo-figure-wrap" id="holoFigureWrap">
-            <img src="201918.jfif" alt="شخصية عِزوة الهولوجرامية" class="avatar-real" id="holoAvatarImg" onerror="this.src='ezwa-logo.png';">
-        </div>
+<img src="201918.png" alt="مضيف عِزوة الهولوجرامي" class="ezwa-photo-holo-img" onerror="this.src='ezwa-logo.png';">        </div>
         <div class="holo-stage-beam-glow"></div>
         <div class="holo-stage-emitter-base"></div>
     </div>
@@ -841,7 +839,7 @@ body{
      ontouchmove="tiltEzwaPhotoStage(event, 'hostPhotoHoloStage')"
      onmouseleave="resetEzwaPhotoStage('hostPhotoHoloStage')"
      ontouchend="resetEzwaPhotoStage('hostPhotoHoloStage')">
-    <img src="201918.jfif" alt="مضيف عِزوة الهولوجرامي" class="ezwa-photo-holo-img" onerror="this.src='ezwa-logo.png';">
+const EZWA_HOLO_CHARACTER_IMG = "201918.png";
     <div class="ezwa-photo-scan"></div>
     <button type="button" class="ezwa-hotspot-zone" style="bottom:14.5%;left:31%;width:38%;height:7.5%;" title="اسألني عن أي شيء" onclick="startVoiceRecognition()"></button>
 </div>
