@@ -84,9 +84,13 @@ body{
     0%{height:5px;}
     100%{height:22px;}
 }
-@keyframes lipSyncPulse{
-    0%,100%{transform:translateX(-50%) scaleY(0.35) scaleX(0.9);opacity:0.45;}
-    50%{transform:translateX(-50%) scaleY(1.25) scaleX(1.15);opacity:0.95;}
+@keyframes lipSyncMouth{
+    0%,100%{ry:1.1;opacity:0.55;}
+    50%{ry:3.8;opacity:1;}
+}
+@keyframes holoRingOrbit{
+    0%{transform:rotateX(72deg) rotateZ(0deg);}
+    100%{transform:rotateX(72deg) rotateZ(360deg);}
 }
 @keyframes holoCardSheen{
     0%{transform:translateX(-140%) rotate(22deg);}
@@ -163,38 +167,65 @@ body{
 }
 .holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-/* المضيف الهولوجرامي التفاعلي داخل المستشار */
+/* المضيف الهولوجرامي التفاعلي داخل الشاشة السوداء */
 .interactive-host-stage{
     position:relative;
     width:100%;
-    min-height:215px;
-    border-radius:18px;
+    min-height:262px;
+    border-radius:20px;
     background:
-        radial-gradient(circle at 50% 28%, rgba(56,189,248,0.18), transparent 55%),
-        radial-gradient(circle at 50% 85%, rgba(212,175,55,0.22), transparent 60%),
-        #07080d;
-    border:1px solid rgba(56,189,248,0.45);
-    box-shadow:inset 0 0 26px rgba(56,189,248,0.12), 0 10px 24px rgba(0,0,0,0.75);
+        radial-gradient(circle at 50% 34%, rgba(56,189,248,0.22), transparent 52%),
+        radial-gradient(circle at 50% 88%, rgba(56,189,248,0.28), transparent 58%),
+        #04060b;
+    border:1.2px solid rgba(56,189,248,0.58);
+    box-shadow:inset 0 0 32px rgba(56,189,248,0.16), 0 12px 28px rgba(0,0,0,0.85);
     display:grid;
-    grid-template-columns:1fr 122px 1fr;
+    grid-template-columns:1fr 144px 1fr;
     align-items:center;
-    gap:6px;
-    padding:10px 8px 14px 8px;
+    gap:5px;
+    padding:34px 7px 14px 7px;
     margin-bottom:9px;
     overflow:hidden;
-    perspective:700px;
+    perspective:750px;
+}
+.interactive-host-stage::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(rgba(56,189,248,0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, transparent 60%, rgba(56,189,248,0.12) 100%);
+    background-size:18px 18px, 100% 100%;
+    pointer-events:none;
+}
+.host-speech-bubble{
+    position:absolute;
+    top:7px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(6,13,26,0.94);
+    border:1px solid rgba(56,189,248,0.72);
+    box-shadow:0 0 16px rgba(56,189,248,0.28);
+    color:#e0f2fe;
+    font-size:9.5px;
+    font-weight:800;
+    padding:3px 12px;
+    border-radius:12px;
+    white-space:nowrap;
+    z-index:7;
 }
 .host-side-cards{
     display:flex;
     flex-direction:column;
     gap:6px;
-    z-index:4;
+    z-index:5;
 }
 .host-hud-chip{
-    background:rgba(10,14,24,0.88);
-    border:1px solid rgba(56,189,248,0.45);
+    background:rgba(7,14,28,0.9);
+    border:1px solid rgba(56,189,248,0.55);
+    box-shadow:inset 0 0 10px rgba(56,189,248,0.12);
     border-radius:10px;
-    padding:5px 7px;
+    padding:6px 7px;
     font-size:9.3px;
     font-weight:800;
     color:#e0f2fe;
@@ -206,104 +237,90 @@ body{
 .host-hud-chip:hover{
     border-color:var(--gold-light);
     color:var(--gold-light);
+    box-shadow:0 0 14px rgba(56,189,248,0.35);
     transform:translateY(-1px);
 }
 .host-hud-chip span{
     display:block;
     font-size:8px;
-    color:#94a3b8;
+    color:#7dd3fc;
     font-weight:600;
 }
 .host-center-rig{
     position:relative;
-    height:185px;
+    height:212px;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:flex-end;
     transform-style:preserve-3d;
     transition:transform 0.14s ease-out;
-    z-index:3;
+    z-index:4;
 }
-.host-avatar-body{
+.host-wireframe-wrap{
     position:relative;
-    width:116px;
-    height:152px;
+    width:142px;
+    height:186px;
     display:flex;
     align-items:flex-end;
     justify-content:center;
-    filter:drop-shadow(0 0 14px rgba(56,189,248,0.65)) drop-shadow(0 0 18px rgba(212,175,55,0.35));
+    filter:drop-shadow(0 0 14px rgba(56,189,248,0.85));
 }
-.host-avatar-body img{
+.host-wireframe-wrap svg{
     width:100%;
     height:100%;
-    object-fit:contain;
-    object-position:bottom center;
-    mix-blend-mode:lighten;
-    filter:contrast(1.16) brightness(1.08) hue-rotate(-8deg);
-    -webkit-mask-image:linear-gradient(to bottom, #000 76%, transparent 100%);
-    mask-image:linear-gradient(to bottom, #000 76%, transparent 100%);
+    overflow:visible;
 }
-.host-lip-sync-node{
-    position:absolute;
-    top:31%;
-    left:50%;
-    width:16px;
-    height:7px;
-    border-radius:50%;
-    background:radial-gradient(ellipse at center, #7dd3fc 0%, rgba(56,189,248,0.2) 70%, transparent 100%);
-    box-shadow:0 0 10px #38bdf8;
-    transform:translateX(-50%) scaleY(0.2);
-    opacity:0;
-    pointer-events:none;
-    z-index:5;
-}
-.interactive-host-stage.speaking .host-lip-sync-node{
-    animation:lipSyncPulse 0.22s ease-in-out infinite;
-}
-.host-eye-glint{
-    position:absolute;
-    top:22.5%;
-    left:50%;
-    width:26px;
-    height:4px;
-    transform:translateX(-50%);
-    background:radial-gradient(circle at 28% 50%, rgba(125,211,252,0.85) 0 2px, transparent 3px),
-               radial-gradient(circle at 72% 50%, rgba(125,211,252,0.85) 0 2px, transparent 3px);
-    pointer-events:none;
+.host-head-group{
+    transform-origin:70px 44px;
     transition:transform 0.12s ease-out;
 }
-.host-holo-ring{
+.host-eyes-group{
+    transition:transform 0.1s ease-out;
+}
+.interactive-host-stage.speaking .host-mouth-ellipse{
+    animation:lipSyncMouth 0.2s ease-in-out infinite;
+}
+.host-orbit-ring-1{
     position:absolute;
-    width:124px;
-    height:24px;
+    width:136px;
+    height:42px;
     border-radius:50%;
-    border:1px solid rgba(56,189,248,0.5);
-    bottom:26px;
+    border:1.2px solid rgba(56,189,248,0.68);
+    top:62px;
+    pointer-events:none;
+    box-shadow:0 0 12px rgba(56,189,248,0.35);
+}
+.host-orbit-ring-2{
+    position:absolute;
+    width:126px;
+    height:34px;
+    border-radius:50%;
+    border:1px dashed rgba(125,211,252,0.72);
+    bottom:32px;
     pointer-events:none;
 }
-.host-emitter-disc{
-    width:106px;
-    height:13px;
+.host-pedestal-base{
+    width:136px;
+    height:24px;
     border-radius:50%;
-    background:radial-gradient(ellipse at center, #7dd3fc 0%, #0284c7 48%, #070709 85%);
-    border:1.2px solid #7dd3fc;
-    box-shadow:0 0 20px rgba(56,189,248,0.85);
+    background:
+        radial-gradient(ellipse at center, #bae6fd 0%, #38bdf8 34%, #081224 68%, #04060b 100%);
+    border:1.5px solid #7dd3fc;
+    box-shadow:0 0 26px rgba(56,189,248,0.95), inset 0 0 10px #e0f2fe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:3;
 }
-.host-speech-pill{
-    position:absolute;
-    top:6px;
-    left:50%;
-    transform:translateX(-50%);
-    background:rgba(7,12,22,0.92);
-    border:1px solid rgba(56,189,248,0.55);
-    color:#bae6fd;
-    font-size:9px;
-    font-weight:800;
-    padding:2px 10px;
-    border-radius:999px;
-    white-space:nowrap;
-    z-index:6;
+.host-pedestal-base span{
+    font-family:'Orbitron',sans-serif!important;
+    font-size:7.5px;
+    font-weight:900;
+    letter-spacing:1.4px;
+    color:#e0f2fe;
+    text-shadow:0 0 8px #38bdf8;
 }
 
 .screen-modal-box{
@@ -585,34 +602,25 @@ body{
     color:#070709;border-color:var(--gold-light);
 }
 
-/* بطاقة VIP الهولوجرامية التفاعلية 3D */
+/* بطاقة VIP الهولوجرامية ذات الإطار المشطوف المزدوج (سماوي + ذهبي) */
 .vip-holo-card-3d{
     position:relative;
-    border-radius:22px;
-    padding:2px;
-    background:linear-gradient(135deg, #38bdf8 0%, #D4AF37 45%, #f5d69c 72%, #38bdf8 100%);
-    box-shadow:0 16px 38px rgba(0,0,0,0.85), 0 0 28px rgba(56,189,248,0.25), 0 0 24px rgba(212,175,55,0.25);
+    padding:3px;
+    clip-path:polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+    background:linear-gradient(135deg, #38bdf8 0%, #0284c7 35%, #f59e0b 68%, #D4AF37 100%);
+    box-shadow:0 18px 42px rgba(0,0,0,0.9), 0 0 28px rgba(56,189,248,0.35), 0 0 26px rgba(212,175,55,0.32);
     transform-style:preserve-3d;
     transition:transform 0.16s ease-out;
-    overflow:hidden;
 }
 .vip-holo-card-inner{
     position:relative;
-    border-radius:20px;
-    padding:16px 15px;
+    clip-path:polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+    padding:12px 13px 14px 13px;
     background:
-        radial-gradient(circle at 22% 18%, rgba(56,189,248,0.18), transparent 46%),
-        radial-gradient(circle at 82% 82%, rgba(212,175,55,0.2), transparent 52%),
-        linear-gradient(160deg, #10131d 0%, #07080c 58%, #15120b 100%);
+        radial-gradient(circle at 20% 25%, rgba(56,189,248,0.22), transparent 48%),
+        radial-gradient(circle at 82% 75%, rgba(245,158,11,0.22), transparent 50%),
+        linear-gradient(160deg, #0b111e 0%, #06080f 55%, #161108 100%);
     overflow:hidden;
-}
-.vip-holo-card-inner::before{
-    content:'';
-    position:absolute;
-    inset:6px;
-    border:1px solid rgba(212,175,55,0.34);
-    border-radius:15px;
-    pointer-events:none;
 }
 .vip-holo-sheen{
     position:absolute;
@@ -620,89 +628,129 @@ body{
     left:0;
     width:45%;
     height:180%;
-    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), rgba(56,189,248,0.16), transparent);
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.16), rgba(56,189,248,0.18), transparent);
     pointer-events:none;
     animation:holoCardSheen 4.8s ease-in-out infinite;
 }
-.vip-hud-top{
+.vip-crown-header{
+    text-align:center;
+    margin-bottom:8px;
+    position:relative;
+    z-index:2;
+}
+.vip-crown-title{
+    display:inline-block;
+    font-family:'Orbitron',sans-serif!important;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.8px;
+    color:#e0f2fe;
+    padding:3px 16px;
+    background:linear-gradient(90deg, rgba(56,189,248,0.2), rgba(212,175,55,0.22));
+    border:1px solid rgba(125,211,252,0.65);
+    clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+.vip-hud-capsule{
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:8px;
+    background:rgba(7,13,26,0.88);
+    border:1px solid rgba(56,189,248,0.52);
+    border-radius:12px;
+    padding:8px 10px;
     margin-bottom:10px;
     position:relative;
     z-index:2;
 }
-.vip-tier-pill{
-    font-family:'Orbitron',sans-serif!important;
-    font-size:9px;
-    font-weight:900;
-    letter-spacing:1px;
-    padding:4px 10px;
-    border-radius:999px;
-    background:rgba(56,189,248,0.14);
-    border:1px solid rgba(56,189,248,0.55);
-    color:#7dd3fc;
+.vip-hud-lines{
+    text-align:start;
+    font-size:10px;
+    line-height:1.65;
+    color:#e0f2fe;
+    font-weight:700;
 }
-.vip-fingerprint-badge{
-    width:32px;
-    height:32px;
+.vip-hud-lines strong{
+    color:var(--gold-light);
+    font-family:'Orbitron',sans-serif!important;
+}
+.vip-biometric-box{
+    width:40px;
+    height:40px;
     border-radius:10px;
-    border:1px solid rgba(212,175,55,0.55);
-    background:rgba(212,175,55,0.1);
+    border:1px solid rgba(212,175,55,0.65);
+    background:radial-gradient(circle, rgba(56,189,248,0.2), rgba(7,9,15,0.95));
     display:flex;
     align-items:center;
     justify-content:center;
-    color:var(--gold-light);
-    font-size:14px;
+    flex-shrink:0;
 }
 .vip-card-center-emblem{
     position:relative;
-    width:78px;
-    height:78px;
-    margin:4px auto 8px auto;
+    width:96px;
+    height:96px;
+    margin:4px auto 10px auto;
     border-radius:50%;
-    border:1.5px solid rgba(212,175,55,0.65);
-    background:radial-gradient(circle, rgba(212,175,55,0.22), rgba(7,8,12,0.95));
-    box-shadow:0 0 24px rgba(212,175,55,0.35), inset 0 0 14px rgba(56,189,248,0.2);
+    border:1.5px solid rgba(212,175,55,0.75);
+    background:radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(212,175,55,0.16) 55%, rgba(6,8,14,0.96) 100%);
+    box-shadow:0 0 28px rgba(56,189,248,0.35), 0 0 22px rgba(212,175,55,0.32);
     display:flex;
     align-items:center;
     justify-content:center;
     z-index:2;
 }
-.vip-card-logo{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.55));}
-.vip-card-name{font-size:17px;font-weight:900;color:#fff;text-align:center;position:relative;z-index:2;}
-.vip-card-id-str{font-family:'Orbitron',sans-serif!important;font-size:11px;font-weight:800;color:#7dd3fc;text-align:center;letter-spacing:1px;margin-top:2px;position:relative;z-index:2;}
-.vip-stats-grid{
+.vip-card-center-emblem::after{
+    content:'';
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    border:1px dashed rgba(56,189,248,0.6);
+    animation:emitterPulseRing 2.6s infinite;
+}
+.vip-card-logo{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(212,175,55,0.7));}
+.vip-bottom-split{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:6px;
-    margin:10px 0;
+    grid-template-columns:86px 1fr;
+    gap:8px;
+    align-items:stretch;
     position:relative;
     z-index:2;
 }
-.vip-stat-cell{
-    background:rgba(7,9,15,0.86);
-    border:1px solid rgba(212,175,55,0.35);
-    border-radius:11px;
-    padding:6px 4px;
+.vip-crest-badge-box{
+    background:rgba(7,12,22,0.92);
+    border:1px solid rgba(56,189,248,0.62);
+    border-radius:14px;
+    padding:7px 4px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
     text-align:center;
 }
-.vip-stat-lbl{font-size:8.5px;color:#94a3b8;font-weight:700;}
-.vip-stat-val{font-size:11px;color:var(--gold-light);font-weight:900;margin-top:2px;}
-.vip-bottom-dock{
+.vip-crest-badge-box strong{
+    font-family:'Orbitron',sans-serif!important;
+    font-size:8.5px;
+    color:#7dd3fc;
+    margin-top:4px;
+}
+.vip-crest-badge-box span{
+    font-size:8px;
+    color:var(--gold-light);
+    font-weight:800;
+}
+.vip-ability-panel{
+    background:rgba(16,12,7,0.92);
+    border:1px solid rgba(245,158,11,0.72);
+    box-shadow:inset 0 0 12px rgba(245,158,11,0.16);
+    border-radius:14px;
+    padding:7px 8px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
-    background:rgba(7,9,15,0.9);
-    border:1px solid rgba(56,189,248,0.35);
-    border-radius:14px;
-    padding:8px 10px;
-    position:relative;
-    z-index:2;
+    gap:7px;
 }
-.vip-card-qr{width:76px;height:76px;padding:4px;background:#070709;border:1px solid rgba(212,175,55,0.55);border-radius:10px;flex-shrink:0;}
-.vip-card-footer{font-size:10px;font-weight:700;color:#e2e8f0;text-align:start;line-height:1.55;}
+.vip-card-qr{width:66px;height:66px;padding:3px;background:#070709;border:1px solid rgba(212,175,55,0.65);border-radius:9px;flex-shrink:0;}
+.vip-card-footer{font-size:9.3px;font-weight:700;color:#fef3c7;text-align:start;line-height:1.5;}
 
 .voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
 .v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
@@ -721,15 +769,18 @@ body{
 .size-pill-btn{width:42px;height:36px;border-radius:12px;background:rgba(16,16,20,0.92);border:1.3px solid rgba(255,255,255,0.22);color:#cbd5e1;font-family:'Orbitron',sans-serif!important;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;}
 .size-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:#fff;box-shadow:0 0 14px rgba(212,175,55,0.45);transform:scale(1.06);}
 
-/* مخطط القياسات الهندسي على التيشيرت */
+/* مخطط القياسات الهندسي على التيشيرت (مطابق للصورة المرجعية 201747_3) */
 .blueprint-stage-box{
     position:relative;
-    width:238px;
-    height:238px;
+    width:266px;
+    height:266px;
     margin:0 auto 10px auto;
-    border-radius:18px;
-    background:radial-gradient(circle at center, rgba(56,189,248,0.12), rgba(10,11,16,0.96) 75%);
-    border:1px solid rgba(56,189,248,0.42);
+    border-radius:20px;
+    background:
+        radial-gradient(ellipse at 50% 94%, rgba(56,189,248,0.26), transparent 55%),
+        radial-gradient(circle at 50% 42%, rgba(56,189,248,0.14), rgba(6,9,16,0.98) 76%);
+    border:1.2px solid rgba(56,189,248,0.5);
+    box-shadow:inset 0 0 24px rgba(56,189,248,0.14), 0 12px 26px rgba(0,0,0,0.8);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -737,10 +788,11 @@ body{
     cursor:zoom-in;
 }
 .blueprint-stage-box img{
-    width:82%;
-    height:82%;
+    width:80%;
+    height:80%;
     object-fit:contain;
     mix-blend-mode:lighten;
+    filter:drop-shadow(0 0 14px rgba(56,189,248,0.35));
     pointer-events:none;
 }
 .blueprint-svg-overlay{
@@ -752,16 +804,20 @@ body{
 }
 .bp-dim-badge{
     position:absolute;
-    background:rgba(7,11,20,0.92);
-    border:1px solid rgba(212,175,55,0.75);
-    color:var(--gold-light);
-    font-size:8.8px;
+    background:rgba(5,11,22,0.92);
+    border:1px solid rgba(56,189,248,0.75);
+    color:#e0f2fe;
+    font-size:8.6px;
     font-weight:800;
     padding:2px 6px;
-    border-radius:7px;
+    border-radius:6px;
     white-space:nowrap;
-    box-shadow:0 4px 10px rgba(0,0,0,0.75);
+    box-shadow:0 0 10px rgba(56,189,248,0.28);
     pointer-events:none;
+}
+.bp-dim-badge strong{
+    color:var(--gold-light);
+    font-family:'Orbitron',sans-serif!important;
 }
 .unit-toggle-bar{
     display:flex;
@@ -787,36 +843,116 @@ body{
     border-color:var(--gold-light);
 }
 
-/* نقاط استكشاف تفاصيل القطعة (Hotspots) */
-.hotspot-pin-btn{
-    position:absolute;
-    z-index:12;
-    display:inline-flex;
+/* شاشة تحليل تفاصيل القطعة (EZWA OS Technical Spec) */
+.tech-spec-stage{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:grid;
+    grid-template-columns:1fr 142px 1fr;
     align-items:center;
     gap:4px;
-    background:rgba(7,11,20,0.92);
-    border:1px solid rgba(56,189,248,0.78);
-    color:#e0f2fe;
-    font-size:9px;
+    padding:26px 6px 38px 6px;
+    background:
+        radial-gradient(circle at 50% 44%, rgba(56,189,248,0.16), transparent 58%),
+        radial-gradient(ellipse at 50% 88%, rgba(56,189,248,0.24), transparent 55%),
+        #05070c;
+}
+.tech-spec-banner{
+    position:absolute;
+    top:5px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Orbitron',sans-serif!important;
+    font-size:8.2px;
     font-weight:800;
-    padding:4px 8px;
+    letter-spacing:1px;
+    color:#bae6fd;
+    background:rgba(7,14,26,0.92);
+    border:1px solid rgba(56,189,248,0.55);
+    padding:2px 10px;
     border-radius:999px;
+    white-space:nowrap;
+    z-index:8;
+}
+.tech-spec-col{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:7;
+}
+.tech-node-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    background:rgba(7,13,24,0.88);
+    border:1px solid rgba(56,189,248,0.45);
+    border-radius:12px;
+    padding:5px 4px;
     cursor:pointer;
-    box-shadow:0 0 14px rgba(56,189,248,0.4);
     transition:all 0.2s;
 }
-.hotspot-pin-btn:hover{
+.tech-node-card:hover{
     border-color:var(--gold-light);
-    color:var(--gold-light);
-    transform:scale(1.06);
+    box-shadow:0 0 14px rgba(56,189,248,0.4);
+    transform:scale(1.04);
 }
-.hotspot-dot-pulse{
-    width:7px;
-    height:7px;
+.tech-node-ring{
+    width:30px;
+    height:30px;
     border-radius:50%;
-    background:#38bdf8;
-    box-shadow:0 0 8px #38bdf8;
-    animation:pingDot 1.6s infinite;
+    border:1.5px solid #e0f2fe;
+    box-shadow:0 0 10px rgba(56,189,248,0.65), inset 0 0 8px rgba(56,189,248,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#e0f2fe;
+    margin-bottom:3px;
+}
+.tech-node-title{
+    font-size:8.8px;
+    font-weight:900;
+    color:#ffffff;
+    line-height:1.25;
+}
+.tech-node-sub{
+    font-size:7.6px;
+    color:#93c5fd;
+    line-height:1.25;
+}
+.tech-center-pedestal{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    z-index:5;
+}
+.tech-center-pedestal img{
+    width:138px;
+    height:175px;
+    object-fit:contain;
+    mix-blend-mode:lighten;
+    margin-bottom:-10px;
+    filter:drop-shadow(0 0 14px rgba(56,189,248,0.3));
+}
+.tech-pedestal-disc{
+    width:132px;
+    height:22px;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, #7dd3fc 0%, #0284c7 45%, #060912 85%);
+    border:1.4px solid #bae6fd;
+    box-shadow:0 0 22px rgba(56,189,248,0.85);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Orbitron',sans-serif!important;
+    font-size:7px;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:1px;
 }
 
 .zoom-lightbox-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.96);backdrop-filter:blur(14px);z-index:3600;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;}
@@ -824,7 +960,7 @@ body{
 .zoom-top-bar{width:min(94vw,430px);display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;z-index:3620;}
 .zoom-title-pill{background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);padding:6px 14px;border-radius:16px;font-size:11.5px;font-weight:800;}
 .zoom-close-btn{background:rgba(16,16,20,0.92);border:1.5px solid var(--gold-primary);color:var(--gold-light);width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer;}
-.zoom-stage-area{width:min(94vw,430px);height:48vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid rgba(212,175,55,0.28);border-radius:20px;background:rgba(10,10,13,0.92);}
+.zoom-stage-area{width:min(94vw,430px);height:52vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid rgba(212,175,55,0.28);border-radius:20px;background:rgba(10,10,13,0.92);}
 .zoom-stage-area.zoomed-in{cursor:zoom-out;}
 .zoom-media-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1);filter:drop-shadow(0 20px 35px rgba(0,0,0,0.9)) drop-shadow(0 0 22px rgba(212,175,55,0.22));animation:productZeroG 4s ease-in-out infinite;}
 .zoom-stage-area.zoomed-in .zoom-media-wrap{transform:scale(1.65);animation:none;}
@@ -833,7 +969,7 @@ body{
 .zoom-media-wrap video{width:100%;height:100%;object-fit:contain;background:#050507;border-radius:14px;}
 .zoom-story-card{width:92%;max-height:88%;overflow-y:auto;background:rgba(16,16,20,0.96);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:12px;text-align:start;font-size:11.5px;color:#e2e8f0;line-height:1.7;}
 .zoom-story-card strong{color:var(--gold-light);}
-.fabric-hotspot-tag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:4px 12px;border-radius:14px;font-size:9.8px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:10;}
+.fabric-hotspot-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:3px 11px;border-radius:14px;font-size:9.3px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:10;}
 .zoom-bottom-controls{width:min(94vw,430px);display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;z-index:3620;}
 .zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
 .tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
@@ -863,7 +999,7 @@ body{
 .holo-modal-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.88);backdrop-filter:blur(12px);z-index:3500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
 .holo-modal-overlay.active{display:flex;animation:holoReveal 0.32s cubic-bezier(0.16,1,0.3,1);}
 
-.holo-projected-box{width:100%;max-width:410px;background:linear-gradient(160deg,rgba(18,18,22,0.96) 0%,rgba(7,7,9,0.98) 100%);border:1.5px solid rgba(212,175,55,0.72);box-shadow:0 16px 42px rgba(0,0,0,0.85),0 0 38px rgba(212,175,55,0.2),inset 0 0 18px rgba(212,175,55,0.1);border-radius:26px;padding:18px;position:relative;max-height:86vh;overflow-y:auto;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
+.holo-projected-box{width:100%;max-width:410px;background:linear-gradient(160deg,rgba(18,18,22,0.96) 0%,rgba(7,7,9,0.98) 100%);border:1.5px solid rgba(212,175,55,0.72);box-shadow:0 16px 42px rgba(0,0,0,0.85),0 0 38px rgba(212,175,55,0.2),inset 0 0 18px rgba(212,175,55,0.1);border-radius:26px;padding:18px;position:relative;max-height:88vh;overflow-y:auto;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
 .holo-projected-box:focus-within{animation:none;}
 .holo-projected-box.ai-theme{border-color:rgba(212,175,55,0.78);}
 .modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;}
@@ -877,7 +1013,7 @@ body{
 .primary-holo-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(212,175,55,0.25);}
 .cyan-holo-btn{width:100%;background:linear-gradient(135deg,#D4AF37,#8a661a);color:#070709;border:none;border-radius:14px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
 
-.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:95px;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:95px;max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
 .ai-msg-bubble{background:rgba(18,18,22,0.94);border:1px solid rgba(212,175,55,0.35);border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;color:#f1f5f9;line-height:1.6;}
 .ai-user-bubble{align-self:flex-end;background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.5);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:11px;color:var(--gold-light);font-weight:700;}
 .ai-quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
@@ -1078,7 +1214,7 @@ body{
     </div>
 </div>
 
-<!-- نافذة بطاقة تميّز VIP الهولوجرامية 3D -->
+<!-- نافذة بطاقة تميّز VIP الهولوجرامية -->
 <div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -1112,7 +1248,7 @@ body{
 <!-- نافذة خزانة المقتنين -->
 <div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
 
-<!-- نافذة معاينة القطعة ونقاط التفاصيل والمخطط الهندسي -->
+<!-- نافذة معاينة القطعة وتحليل التفاصيل والمخطط الهندسي -->
 <div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()">
     <div class="zoom-top-bar" onclick="event.stopPropagation()">
         <div class="zoom-title-pill" id="zoomTitlePill">معاينة</div>
@@ -1156,24 +1292,65 @@ body{
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<!-- نافذة المضيف الهولوجرامي التفاعلي -->
+<!-- نافذة المضيف الهولوجرامي التفاعلي في الشاشة السوداء -->
 <div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ المضيف الهولوجرامي التفاعلي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div>
 
 <div class="interactive-host-stage" id="interactiveHostStage" onmousemove="trackHoloHostGaze(event)" ontouchmove="trackHoloHostGaze(event)">
+    <div class="host-speech-bubble" id="hostStatusPill">مرحباً بك في عِزوة • كيف أساعدك؟</div>
+
     <div class="host-side-cards">
-        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('catalog')">استعرض القطع<span>فتح وتصفح التشكيلة</span></button>
+        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('catalog')">استعرض القطع<span>اكتشف تشكيلتنا</span></button>
         <button type="button" class="host-hud-chip" onclick="hostNavigateAction('sizing')">قياس ومقاس<span>مخطط CM / INCH</span></button>
     </div>
 
     <div class="host-center-rig" id="hostCenterRig">
-        <div class="host-speech-pill" id="hostStatusPill">مرحباً بك في عِزوة</div>
-        <div class="host-avatar-body">
-            <img src="ezwa-holo-man.png" alt="مضيف عِزوة الهولوجرامي" id="hostHoloAvatar" onerror="this.src='ezwa-logo.png';">
-            <div class="host-eye-glint" id="hostEyeGlint"></div>
-            <div class="host-lip-sync-node" id="hostLipSyncNode"></div>
+        <div class="host-orbit-ring-1"></div>
+        <div class="host-orbit-ring-2"></div>
+        <div class="host-wireframe-wrap">
+            <svg viewBox="0 0 140 185" fill="none">
+                <defs>
+                    <linearGradient id="holoCyanGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+                        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <pattern id="holoMeshPat" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="0.6"/>
+                    </pattern>
+                </defs>
+
+                <!-- الرأس والوجه الشبكي التفاعلي -->
+                <g class="host-head-group" id="hostHeadGroup">
+                    <path d="M56 17C61 10 79 10 84 17C89 23 88 37 82 44C77 50 63 50 58 44C52 37 51 23 56 17Z" fill="rgba(56,189,248,0.14)" stroke="url(#holoCyanGrad)" stroke-width="1.4"/>
+                    <path d="M55 18C59 8 81 8 85 18C81 14 76 16 70 14C64 16 59 14 55 18Z" stroke="#bae6fd" stroke-width="1.2"/>
+                    <g class="host-eyes-group" id="hostEyesGroup">
+                        <ellipse cx="63.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
+                        <circle cx="63.5" cy="27" r="1.2" fill="#7dd3fc"/>
+                        <ellipse cx="76.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
+                        <circle cx="76.5" cy="27" r="1.2" fill="#7dd3fc"/>
+                    </g>
+                    <path d="M70 28L68.5 34L71 34.5" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M64 41C67 45 73 45 76 41" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
+                    <!-- الفم / الشفاه المتزامنة مع الصوت -->
+                    <ellipse class="host-mouth-ellipse" id="hostMouthEllipse" cx="70" cy="38.5" rx="4.5" ry="1.2" fill="rgba(125,211,252,0.55)" stroke="#e0f2fe" stroke-width="0.9"/>
+                </g>
+
+                <!-- الرقبة وتيشيرت EZWA الواسع -->
+                <path d="M64 49L63 56L77 56L76 49" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
+                <path d="M62 56C66 60 74 60 78 56L104 64L122 95L103 105L93 84V135H47V84L37 105L18 95L36 64L62 56Z" fill="url(#holoMeshPat)" stroke="url(#holoCyanGrad)" stroke-width="1.5"/>
+                <!-- خطوط الشبكة الهندسية على التيشيرت -->
+                <path d="M70 59V135M47 84H93M55 62L47 135M85 62L93 135" stroke="rgba(125,211,252,0.35)" stroke-width="0.7" stroke-dasharray="2 2"/>
+                <text x="70" y="80" fill="#e0f2fe" font-family="Orbitron,sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1.2">EZWA</text>
+                <!-- شريحة NFC السدو السفلي -->
+                <rect x="79" y="120" width="9" height="6" rx="1.2" stroke="#bae6fd" stroke-width="0.9" fill="rgba(56,189,248,0.22)"/>
+
+                <!-- الذراعان الممدودان والبنطال الشبكي -->
+                <path d="M103 105L118 118L113 125L96 112" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
+                <path d="M37 105L33 122L42 125L47 110" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
+                <path d="M49 135L45 170H66L70 148L74 170H95L91 135Z" fill="url(#holoMeshPat)" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
+            </svg>
         </div>
-        <div class="host-holo-ring"></div>
-        <div class="host-emitter-disc"></div>
+        <div class="host-pedestal-base"><span>EZWA</span></div>
     </div>
 
     <div class="host-side-cards">
@@ -1566,10 +1743,6 @@ function applyCustomHoloAvatar(e) {
     if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
     const url = URL.createObjectURL(file);
     const wrap = document.getElementById('holoFigureWrap');
-    const hostImg = document.getElementById('hostHoloAvatar');
-    if (!file.type.startsWith('video/') && hostImg) {
-        hostImg.src = url;
-    }
     if (wrap) {
         wrap.innerHTML = file.type.startsWith('video/')
             ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real"></video>`
@@ -1952,36 +2125,35 @@ const advisorContext = {
     lastVarIdx: 0,
     lastSize: 'L',
     lastTopic: 'general',
-    lipSyncInterval: null
+    lipSyncTimeout: null
 };
 
 function trackHoloHostGaze(e) {
     const stage = document.getElementById('interactiveHostStage');
     const rig = document.getElementById('hostCenterRig');
-    const eye = document.getElementById('hostEyeGlint');
+    const head = document.getElementById('hostHeadGroup');
+    const eyes = document.getElementById('hostEyesGroup');
     if (!stage || !rig) return;
     const rect = stage.getBoundingClientRect();
     const pt = e.touches ? e.touches[0] : e;
     if (!pt) return;
     const nx = Math.max(-1, Math.min(1, ((pt.clientX - rect.left) / rect.width - 0.5) * 2));
     const ny = Math.max(-1, Math.min(1, ((pt.clientY - rect.top) / rect.height - 0.5) * 2));
-    rig.style.transform = `rotateY(${(nx * 14).toFixed(1)}deg) rotateX(${(-ny * 8).toFixed(1)}deg) translateX(${(nx * 4).toFixed(1)}px)`;
-    if (eye) eye.style.transform = `translate(calc(-50% + ${(nx * 3.5).toFixed(1)}px), ${(ny * 2).toFixed(1)}px)`;
+    rig.style.transform = `rotateY(${(nx * 14).toFixed(1)}deg) rotateX(${(-ny * 7).toFixed(1)}deg) translateX(${(nx * 4).toFixed(1)}px)`;
+    if (head) head.style.transform = `rotate(${(nx * 8).toFixed(1)}deg) translate(${(nx * 2.5).toFixed(1)}px, ${(ny * 1.8).toFixed(1)}px)`;
+    if (eyes) eyes.style.transform = `translate(${(nx * 2.2).toFixed(1)}px, ${(ny * 1.4).toFixed(1)}px)`;
 }
 
 function setHostLipSyncActive(active, durationMs = 2600) {
     const stage = document.getElementById('interactiveHostStage');
-    const lip = document.getElementById('hostLipSyncNode');
-    if (advisorContext.lipSyncInterval) {
-        clearTimeout(advisorContext.lipSyncInterval);
-        advisorContext.lipSyncInterval = null;
+    if (advisorContext.lipSyncTimeout) {
+        clearTimeout(advisorContext.lipSyncTimeout);
+        advisorContext.lipSyncTimeout = null;
     }
     if (stage) stage.classList.toggle('speaking', Boolean(active));
-    if (lip) lip.style.opacity = active ? '1' : '0';
     if (active && durationMs > 0) {
-        advisorContext.lipSyncInterval = setTimeout(() => {
+        advisorContext.lipSyncTimeout = setTimeout(() => {
             if (stage) stage.classList.remove('speaking');
-            if (lip) lip.style.opacity = '0';
         }, durationMs);
     }
 }
@@ -2082,30 +2254,39 @@ function renderVipCardSheet(member) {
         <div class="vip-holo-card-3d" id="vipHoloCard3d">
             <div class="vip-holo-card-inner">
                 <div class="vip-holo-sheen"></div>
-                <div class="vip-hud-top">
-                    <span class="vip-tier-pill">EZWA • VIP HOLO</span>
-                    <span class="vip-fingerprint-badge">指纹</span>
+                <div class="vip-crown-header">
+                    <span class="vip-crown-title">EZWA ROYAL VIP</span>
+                </div>
+                <div class="vip-hud-capsule">
+                    <div class="vip-hud-lines">
+                        <div>العضو: <strong>${target.name}</strong></div>
+                        <div>الرقم: <strong>${target.id}</strong> • الخصم: <strong>${target.discount}%</strong></div>
+                        <div>الانضمام: <strong>${target.joinDate}</strong> • الحالة: <strong>نشط</strong></div>
+                    </div>
+                    <div class="vip-biometric-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5d69c" stroke-width="1.6"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/></svg>
+                    </div>
                 </div>
                 <div class="vip-card-center-emblem">
                     <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
                 </div>
-                <div class="vip-card-name">${target.name}</div>
-                <div class="vip-card-id-str" dir="ltr">${target.id}</div>
-                <div class="vip-stats-grid">
-                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الخصم</div><div class="vip-stat-val">${target.discount}%</div></div>
-                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الانضمام</div><div class="vip-stat-val" dir="ltr">${target.joinDate}</div></div>
-                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الحالة</div><div class="vip-stat-val">نشط ◈</div></div>
-                </div>
-                <div class="vip-bottom-dock">
-                    <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
-                    <div class="vip-card-footer">
-                        <div>وصول مبكر للإصدارات وتوثيق NFC في السدو السفلي</div>
-                        <div style="color:var(--gold-light);font-weight:900;margin-top:3px;">صادرة من متجر عزوة</div>
+                <div class="vip-bottom-split">
+                    <div class="vip-crest-badge-box">
+                        <svg width="26" height="22" viewBox="0 0 36 28" fill="none" stroke="#7dd3fc" stroke-width="1.6"><path d="M6 20C3 14 7 6 12 8C10 12 12 16 18 16C24 16 26 12 24 8C29 6 33 14 30 20H6Z"/><circle cx="18" cy="10" r="3" stroke="#f5d69c"/></svg>
+                        <strong>VIP ELITE</strong>
+                        <span>مقتنٍ مميز</span>
+                    </div>
+                    <div class="vip-ability-panel">
+                        <div class="vip-card-footer">
+                            <div>وصول مبكر للإصدارات وخصم ${target.discount}% وتوثيق NFC في السدو السفلي</div>
+                            <div style="color:var(--gold-light);font-weight:900;margin-top:3px;">صادرة من متجر عزوة</div>
+                        </div>
+                        <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
                     </div>
                 </div>
             </div>
         </div>
-    `.replace('指纹', '⌘');
+    `;
     attachVipCardTilt();
 }
 
@@ -2271,26 +2452,41 @@ function renderVariantVisual(prod, varIdx, side = 'front') {
     return getHologramSvg(prod.cat, v);
 }
 
-/* مخطط القياسات الهندسي التفاعلي فوق القطعة */
+/* مخطط القياسات الهندسي بالخطوط المتصلة والإطار الهولوجرامي (مطابق لـ 201747_3) */
 function renderSizeBlueprintDiagram(prod, varIdx, sizeCode) {
     const dims = SIZE_MEASUREMENTS_CM[sizeCode] || SIZE_MEASUREMENTS_CM.L;
     const baseImg = renderVariantVisual(prod, varIdx, 'front');
     return `
         ${baseImg}
-        <svg class="blueprint-svg-overlay" viewBox="0 0 240 240" fill="none">
-            <!-- عرض الصدر / القصة -->
-            <line x1="56" y1="112" x2="184" y2="112" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2"/>
-            <!-- الارتفاع الكلي من أعلى الكتف حتى السدو السفلي -->
-            <line x1="196" y1="54" x2="196" y2="188" stroke="#D4AF37" stroke-width="1.3" stroke-dasharray="3 2"/>
-            <!-- من الرقبة للكم -->
-            <line x1="120" y1="48" x2="62" y2="68" stroke="#f5d69c" stroke-width="1.3"/>
-            <!-- طول الكم -->
-            <line x1="56" y1="68" x2="42" y2="112" stroke="#38bdf8" stroke-width="1.3"/>
+        <svg class="blueprint-svg-overlay" viewBox="0 0 266 266" fill="none">
+            <!-- إطار المسح الهولوجرامي بزوايا مضيئة -->
+            <path d="M24 46V24H46M220 24H242V46M242 220V242H220M46 242H24V220" stroke="#7dd3fc" stroke-width="2"/>
+            <rect x="34" y="34" width="198" height="198" rx="8" stroke="rgba(56,189,248,0.28)" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+            <!-- خط متصل: من الرقبة إلى الكتف -->
+            <polyline points="133,66 102,72 78,86" stroke="#f5d69c" stroke-width="1.6"/>
+            <circle cx="133" cy="66" r="2.6" fill="#f5d69c"/>
+            <circle cx="78" cy="86" r="2.6" fill="#f5d69c"/>
+
+            <!-- خط متصل: طول الكم -->
+            <polyline points="78,86 64,116 56,136" stroke="#38bdf8" stroke-width="1.6"/>
+            <line x1="74" y1="86" x2="82" y2="86" stroke="#38bdf8" stroke-width="1.4"/>
+            <line x1="52" y1="136" x2="60" y2="136" stroke="#38bdf8" stroke-width="1.4"/>
+
+            <!-- خط متصل: العرض / الصدر بقوس هولوجرامي -->
+            <path d="M74 128 Q133 136 192 128" stroke="#38bdf8" stroke-width="1.6"/>
+            <line x1="74" y1="123" x2="74" y2="133" stroke="#bae6fd" stroke-width="1.4"/>
+            <line x1="192" y1="123" x2="192" y2="133" stroke="#bae6fd" stroke-width="1.4"/>
+
+            <!-- خط متصل: الارتفاع الكلي -->
+            <line x1="204" y1="66" x2="204" y2="198" stroke="#D4AF37" stroke-width="1.6"/>
+            <line x1="198" y1="66" x2="210" y2="66" stroke="#f5d69c" stroke-width="1.5"/>
+            <line x1="198" y1="198" x2="210" y2="198" stroke="#f5d69c" stroke-width="1.5"/>
         </svg>
-        <span class="bp-dim-badge" style="top:16px;left:50%;transform:translateX(-50%);">رقبة→كم: ${formatDimValue(dims.neckToSleeve)}</span>
-        <span class="bp-dim-badge" style="top:86px;left:6px;">كم: ${formatDimValue(dims.sleeveLen)}</span>
-        <span class="bp-dim-badge" style="top:116px;left:50%;transform:translateX(-50%);">العرض: ${formatDimValue(dims.width)}</span>
-        <span class="bp-dim-badge" style="bottom:12px;right:8px;">الارتفاع: ${formatDimValue(dims.height)}</span>
+        <span class="bp-dim-badge" style="top:38px;left:50%;transform:translateX(-50%);">رقبة←كم: <strong>${formatDimValue(dims.neckToSleeve)}</strong></span>
+        <span class="bp-dim-badge" style="top:102px;left:8px;">كم: <strong>${formatDimValue(dims.sleeveLen)}</strong></span>
+        <span class="bp-dim-badge" style="top:138px;left:50%;transform:translateX(-50%);">العرض: <strong>${formatDimValue(dims.width)}</strong></span>
+        <span class="bp-dim-badge" style="bottom:14px;right:10px;">الارتفاع: <strong>${formatDimValue(dims.height)}</strong></span>
     `;
 }
 
@@ -2358,7 +2554,7 @@ function openReturnPolicyModal() { document.getElementById('returnPolicyModal').
 function openAiAssistantModal() {
     document.getElementById('aiModal').classList.add('active');
     const pill = document.getElementById('hostStatusPill');
-    if (pill) pill.innerText = advisorContext.turns.length ? 'أستحضر محادثتنا...' : 'مرحباً بك في عِزوة';
+    if (pill) pill.innerText = advisorContext.turns.length ? 'أستحضر محادثتنا...' : 'مرحباً بك في عِزوة • كيف أساعدك؟';
     speakAiVoice(advisorContext.turns.length ? 'أهلاً بعودتك، نكمل حديثنا عن تشكيل عِزوة.' : 'حياك الله في عِزوة، كيف أساعدك؟');
 }
 function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
@@ -2414,34 +2610,42 @@ function getProductHotspots(prod, varIdx) {
         {
             id: 'print_front',
             label: 'طباعة الشعار',
+            sub: 'دقة وثبات عالٍ',
             title: 'تفصيل الطباعة الأمامية والشعار',
             imgSrc: frontSrc,
             origin: '50% 34%',
+            iconSvg: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>',
             desc: 'طباعة عالية الدقة على قطن 100% بثبات لوني مدروس وملمس متوازن مع قَصّة البوكس فيت.'
         },
         {
             id: 'back_graphic',
             label: 'الطبعة الخلفية',
+            sub: 'تصميم المصمك',
             title: 'تفصيل التصميم الخلفي',
             imgSrc: backSrc,
             origin: '50% 42%',
+            iconSvg: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><circle cx="12" cy="12" r="2"/>',
             desc: 'التصميم الخلفي مطبوع بدقة عالية ليبرز تفاصيل الهوية من الخلف دون تأثير على راحة اللبس.'
+        },
+        {
+            id: 'cotton_fit',
+            label: 'خامة بوكس فيت',
+            sub: 'قطن 100% فاخر',
+            title: 'خامة القطن 100% وقَصّة بوكس فيت',
+            imgSrc: frontSrc,
+            origin: '32% 48%',
+            iconSvg: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14M12 5v14"/>',
+            desc: 'قماش قطني 100% بقَصّة بوكس فيت مريحة تمنح انسيابية وأناقة في الحركة اليومية.'
         },
         {
             id: 'nfc_sadu',
             label: 'NFC السدو السفلي',
+            sub: 'توثيق ملكية سحابي',
             title: 'شريحة NFC المدمجة في السدو السفلي',
             imgSrc: frontSrc,
             origin: '50% 84%',
+            iconSvg: '<path d="M8.5 14.5a5 5 0 0 1 7 0"/><path d="M5.5 11.5a9 9 0 0 1 13 0"/><circle cx="12" cy="17" r="1.5"/>',
             desc: 'شريحة NFC مدمجة في شريط السدو السفلي للتحقق من أصالة القطعة وتوثيق ملكيتها سحابياً.'
-        },
-        {
-            id: 'cotton_fit',
-            label: 'خامة وبوكس فيت',
-            title: 'خامة القطن 100% وقَصّة بوكس فيت',
-            imgSrc: frontSrc,
-            origin: '32% 48%',
-            desc: 'قماش قطني 100% بقَصّة بوكس فيت مريحة تمنح انسيابية وأناقة في الحركة اليومية.'
         }
     ];
 }
@@ -2459,6 +2663,38 @@ function openHotspotDetailModal(hotspotId) {
     document.getElementById('hotspotDetailModal').classList.add('active');
 }
 
+/* شاشة تحليل التفاصيل بأيقونات دائرية متوهجة وخطوط إشارة ومنصة عرض (مطابقة لـ 201749_2) */
+function renderTechnicalSpecBoard(prod, varIdx) {
+    const spots = getProductHotspots(prod, varIdx);
+    const leftNodes = spots.slice(0, 2).map(sp => `
+        <div class="tech-node-card" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')">
+            <div class="tech-node-ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${sp.iconSvg}</svg></div>
+            <div class="tech-node-title">${sp.label}</div>
+            <div class="tech-node-sub">${sp.sub}</div>
+        </div>
+    `).join('');
+
+    const rightNodes = spots.slice(2, 4).map(sp => `
+        <div class="tech-node-card" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')">
+            <div class="tech-node-ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${sp.iconSvg}</svg></div>
+            <div class="tech-node-title">${sp.label}</div>
+            <div class="tech-node-sub">${sp.sub}</div>
+        </div>
+    `).join('');
+
+    return `
+        <div class="tech-spec-stage" onclick="event.stopPropagation()">
+            <div class="tech-spec-banner">EZWA OS • SPEC ANALYSIS</div>
+            <div class="tech-spec-col">${leftNodes}</div>
+            <div class="tech-center-pedestal">
+                ${renderVariantVisual(prod, varIdx, 'front')}
+                <div class="tech-pedestal-disc">EZWA</div>
+            </div>
+            <div class="tech-spec-col">${rightNodes}</div>
+        </div>
+    `;
+}
+
 function renderZoomContent() {
     const prod = PRODUCTS.find(p => p.id === activeZoomProdId) || PRODUCTS[0];
     if (!prod) return;
@@ -2474,20 +2710,8 @@ function renderZoomContent() {
 
     if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 اضغط على أي نقطة لفتح صورة أوضح للتفصيل';
-        const coords = [
-            { top: '26%', left: '52%' },
-            { top: '26%', right: '8%' },
-            { bottom: '44px', left: '50%' },
-            { top: '52%', left: '8%' }
-        ];
-        const spots = getProductHotspots(prod, activeZoomVarIdx);
-        const pinsHtml = spots.map((sp, idx) => {
-            const pos = coords[idx] || coords[0];
-            const styleStr = Object.entries(pos).map(([k, v]) => `${k}:${v}`).join(';');
-            return `<button type="button" class="hotspot-pin-btn" style="${styleStr}" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')"><span class="hotspot-dot-pulse"></span><span>${sp.label}</span></button>`;
-        }).join('');
-        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${renderVariantVisual(prod, activeZoomVarIdx, 'front')}${pinsHtml}</div>`;
+        hotspot.innerText = '📍 اضغط على أي أيقونة تفصيل لفتح صورة أوضح';
+        wrap.innerHTML = renderTechnicalSpecBoard(prod, activeZoomVarIdx);
         return;
     }
 
