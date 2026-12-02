@@ -19,6 +19,7 @@
     --gold-primary:#D4AF37;
     --gold-light:#f5d69c;
     --gold-matte:#b89228;
+    --cyan-holo:#38bdf8;
     --text-main:#ffffff;
     --store-width:min(480px,97vw);
 }
@@ -82,6 +83,14 @@ body{
 @keyframes voiceEqualizer{
     0%{height:5px;}
     100%{height:22px;}
+}
+@keyframes lipSyncPulse{
+    0%,100%{transform:translateX(-50%) scaleY(0.35) scaleX(0.9);opacity:0.45;}
+    50%{transform:translateX(-50%) scaleY(1.25) scaleX(1.15);opacity:0.95;}
+}
+@keyframes holoCardSheen{
+    0%{transform:translateX(-140%) rotate(22deg);}
+    100%{transform:translateX(240%) rotate(22deg);}
 }
 
 /* شاشة الترحيب الهولوجرامية الافتتاحية */
@@ -153,6 +162,149 @@ body{
     font-size:13px;color:#e2e8f0;max-width:350px;line-height:1.7;margin-bottom:20px;
 }
 .holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+/* المضيف الهولوجرامي التفاعلي داخل المستشار */
+.interactive-host-stage{
+    position:relative;
+    width:100%;
+    min-height:215px;
+    border-radius:18px;
+    background:
+        radial-gradient(circle at 50% 28%, rgba(56,189,248,0.18), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(212,175,55,0.22), transparent 60%),
+        #07080d;
+    border:1px solid rgba(56,189,248,0.45);
+    box-shadow:inset 0 0 26px rgba(56,189,248,0.12), 0 10px 24px rgba(0,0,0,0.75);
+    display:grid;
+    grid-template-columns:1fr 122px 1fr;
+    align-items:center;
+    gap:6px;
+    padding:10px 8px 14px 8px;
+    margin-bottom:9px;
+    overflow:hidden;
+    perspective:700px;
+}
+.host-side-cards{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    z-index:4;
+}
+.host-hud-chip{
+    background:rgba(10,14,24,0.88);
+    border:1px solid rgba(56,189,248,0.45);
+    border-radius:10px;
+    padding:5px 7px;
+    font-size:9.3px;
+    font-weight:800;
+    color:#e0f2fe;
+    text-align:start;
+    cursor:pointer;
+    transition:all 0.2s;
+    line-height:1.35;
+}
+.host-hud-chip:hover{
+    border-color:var(--gold-light);
+    color:var(--gold-light);
+    transform:translateY(-1px);
+}
+.host-hud-chip span{
+    display:block;
+    font-size:8px;
+    color:#94a3b8;
+    font-weight:600;
+}
+.host-center-rig{
+    position:relative;
+    height:185px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    transform-style:preserve-3d;
+    transition:transform 0.14s ease-out;
+    z-index:3;
+}
+.host-avatar-body{
+    position:relative;
+    width:116px;
+    height:152px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    filter:drop-shadow(0 0 14px rgba(56,189,248,0.65)) drop-shadow(0 0 18px rgba(212,175,55,0.35));
+}
+.host-avatar-body img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:bottom center;
+    mix-blend-mode:lighten;
+    filter:contrast(1.16) brightness(1.08) hue-rotate(-8deg);
+    -webkit-mask-image:linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 76%, transparent 100%);
+}
+.host-lip-sync-node{
+    position:absolute;
+    top:31%;
+    left:50%;
+    width:16px;
+    height:7px;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, #7dd3fc 0%, rgba(56,189,248,0.2) 70%, transparent 100%);
+    box-shadow:0 0 10px #38bdf8;
+    transform:translateX(-50%) scaleY(0.2);
+    opacity:0;
+    pointer-events:none;
+    z-index:5;
+}
+.interactive-host-stage.speaking .host-lip-sync-node{
+    animation:lipSyncPulse 0.22s ease-in-out infinite;
+}
+.host-eye-glint{
+    position:absolute;
+    top:22.5%;
+    left:50%;
+    width:26px;
+    height:4px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle at 28% 50%, rgba(125,211,252,0.85) 0 2px, transparent 3px),
+               radial-gradient(circle at 72% 50%, rgba(125,211,252,0.85) 0 2px, transparent 3px);
+    pointer-events:none;
+    transition:transform 0.12s ease-out;
+}
+.host-holo-ring{
+    position:absolute;
+    width:124px;
+    height:24px;
+    border-radius:50%;
+    border:1px solid rgba(56,189,248,0.5);
+    bottom:26px;
+    pointer-events:none;
+}
+.host-emitter-disc{
+    width:106px;
+    height:13px;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, #7dd3fc 0%, #0284c7 48%, #070709 85%);
+    border:1.2px solid #7dd3fc;
+    box-shadow:0 0 20px rgba(56,189,248,0.85);
+}
+.host-speech-pill{
+    position:absolute;
+    top:6px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(7,12,22,0.92);
+    border:1px solid rgba(56,189,248,0.55);
+    color:#bae6fd;
+    font-size:9px;
+    font-weight:800;
+    padding:2px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    z-index:6;
+}
 
 .screen-modal-box{
     width:100%;max-width:390px;
@@ -433,20 +585,124 @@ body{
     color:#070709;border-color:var(--gold-light);
 }
 
-/* بطاقة VIP الرقمية النظيفة */
-.vip-member-card-sheet{
-    background:linear-gradient(160deg,#191712 0%,#08080a 55%,#12100b 100%);
-    border:1.5px solid var(--gold-primary);
-    box-shadow:0 0 28px rgba(212,175,55,0.22);
-    border-radius:20px;padding:18px 16px;
-    display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+/* بطاقة VIP الهولوجرامية التفاعلية 3D */
+.vip-holo-card-3d{
+    position:relative;
+    border-radius:22px;
+    padding:2px;
+    background:linear-gradient(135deg, #38bdf8 0%, #D4AF37 45%, #f5d69c 72%, #38bdf8 100%);
+    box-shadow:0 16px 38px rgba(0,0,0,0.85), 0 0 28px rgba(56,189,248,0.25), 0 0 24px rgba(212,175,55,0.25);
+    transform-style:preserve-3d;
+    transition:transform 0.16s ease-out;
+    overflow:hidden;
 }
-.vip-card-logo{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.45));}
-.vip-card-name{font-size:17px;font-weight:900;color:#fff;}
-.vip-card-meta{font-size:11.5px;color:#e2e8f0;line-height:1.7;}
-.vip-card-meta strong{color:var(--gold-light);}
-.vip-card-qr{width:104px;height:104px;padding:6px;background:#070709;border:1px solid rgba(212,175,55,0.55);border-radius:12px;}
-.vip-card-footer{font-size:11px;font-weight:800;color:var(--gold-light);margin-top:2px;}
+.vip-holo-card-inner{
+    position:relative;
+    border-radius:20px;
+    padding:16px 15px;
+    background:
+        radial-gradient(circle at 22% 18%, rgba(56,189,248,0.18), transparent 46%),
+        radial-gradient(circle at 82% 82%, rgba(212,175,55,0.2), transparent 52%),
+        linear-gradient(160deg, #10131d 0%, #07080c 58%, #15120b 100%);
+    overflow:hidden;
+}
+.vip-holo-card-inner::before{
+    content:'';
+    position:absolute;
+    inset:6px;
+    border:1px solid rgba(212,175,55,0.34);
+    border-radius:15px;
+    pointer-events:none;
+}
+.vip-holo-sheen{
+    position:absolute;
+    top:-40%;
+    left:0;
+    width:45%;
+    height:180%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), rgba(56,189,248,0.16), transparent);
+    pointer-events:none;
+    animation:holoCardSheen 4.8s ease-in-out infinite;
+}
+.vip-hud-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+    position:relative;
+    z-index:2;
+}
+.vip-tier-pill{
+    font-family:'Orbitron',sans-serif!important;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(56,189,248,0.14);
+    border:1px solid rgba(56,189,248,0.55);
+    color:#7dd3fc;
+}
+.vip-fingerprint-badge{
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    border:1px solid rgba(212,175,55,0.55);
+    background:rgba(212,175,55,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-light);
+    font-size:14px;
+}
+.vip-card-center-emblem{
+    position:relative;
+    width:78px;
+    height:78px;
+    margin:4px auto 8px auto;
+    border-radius:50%;
+    border:1.5px solid rgba(212,175,55,0.65);
+    background:radial-gradient(circle, rgba(212,175,55,0.22), rgba(7,8,12,0.95));
+    box-shadow:0 0 24px rgba(212,175,55,0.35), inset 0 0 14px rgba(56,189,248,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+}
+.vip-card-logo{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.55));}
+.vip-card-name{font-size:17px;font-weight:900;color:#fff;text-align:center;position:relative;z-index:2;}
+.vip-card-id-str{font-family:'Orbitron',sans-serif!important;font-size:11px;font-weight:800;color:#7dd3fc;text-align:center;letter-spacing:1px;margin-top:2px;position:relative;z-index:2;}
+.vip-stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+    margin:10px 0;
+    position:relative;
+    z-index:2;
+}
+.vip-stat-cell{
+    background:rgba(7,9,15,0.86);
+    border:1px solid rgba(212,175,55,0.35);
+    border-radius:11px;
+    padding:6px 4px;
+    text-align:center;
+}
+.vip-stat-lbl{font-size:8.5px;color:#94a3b8;font-weight:700;}
+.vip-stat-val{font-size:11px;color:var(--gold-light);font-weight:900;margin-top:2px;}
+.vip-bottom-dock{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:rgba(7,9,15,0.9);
+    border:1px solid rgba(56,189,248,0.35);
+    border-radius:14px;
+    padding:8px 10px;
+    position:relative;
+    z-index:2;
+}
+.vip-card-qr{width:76px;height:76px;padding:4px;background:#070709;border:1px solid rgba(212,175,55,0.55);border-radius:10px;flex-shrink:0;}
+.vip-card-footer{font-size:10px;font-weight:700;color:#e2e8f0;text-align:start;line-height:1.55;}
 
 .voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
 .v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
@@ -461,9 +717,107 @@ body{
 .mic-speak-btn.listening{background:rgba(239,68,68,0.28);border-color:#f87171;color:#fecaca;box-shadow:0 0 16px rgba(239,68,68,0.5);}
 .mute-toggle-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);width:38px;height:36px;border-radius:12px;font-size:15px;cursor:pointer;}
 
-.size-selector-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;}
+.size-selector-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
 .size-pill-btn{width:42px;height:36px;border-radius:12px;background:rgba(16,16,20,0.92);border:1.3px solid rgba(255,255,255,0.22);color:#cbd5e1;font-family:'Orbitron',sans-serif!important;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;}
 .size-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:#fff;box-shadow:0 0 14px rgba(212,175,55,0.45);transform:scale(1.06);}
+
+/* مخطط القياسات الهندسي على التيشيرت */
+.blueprint-stage-box{
+    position:relative;
+    width:238px;
+    height:238px;
+    margin:0 auto 10px auto;
+    border-radius:18px;
+    background:radial-gradient(circle at center, rgba(56,189,248,0.12), rgba(10,11,16,0.96) 75%);
+    border:1px solid rgba(56,189,248,0.42);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:zoom-in;
+}
+.blueprint-stage-box img{
+    width:82%;
+    height:82%;
+    object-fit:contain;
+    mix-blend-mode:lighten;
+    pointer-events:none;
+}
+.blueprint-svg-overlay{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+.bp-dim-badge{
+    position:absolute;
+    background:rgba(7,11,20,0.92);
+    border:1px solid rgba(212,175,55,0.75);
+    color:var(--gold-light);
+    font-size:8.8px;
+    font-weight:800;
+    padding:2px 6px;
+    border-radius:7px;
+    white-space:nowrap;
+    box-shadow:0 4px 10px rgba(0,0,0,0.75);
+    pointer-events:none;
+}
+.unit-toggle-bar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:8px;
+}
+.unit-chip-btn{
+    padding:4px 12px;
+    border-radius:999px;
+    font-family:'Orbitron',sans-serif!important;
+    font-size:10px;
+    font-weight:800;
+    border:1px solid rgba(212,175,55,0.42);
+    background:rgba(14,15,20,0.9);
+    color:#94a3b8;
+    cursor:pointer;
+}
+.unit-chip-btn.active{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));
+    color:#070709;
+    border-color:var(--gold-light);
+}
+
+/* نقاط استكشاف تفاصيل القطعة (Hotspots) */
+.hotspot-pin-btn{
+    position:absolute;
+    z-index:12;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    background:rgba(7,11,20,0.92);
+    border:1px solid rgba(56,189,248,0.78);
+    color:#e0f2fe;
+    font-size:9px;
+    font-weight:800;
+    padding:4px 8px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 0 14px rgba(56,189,248,0.4);
+    transition:all 0.2s;
+}
+.hotspot-pin-btn:hover{
+    border-color:var(--gold-light);
+    color:var(--gold-light);
+    transform:scale(1.06);
+}
+.hotspot-dot-pulse{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#38bdf8;
+    box-shadow:0 0 8px #38bdf8;
+    animation:pingDot 1.6s infinite;
+}
 
 .zoom-lightbox-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.96);backdrop-filter:blur(14px);z-index:3600;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;}
 .zoom-lightbox-overlay.active{display:flex;animation:holoReveal 0.28s ease-out;}
@@ -479,10 +833,10 @@ body{
 .zoom-media-wrap video{width:100%;height:100%;object-fit:contain;background:#050507;border-radius:14px;}
 .zoom-story-card{width:92%;max-height:88%;overflow-y:auto;background:rgba(16,16,20,0.96);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:12px;text-align:start;font-size:11.5px;color:#e2e8f0;line-height:1.7;}
 .zoom-story-card strong{color:var(--gold-light);}
-.fabric-hotspot-tag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:4px 12px;border-radius:14px;font-size:9.8px;font-weight:700;white-space:nowrap;pointer-events:none;}
+.fabric-hotspot-tag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:4px 12px;border-radius:14px;font-size:9.8px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:10;}
 .zoom-bottom-controls{width:min(94vw,430px);display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;z-index:3620;}
-.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
-.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 6px;border-radius:11px;font-size:10px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
+.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
 .tool-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:var(--gold-light);}
 
 .bank-transfer-box{display:none;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);border-radius:14px;padding:10px 12px;margin-bottom:9px;text-align:start;}
@@ -516,10 +870,6 @@ body{
 .modal-top h3{font-size:15px;font-weight:800;color:var(--gold-light);}
 .close-x{background:rgba(255,255,255,0.08);border:none;color:#fff;width:28px;height:28px;border-radius:9px;font-size:18px;cursor:pointer;}
 
-.detail-visual{width:190px;height:190px;margin:0 auto 8px auto;display:flex;align-items:center;justify-content:center;cursor:zoom-in;animation:productZeroG 3.8s ease-in-out infinite;}
-.detail-visual img{width:100%;height:100%;object-fit:contain;transform:scale(1.18);mix-blend-mode:lighten;}
-.detail-visual svg{width:100%;height:100%;object-fit:contain;}
-
 .detail-specs{background:rgba(18,18,22,0.86);border:1px solid rgba(212,175,55,0.3);border-radius:16px;padding:10px 12px;font-size:11.5px;color:#e2e8f0;line-height:1.65;margin-bottom:10px;}
 .qty-row{display:flex;align-items:center;justify-content:space-between;background:rgba(12,12,16,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:8px 12px;margin-bottom:10px;}
 .qty-controls{display:flex;align-items:center;gap:12px;}
@@ -527,7 +877,7 @@ body{
 .primary-holo-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(212,175,55,0.25);}
 .cyan-holo-btn{width:100%;background:linear-gradient(135deg,#D4AF37,#8a661a);color:#070709;border:none;border-radius:14px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
 
-.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:110px;max-height:185px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:95px;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
 .ai-msg-bubble{background:rgba(18,18,22,0.94);border:1px solid rgba(212,175,55,0.35);border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;color:#f1f5f9;line-height:1.6;}
 .ai-user-bubble{align-self:flex-end;background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.5);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:11px;color:var(--gold-light);font-weight:700;}
 .ai-quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
@@ -581,7 +931,7 @@ body{
 </style>
 </head>
 <body>
-    <div class="holo-welcome-overlay" id="holoWelcomeOverlay">
+<div class="holo-welcome-overlay" id="holoWelcomeOverlay">
     <div class="holo-avatar-stage">
         <div class="holo-scan-line-overlay"></div>
         <div class="holo-figure-wrap" id="holoFigureWrap">
@@ -728,11 +1078,11 @@ body{
     </div>
 </div>
 
-<!-- نافذة بطاقة تميّز VIP الرقمية للعميل -->
+<!-- نافذة بطاقة تميّز VIP الهولوجرامية 3D -->
 <div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
-            <h3>👑 بطاقة تميّز VIP — EZWA</h3>
+            <h3>👑 بطاقة تميّز VIP الهولوجرامية</h3>
             <button type="button" class="close-x" onclick="closeModal('vipCardModal')">×</button>
         </div>
 
@@ -762,7 +1112,7 @@ body{
 <!-- نافذة خزانة المقتنين -->
 <div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
 
-<!-- نافذة معاينة القطعة -->
+<!-- نافذة معاينة القطعة ونقاط التفاصيل والمخطط الهندسي -->
 <div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()">
     <div class="zoom-top-bar" onclick="event.stopPropagation()">
         <div class="zoom-title-pill" id="zoomTitlePill">معاينة</div>
@@ -778,9 +1128,10 @@ body{
 
     <div class="zoom-bottom-controls" onclick="event.stopPropagation()">
         <div class="zoom-action-tabs">
-            <button type="button" class="tool-pill-btn active" id="zoomSideToggleBtn" onclick="toggleZoomSide()">🔄 الأمام / الخلف</button>
-            <button type="button" class="tool-pill-btn" id="zoomVideoBtn" onclick="openZoomVideoMode()">🎬 فيديو القطعة</button>
-            <button type="button" class="tool-pill-btn" id="zoomStoryBtn" onclick="openZoomStoryMode()">📜 الخامة والقصة</button>
+            <button type="button" class="tool-pill-btn active" id="zoomSideToggleBtn" onclick="toggleZoomSide()">🔄 أمام/خلف</button>
+            <button type="button" class="tool-pill-btn" id="zoomHotspotsBtn" onclick="openZoomHotspotsMode()">📍 نقاط التفاصيل</button>
+            <button type="button" class="tool-pill-btn" id="zoomVideoBtn" onclick="openZoomVideoMode()">🎬 فيديو</button>
+            <button type="button" class="tool-pill-btn" id="zoomStoryBtn" onclick="openZoomStoryMode()">📜 القصة</button>
         </div>
         <button type="button" class="primary-holo-btn" style="padding:10px 24px;" onclick="openOrderFromZoom()">
             <span>🛍️</span>
@@ -789,14 +1140,73 @@ body{
     </div>
 </div>
 
+<!-- نافذة تكبير التفصيل المحدد عند الضغط على نقطة -->
+<div class="holo-modal-overlay" id="hotspotDetailModal" onclick="closeModal('hotspotDetailModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3 id="hsDetailTitle">تفصيل القطعة</h3>
+            <button type="button" class="close-x" onclick="closeModal('hotspotDetailModal')">×</button>
+        </div>
+        <div id="hsDetailVisualWrap" style="width:100%;height:230px;border-radius:16px;overflow:hidden;border:1px solid rgba(56,189,248,0.45);background:#07090f;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"></div>
+        <div id="hsDetailDesc" class="detail-specs"></div>
+        <button type="button" class="primary-holo-btn" onclick="closeModal('hotspotDetailModal')">العودة للمعاينة ◈</button>
+    </div>
+</div>
+
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<!-- نافذة مستشار عزوة الصوتي -->
-<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ مستشار عِزوة الصوتي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div><div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:8px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div><div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div><div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div><div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div><div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
+<!-- نافذة المضيف الهولوجرامي التفاعلي -->
+<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ المضيف الهولوجرامي التفاعلي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div>
 
-<!-- نافذة تفاصيل المنتج -->
-<div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="detail-visual" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
+<div class="interactive-host-stage" id="interactiveHostStage" onmousemove="trackHoloHostGaze(event)" ontouchmove="trackHoloHostGaze(event)">
+    <div class="host-side-cards">
+        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('catalog')">استعرض القطع<span>فتح وتصفح التشكيلة</span></button>
+        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('sizing')">قياس ومقاس<span>مخطط CM / INCH</span></button>
+    </div>
+
+    <div class="host-center-rig" id="hostCenterRig">
+        <div class="host-speech-pill" id="hostStatusPill">مرحباً بك في عِزوة</div>
+        <div class="host-avatar-body">
+            <img src="ezwa-holo-man.png" alt="مضيف عِزوة الهولوجرامي" id="hostHoloAvatar" onerror="this.src='ezwa-logo.png';">
+            <div class="host-eye-glint" id="hostEyeGlint"></div>
+            <div class="host-lip-sync-node" id="hostLipSyncNode"></div>
+        </div>
+        <div class="host-holo-ring"></div>
+        <div class="host-emitter-disc"></div>
+    </div>
+
+    <div class="host-side-cards">
+        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('nfc')">تقنية NFC<span>السدو السفلي والتوثيق</span></button>
+        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('cart')">إتمام الطلب<span>الانتقال إلى السلة</span></button>
+    </div>
+</div>
+
+<div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:7px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div>
+
+<div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ أتذكّر حديثنا في هذه الجلسة وأوجّهك مباشرة للقطعة أو المقاس أو السلة. جرّب: <em>"افتح المصمك"</em> أو <em>"أضفها مقاس لارج"</em>.</div></div>
+
+<div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div>
+
+<div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح وتوجيه</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div>
+
+<div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
+
+<!-- نافذة تفاصيل المنتج مع مخطط القياسات الهندسي CM / INCH -->
+<div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div>
+
+<div class="unit-toggle-bar">
+    <button type="button" class="unit-chip-btn active" id="unitCmBtn" onclick="setMeasureUnit('cm')">CM</button>
+    <button type="button" class="unit-chip-btn" id="unitInchBtn" onclick="setMeasureUnit('inch')">INCH</button>
+</div>
+
+<div class="blueprint-stage-box" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div>
+
+<div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس لتحديث القياسات:</div>
+<div class="size-selector-row" id="pmSizesRow"></div>
+<div class="detail-specs" id="pmSpecs"></div>
+<div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div>
+<button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
 <!-- نافذة السلة والطلب -->
 <div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
@@ -947,6 +1357,31 @@ const STORE_CONFIG = {
     bankDoc: "FL-749408046",
     bankIban: "SA6280000448608016270480"
 };
+
+/* قياسات قصة بوكس فيت بالسم لكل مقاس */
+const SIZE_MEASUREMENTS_CM = {
+    S:  { neckToSleeve: 22, sleeveLen: 21, width: 54, height: 68 },
+    M:  { neckToSleeve: 24, sleeveLen: 22, width: 57, height: 70 },
+    L:  { neckToSleeve: 26, sleeveLen: 23, width: 60, height: 72 },
+    XL: { neckToSleeve: 28, sleeveLen: 24, width: 63, height: 75 }
+};
+
+let currentMeasureUnit = 'cm';
+
+function formatDimValue(cmVal) {
+    const num = Number(cmVal) || 0;
+    if (currentMeasureUnit === 'inch') {
+        return `${(num / 2.54).toFixed(1)} INCH`;
+    }
+    return `${num} سم`;
+}
+
+function setMeasureUnit(unit) {
+    currentMeasureUnit = unit === 'inch' ? 'inch' : 'cm';
+    document.getElementById('unitCmBtn').classList.toggle('active', currentMeasureUnit === 'cm');
+    document.getElementById('unitInchBtn').classList.toggle('active', currentMeasureUnit === 'inch');
+    updateProductModalContent();
+}
 
 function getCloudBaseUrl() {
     const base = (STORE_CONFIG.firebaseDbUrl || '').trim().replace(/\/+$/, '');
@@ -1131,6 +1566,10 @@ function applyCustomHoloAvatar(e) {
     if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
     const url = URL.createObjectURL(file);
     const wrap = document.getElementById('holoFigureWrap');
+    const hostImg = document.getElementById('hostHoloAvatar');
+    if (!file.type.startsWith('video/') && hostImg) {
+        hostImg.src = url;
+    }
     if (wrap) {
         wrap.innerHTML = file.type.startsWith('video/')
             ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real"></video>`
@@ -1506,6 +1945,67 @@ let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', act
 let activeZoomProdId = null, activeZoomVarIdx = 0, activeZoomSide = 'front', activeZoomMode = 'photo', customUploadedVideoUrl = '';
 let isVoiceMuted = false, pendingPinTarget = 'store_mgmt';
 
+/* ذاكرة سياق المحادثة للمضيف الهولوجرامي التفاعلي */
+const advisorContext = {
+    turns: [],
+    lastProductId: null,
+    lastVarIdx: 0,
+    lastSize: 'L',
+    lastTopic: 'general',
+    lipSyncInterval: null
+};
+
+function trackHoloHostGaze(e) {
+    const stage = document.getElementById('interactiveHostStage');
+    const rig = document.getElementById('hostCenterRig');
+    const eye = document.getElementById('hostEyeGlint');
+    if (!stage || !rig) return;
+    const rect = stage.getBoundingClientRect();
+    const pt = e.touches ? e.touches[0] : e;
+    if (!pt) return;
+    const nx = Math.max(-1, Math.min(1, ((pt.clientX - rect.left) / rect.width - 0.5) * 2));
+    const ny = Math.max(-1, Math.min(1, ((pt.clientY - rect.top) / rect.height - 0.5) * 2));
+    rig.style.transform = `rotateY(${(nx * 14).toFixed(1)}deg) rotateX(${(-ny * 8).toFixed(1)}deg) translateX(${(nx * 4).toFixed(1)}px)`;
+    if (eye) eye.style.transform = `translate(calc(-50% + ${(nx * 3.5).toFixed(1)}px), ${(ny * 2).toFixed(1)}px)`;
+}
+
+function setHostLipSyncActive(active, durationMs = 2600) {
+    const stage = document.getElementById('interactiveHostStage');
+    const lip = document.getElementById('hostLipSyncNode');
+    if (advisorContext.lipSyncInterval) {
+        clearTimeout(advisorContext.lipSyncInterval);
+        advisorContext.lipSyncInterval = null;
+    }
+    if (stage) stage.classList.toggle('speaking', Boolean(active));
+    if (lip) lip.style.opacity = active ? '1' : '0';
+    if (active && durationMs > 0) {
+        advisorContext.lipSyncInterval = setTimeout(() => {
+            if (stage) stage.classList.remove('speaking');
+            if (lip) lip.style.opacity = '0';
+        }, durationMs);
+    }
+}
+
+function hostNavigateAction(action) {
+    const prod = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
+    const pill = document.getElementById('hostStatusPill');
+    if (action === 'catalog') {
+        if (pill) pill.innerText = 'أفتح لك القطعة الآن...';
+        closeAiModal();
+        if (prod) openProductModal(prod.id, advisorContext.lastVarIdx || 0);
+    } else if (action === 'sizing') {
+        if (pill) pill.innerText = 'مخطط القياسات جاهز';
+        closeAiModal();
+        if (prod) openProductModal(prod.id, advisorContext.lastVarIdx || 0);
+    } else if (action === 'nfc') {
+        askAiTopic('nfc', 'اشرح لي شريحة NFC في السدو السفلي');
+    } else if (action === 'cart') {
+        if (pill) pill.innerText = 'ننتقل إلى السلة...';
+        closeAiModal();
+        openCartModal();
+    }
+}
+
 function syncVipSessionUI() {
     const banner = document.getElementById('vipActiveBanner');
     const bannerTxt = document.getElementById('vipBannerText');
@@ -1549,6 +2049,26 @@ function buildVipVerifyUrl(memberId) {
     return `${base}?vip=${encodeURIComponent(memberId)}`;
 }
 
+function attachVipCardTilt() {
+    const card = document.getElementById('vipHoloCard3d');
+    if (!card) return;
+    const handleMove = (ev) => {
+        const r = card.getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        if (!pt) return;
+        const px = Math.max(-1, Math.min(1, ((pt.clientX - r.left) / r.width - 0.5) * 2));
+        const py = Math.max(-1, Math.min(1, ((pt.clientY - r.top) / r.height - 0.5) * 2));
+        card.style.transform = `perspective(750px) rotateY(${(px * 12).toFixed(1)}deg) rotateX(${(-py * 10).toFixed(1)}deg)`;
+    };
+    const resetTilt = () => {
+        card.style.transform = 'perspective(750px) rotateY(0deg) rotateX(0deg)';
+    };
+    card.addEventListener('mousemove', handleMove);
+    card.addEventListener('touchmove', handleMove, { passive: true });
+    card.addEventListener('mouseleave', resetTilt);
+    card.addEventListener('touchend', resetTilt);
+}
+
 function renderVipCardSheet(member) {
     const container = document.getElementById('vipCardPreviewContainer');
     if (!container) return;
@@ -1559,17 +2079,34 @@ function renderVipCardSheet(member) {
     }
     const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(buildVipVerifyUrl(target.id))}`;
     container.innerHTML = `
-        <div class="vip-member-card-sheet">
-            <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
-            <div class="vip-card-name">${target.name}</div>
-            <div class="vip-card-meta">
-                <div>تاريخ الانضمام: <strong>${target.joinDate}</strong></div>
-                <div>رقم العضوية: <strong dir="ltr">${target.id}</strong></div>
+        <div class="vip-holo-card-3d" id="vipHoloCard3d">
+            <div class="vip-holo-card-inner">
+                <div class="vip-holo-sheen"></div>
+                <div class="vip-hud-top">
+                    <span class="vip-tier-pill">EZWA • VIP HOLO</span>
+                    <span class="vip-fingerprint-badge">指纹</span>
+                </div>
+                <div class="vip-card-center-emblem">
+                    <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
+                </div>
+                <div class="vip-card-name">${target.name}</div>
+                <div class="vip-card-id-str" dir="ltr">${target.id}</div>
+                <div class="vip-stats-grid">
+                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الخصم</div><div class="vip-stat-val">${target.discount}%</div></div>
+                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الانضمام</div><div class="vip-stat-val" dir="ltr">${target.joinDate}</div></div>
+                    <div class="vip-stat-cell"><div class="vip-stat-lbl">الحالة</div><div class="vip-stat-val">نشط ◈</div></div>
+                </div>
+                <div class="vip-bottom-dock">
+                    <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
+                    <div class="vip-card-footer">
+                        <div>وصول مبكر للإصدارات وتوثيق NFC في السدو السفلي</div>
+                        <div style="color:var(--gold-light);font-weight:900;margin-top:3px;">صادرة من متجر عزوة</div>
+                    </div>
+                </div>
             </div>
-            <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
-            <div class="vip-card-footer">صادرة من متجر عزوة</div>
         </div>
-    `;
+    `.replace('指纹', '⌘');
+    attachVipCardTilt();
 }
 
 function openVipCardModal() {
@@ -1593,19 +2130,33 @@ function shareVipCardWhatsapp() {
 }
 
 function speakAiVoice(plainText) {
+    const estMs = Math.max(1800, Math.min(7500, (plainText || '').length * 68));
+    setHostLipSyncActive(true, estMs);
     if (isVoiceMuted || !('speechSynthesis' in window)) return;
     try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plainText);
         utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US'; utter.rate = 0.98; utter.pitch = 1.02;
-        utter.onstart = () => document.getElementById('voiceWaveBars').classList.add('speaking');
-        utter.onend = () => document.getElementById('voiceWaveBars').classList.remove('speaking');
-        utter.onerror = () => document.getElementById('voiceWaveBars').classList.remove('speaking');
+        utter.onstart = () => {
+            document.getElementById('voiceWaveBars').classList.add('speaking');
+            setHostLipSyncActive(true, 6500);
+        };
+        utter.onend = () => {
+            document.getElementById('voiceWaveBars').classList.remove('speaking');
+            setHostLipSyncActive(false, 0);
+        };
+        utter.onerror = () => {
+            document.getElementById('voiceWaveBars').classList.remove('speaking');
+            setHostLipSyncActive(false, 0);
+        };
         window.speechSynthesis.speak(utter);
     } catch (e) {}
 }
 
-function stopAiVoice() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {} }
+function stopAiVoice() {
+    setHostLipSyncActive(false, 0);
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {}
+}
 
 function toggleVoiceMute() {
     isVoiceMuted = !isVoiceMuted;
@@ -1620,20 +2171,57 @@ function startVoiceRecognition() {
     stopAiVoice();
     const rec = new SpeechRec(); rec.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
     const btn = document.getElementById('micSpeakBtn'), lbl = document.getElementById('micBtnLabel');
-    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; document.getElementById('voiceWaveBars').classList.add('speaking'); };
+    const pill = document.getElementById('hostStatusPill');
+    rec.onstart = () => {
+        btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...';
+        if (pill) pill.innerText = 'أستمع إليك...';
+        document.getElementById('voiceWaveBars').classList.add('speaking');
+    };
     rec.onresult = (event) => handleSpokenQuery(event.results[0][0].transcript);
-    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; document.getElementById('voiceWaveBars').classList.remove('speaking'); };
+    rec.onend = () => {
+        btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك';
+        if (pill) pill.innerText = 'متصل وجاهز';
+        document.getElementById('voiceWaveBars').classList.remove('speaking');
+    };
     rec.start();
+}
+
+function resolveProductFromQuery(q) {
+    for (let i = 0; i < PRODUCTS.length; i++) {
+        const p = PRODUCTS[i];
+        const tokens = (p.nameAr || '').split(/[\s—\-]+/).filter(w => w.length >= 3);
+        if (tokens.some(t => q.includes(t.toLowerCase()))) return p;
+    }
+    if (advisorContext.lastProductId) {
+        return PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
+    }
+    return PRODUCTS[0];
 }
 
 function handleSpokenQuery(text) {
     const q = text.toLowerCase();
-    if (q.includes('أضف') || q.includes('اضف') || q.includes('ابي') || q.includes('أبي') || q.includes('اطلب') || q.includes('تيشيرت') || q.includes('المصمك')) {
-        const targetProd = PRODUCTS[0];
-        let chosenSize = 'L';
-        if (q.includes('سمول') || q.includes('small')) chosenSize = 'S';
-        else if (q.includes('ميديم') || q.includes('وسط')) chosenSize = 'M';
-        else if (q.includes('اكس لارج') || q.includes('إكس لارج') || q.includes('xl')) chosenSize = 'XL';
+    const targetProd = resolveProductFromQuery(q);
+    if (targetProd) advisorContext.lastProductId = targetProd.id;
+
+    let chosenSize = advisorContext.lastSize || 'L';
+    if (q.includes('سمول') || q.includes('small') || /\bs\b/.test(q)) chosenSize = 'S';
+    else if (q.includes('ميديم') || q.includes('وسط') || /\bm\b/.test(q)) chosenSize = 'M';
+    else if (q.includes('اكس لارج') || q.includes('إكس لارج') || q.includes('xl')) chosenSize = 'XL';
+    else if (q.includes('لارج') || q.includes('كبير') || /\bl\b/.test(q)) chosenSize = 'L';
+    advisorContext.lastSize = chosenSize;
+
+    advisorContext.turns.push({ role: 'user', text, productId: targetProd ? targetProd.id : null, size: chosenSize });
+
+    if (q.includes('افتح') || q.includes('اعرض') || q.includes('وجهني') || q.includes('صفحة') || q.includes('المنتج')) {
+        const reply = `أوجّهك الآن إلى <strong>${targetProd.nameAr}</strong> لاستعراض القياسات والتفاصيل.`;
+        advisorContext.turns.push({ role: 'bot', text: reply });
+        appendAiChat(text, reply);
+        speakAiVoice(`أوجّهك الآن إلى ${targetProd.nameAr}.`);
+        setTimeout(() => { closeAiModal(); openProductModal(targetProd.id, advisorContext.lastVarIdx || 0); }, 750);
+        return;
+    }
+
+    if (q.includes('أضف') || q.includes('اضف') || q.includes('ابي') || q.includes('أبي') || q.includes('اطلب') || q.includes('سلة')) {
         const vIdx = selectedCardVariantIdx[targetProd.id] || 0;
         const activeVar = targetProd.variants[vIdx] || targetProd.variants[0];
         const cartKey = `${targetProd.id}__${vIdx}__${chosenSize}`;
@@ -1641,17 +2229,27 @@ function handleSpokenQuery(text) {
         if (existing) existing.qty += 1;
         else cart.push({ cartKey, id: targetProd.id, nameAr: targetProd.nameAr, nameEn: targetProd.nameEn, colorAr: activeVar.colorAr, colorEn: activeVar.colorEn, size: chosenSize, price: targetProd.price, qty: 1 });
         updateCartUI();
-        const reply = `تمت إضافة <strong>${targetProd.nameAr}</strong> (${activeVar.colorAr}) مقاس <strong style="color:#f5d69c;">${chosenSize}</strong> إلى سلتك مباشرة!`;
-        appendAiChat(text, reply); speakAiVoice(`تمت إضافة ${targetProd.nameAr} مقاس ${chosenSize} إلى سلتك بنجاح.`);
+        const reply = `أضفت <strong>${targetProd.nameAr}</strong> مقاس <strong style="color:#f5d69c;">${chosenSize}</strong> إلى سلتك بناءً على حديثنا.<br><button type="button" class="primary-holo-btn" style="padding:6px;font-size:10.5px;margin-top:6px;" onclick="closeAiModal();openCartModal();">🛒 افتح السلة الآن</button>`;
+        advisorContext.turns.push({ role: 'bot', text: reply });
+        appendAiChat(text, reply);
+        speakAiVoice(`تمت إضافة ${targetProd.nameAr} مقاس ${chosenSize} إلى سلتك.`);
         return;
     }
+
     if (q.includes('مقاس') || q.includes('طول') || q.includes('وزن')) {
         document.getElementById('sizeCalcBox').classList.add('active');
-        const reply = 'أدخل طولك ووزنك واختر نوع القصة وسأحسب مقاسك فوراً.';
+        advisorContext.lastTopic = 'sizing';
+        const reply = `نحن نتحدث عن <strong>${targetProd.nameAr}</strong>؛ أدخل طولك ووزنك لأحسب لك المقاس الأنسب فوراً.`;
         appendAiChat(text, reply); speakAiVoice(reply);
-    } else if (q.includes('nfc') || q.includes('شريحة')) askAiTopic('nfc', text);
-    else if (q.includes('برواز') || q.includes('غسيل')) askAiTopic('frame', text);
-    else askAiTopic('outfit', text);
+    } else if (q.includes('nfc') || q.includes('شريحة') || q.includes('سدو')) {
+        advisorContext.lastTopic = 'nfc';
+        askAiTopic('nfc', text);
+    } else if (q.includes('برواز') || q.includes('غسيل')) {
+        advisorContext.lastTopic = 'frame';
+        askAiTopic('frame', text);
+    } else {
+        askAiTopic('outfit', text);
+    }
 }
 
 function getHologramSvg(cat, variant) {
@@ -1671,6 +2269,29 @@ function renderVariantVisual(prod, varIdx, side = 'front') {
     const fallbackSvg = getHologramSvg(prod.cat, v).replace(/"/g, "'");
     if (imgSrc && imgSrc.trim() !== '') return `<img src="${imgSrc}" alt="${prod.nameAr}" onerror="this.outerHTML=\`${fallbackSvg}\`">`;
     return getHologramSvg(prod.cat, v);
+}
+
+/* مخطط القياسات الهندسي التفاعلي فوق القطعة */
+function renderSizeBlueprintDiagram(prod, varIdx, sizeCode) {
+    const dims = SIZE_MEASUREMENTS_CM[sizeCode] || SIZE_MEASUREMENTS_CM.L;
+    const baseImg = renderVariantVisual(prod, varIdx, 'front');
+    return `
+        ${baseImg}
+        <svg class="blueprint-svg-overlay" viewBox="0 0 240 240" fill="none">
+            <!-- عرض الصدر / القصة -->
+            <line x1="56" y1="112" x2="184" y2="112" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- الارتفاع الكلي من أعلى الكتف حتى السدو السفلي -->
+            <line x1="196" y1="54" x2="196" y2="188" stroke="#D4AF37" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- من الرقبة للكم -->
+            <line x1="120" y1="48" x2="62" y2="68" stroke="#f5d69c" stroke-width="1.3"/>
+            <!-- طول الكم -->
+            <line x1="56" y1="68" x2="42" y2="112" stroke="#38bdf8" stroke-width="1.3"/>
+        </svg>
+        <span class="bp-dim-badge" style="top:16px;left:50%;transform:translateX(-50%);">رقبة→كم: ${formatDimValue(dims.neckToSleeve)}</span>
+        <span class="bp-dim-badge" style="top:86px;left:6px;">كم: ${formatDimValue(dims.sleeveLen)}</span>
+        <span class="bp-dim-badge" style="top:116px;left:50%;transform:translateX(-50%);">العرض: ${formatDimValue(dims.width)}</span>
+        <span class="bp-dim-badge" style="bottom:12px;right:8px;">الارتفاع: ${formatDimValue(dims.height)}</span>
+    `;
 }
 
 function renderProducts() {
@@ -1734,7 +2355,12 @@ function selectCategory(cat, el) {
 }
 
 function openReturnPolicyModal() { document.getElementById('returnPolicyModal').classList.add('active'); }
-function openAiAssistantModal() { document.getElementById('aiModal').classList.add('active'); speakAiVoice('حياك الله في عِزوة، كيف أساعدك؟'); }
+function openAiAssistantModal() {
+    document.getElementById('aiModal').classList.add('active');
+    const pill = document.getElementById('hostStatusPill');
+    if (pill) pill.innerText = advisorContext.turns.length ? 'أستحضر محادثتنا...' : 'مرحباً بك في عِزوة';
+    speakAiVoice(advisorContext.turns.length ? 'أهلاً بعودتك، نكمل حديثنا عن تشكيل عِزوة.' : 'حياك الله في عِزوة، كيف أساعدك؟');
+}
 function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
 function toggleSizeCalc() { document.getElementById('sizeCalcBox').classList.toggle('active'); }
 function appendAiChat(userTxt, botHtml) { const f = document.getElementById('aiChatFeed'); f.innerHTML += `<div class="ai-user-bubble">${userTxt}</div><div class="ai-msg-bubble">${botHtml}</div>`; f.scrollTop = f.scrollHeight; }
@@ -1745,14 +2371,22 @@ function calculateSmartSize() {
     const order = ['S', 'M', 'L', 'XL'];
     let idx = w < 62 && h < 172 ? 0 : (w < 75 && h < 178 ? 1 : (w < 90 ? 2 : 3));
     const finalSize = order[idx];
-    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} ◈</button>`);
+    advisorContext.lastSize = finalSize;
+    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} وفتح المخطط ◈</button>`);
     speakAiVoice(`مقاسك المثالي في عِزوة هو ${finalSize}.`);
     document.getElementById('sizeCalcBox').classList.remove('active');
 }
 
-function applyRecommendedSize(size) { activeModalSize = size; closeAiModal(); if (PRODUCTS[0]) { openProductModal(PRODUCTS[0].id); selectModalSize(size); } }
+function applyRecommendedSize(size) {
+    activeModalSize = size;
+    advisorContext.lastSize = size;
+    closeAiModal();
+    const target = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
+    if (target) { openProductModal(target.id, advisorContext.lastVarIdx || 0); selectModalSize(size); }
+}
 
 function askAiTopic(topic, customUserText) {
+    const prod = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
     if (topic === 'nfc') {
         const r = 'كل قطعة مزوّدة بشريحة NFC في السدو السفلي لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
         appendAiChat(customUserText || 'ميزة NFC', r); speakAiVoice(r);
@@ -1760,23 +2394,69 @@ function askAiTopic(topic, customUserText) {
         const r = 'تغليف البرواز المبتكر بديل فاخر للإهداء، ويُغسل التيشيرت مقلوباً بماء بارد.';
         appendAiChat(customUserText || 'البرواز والغسيل', r); speakAiVoice(r);
     } else {
-        appendAiChat(customUserText || 'ترشيح تيشيرت', `أقترح عليك <strong>تيشيرت بوكس فيت — المصمك</strong> (199 ر.س) • قطن 100 %<br><button type="button" class="primary-holo-btn" style="padding:7px;font-size:11px;margin-top:6px;" onclick="addSuggestedOutfitToCart()">➕ أضف للسلة (199 ر.س)</button>`);
+        appendAiChat(customUserText || 'ترشيح وتوجيه', `أرشّح لك <strong>${prod.nameAr}</strong> (${prod.price} ر.س) بمقاس <strong>${advisorContext.lastSize}</strong>.<br><button type="button" class="primary-holo-btn" style="padding:7px;font-size:11px;margin-top:6px;" onclick="closeAiModal();openProductModal('${prod.id}', 0);">↗ توجيهي لصفحة القطعة</button>`);
+        speakAiVoice(`أرشّح لك ${prod.nameAr}. يمكنك الانتقال إلى صفحة القطعة مباشرة.`);
     }
 }
 
-function addSuggestedOutfitToCart() {
-    const tee = PRODUCTS[0];
-    const vIdx = selectedCardVariantIdx[tee.id] || 0;
-    const activeVar = (tee.variants || [])[vIdx] || (tee.variants || [])[0];
-    if (tee) cart.push({ cartKey: `${tee.id}__${vIdx}__${activeModalSize}`, id: tee.id, nameAr: tee.nameAr, nameEn: tee.nameEn, colorAr: activeVar.colorAr, colorEn: activeVar.colorEn, size: activeModalSize, price: tee.price, qty: 1 });
-    updateCartUI(); closeAiModal(); showToast('تمت الإضافة للسلة ◈');
-}
-
 function setZoomTabActive(tabId) {
-    ['zoomSideToggleBtn', 'zoomVideoBtn', 'zoomStoryBtn'].forEach(id => {
+    ['zoomSideToggleBtn', 'zoomHotspotsBtn', 'zoomVideoBtn', 'zoomStoryBtn'].forEach(id => {
         const btn = document.getElementById(id);
         if (btn) btn.classList.toggle('active', id === tabId);
     });
+}
+
+function getProductHotspots(prod, varIdx) {
+    const v = (prod.variants || [])[varIdx] || (prod.variants || [])[0] || {};
+    const frontSrc = getVariantSideImage(v, 'front') || '197057.png';
+    const backSrc = getVariantSideImage(v, 'back') || frontSrc;
+    return [
+        {
+            id: 'print_front',
+            label: 'طباعة الشعار',
+            title: 'تفصيل الطباعة الأمامية والشعار',
+            imgSrc: frontSrc,
+            origin: '50% 34%',
+            desc: 'طباعة عالية الدقة على قطن 100% بثبات لوني مدروس وملمس متوازن مع قَصّة البوكس فيت.'
+        },
+        {
+            id: 'back_graphic',
+            label: 'الطبعة الخلفية',
+            title: 'تفصيل التصميم الخلفي',
+            imgSrc: backSrc,
+            origin: '50% 42%',
+            desc: 'التصميم الخلفي مطبوع بدقة عالية ليبرز تفاصيل الهوية من الخلف دون تأثير على راحة اللبس.'
+        },
+        {
+            id: 'nfc_sadu',
+            label: 'NFC السدو السفلي',
+            title: 'شريحة NFC المدمجة في السدو السفلي',
+            imgSrc: frontSrc,
+            origin: '50% 84%',
+            desc: 'شريحة NFC مدمجة في شريط السدو السفلي للتحقق من أصالة القطعة وتوثيق ملكيتها سحابياً.'
+        },
+        {
+            id: 'cotton_fit',
+            label: 'خامة وبوكس فيت',
+            title: 'خامة القطن 100% وقَصّة بوكس فيت',
+            imgSrc: frontSrc,
+            origin: '32% 48%',
+            desc: 'قماش قطني 100% بقَصّة بوكس فيت مريحة تمنح انسيابية وأناقة في الحركة اليومية.'
+        }
+    ];
+}
+
+function openHotspotDetailModal(hotspotId) {
+    const prod = PRODUCTS.find(p => p.id === activeZoomProdId) || PRODUCTS[0];
+    if (!prod) return;
+    const spots = getProductHotspots(prod, activeZoomVarIdx);
+    const spot = spots.find(s => s.id === hotspotId) || spots[0];
+    document.getElementById('hsDetailTitle').innerText = spot.title;
+    document.getElementById('hsDetailVisualWrap').innerHTML = `
+        <img src="${spot.imgSrc}" alt="${spot.title}" style="width:100%;height:100%;object-fit:cover;transform:scale(1.85);transform-origin:${spot.origin};transition:transform 0.3s ease;" onerror="this.src='ezwa-logo.png';">
+    `;
+    document.getElementById('hsDetailDesc').innerHTML = `<div><strong>${spot.label}:</strong> ${spot.desc}</div>`;
+    document.getElementById('hotspotDetailModal').classList.add('active');
 }
 
 function renderZoomContent() {
@@ -1791,6 +2471,25 @@ function renderZoomContent() {
     stage.classList.remove('zoomed-in');
     const colorTxt = activeVar ? ` (${activeVar.colorAr})` : '';
     titlePill.innerText = `${prod.nameAr}${colorTxt}`;
+
+    if (activeZoomMode === 'hotspots') {
+        setZoomTabActive('zoomHotspotsBtn');
+        hotspot.innerText = '📍 اضغط على أي نقطة لفتح صورة أوضح للتفصيل';
+        const coords = [
+            { top: '26%', left: '52%' },
+            { top: '26%', right: '8%' },
+            { bottom: '44px', left: '50%' },
+            { top: '52%', left: '8%' }
+        ];
+        const spots = getProductHotspots(prod, activeZoomVarIdx);
+        const pinsHtml = spots.map((sp, idx) => {
+            const pos = coords[idx] || coords[0];
+            const styleStr = Object.entries(pos).map(([k, v]) => `${k}:${v}`).join(';');
+            return `<button type="button" class="hotspot-pin-btn" style="${styleStr}" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')"><span class="hotspot-dot-pulse"></span><span>${sp.label}</span></button>`;
+        }).join('');
+        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${renderVariantVisual(prod, activeZoomVarIdx, 'front')}${pinsHtml}</div>`;
+        return;
+    }
 
     if (activeZoomMode === 'video') {
         setZoomTabActive('zoomVideoBtn');
@@ -1821,6 +2520,7 @@ function openZoomLightbox(prodId, varIdx) {
     const prod = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
     if (!prod) return;
     activeZoomProdId = prod.id;
+    advisorContext.lastProductId = prod.id;
     activeZoomVarIdx = varIdx || 0;
     activeZoomSide = 'front';
     activeZoomMode = 'photo';
@@ -1837,6 +2537,11 @@ function handleZoomStageClick() {
 function toggleZoomSide() {
     activeZoomMode = 'photo';
     activeZoomSide = activeZoomSide === 'front' ? 'back' : 'front';
+    renderZoomContent();
+}
+
+function openZoomHotspotsMode() {
+    activeZoomMode = 'hotspots';
     renderZoomContent();
 }
 
@@ -1877,24 +2582,32 @@ function openProductModal(id, varIdx = 0) {
     const prod = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
     if (!prod) return;
     activeModalProduct = prod;
+    advisorContext.lastProductId = prod.id;
     activeModalVarIdx = varIdx || 0;
+    advisorContext.lastVarIdx = activeModalVarIdx;
     if (!(prod.sizes || ["S","M","L","XL"]).includes(activeModalSize)) activeModalSize = 'L';
     activeModalQty = 1;
     updateProductModalContent();
     document.getElementById('productModal').classList.add('active');
 }
 
-function selectModalSize(sz) { activeModalSize = sz; updateProductModalContent(); }
+function selectModalSize(sz) {
+    activeModalSize = sz;
+    advisorContext.lastSize = sz;
+    updateProductModalContent();
+}
 
 function updateProductModalContent() {
     const prod = activeModalProduct;
+    if (!prod) return;
     const activeVar = (prod.variants || [])[activeModalVarIdx] || (prod.variants || [])[0] || { colorAr: '' };
     const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
     document.getElementById('pmTitle').innerText = currentLang === 'ar' ? prod.nameAr : (prod.nameEn || prod.nameAr);
-    document.getElementById('pmVisual').innerHTML = renderVariantVisual(prod, activeModalVarIdx, 'front');
+    document.getElementById('pmVisual').innerHTML = renderSizeBlueprintDiagram(prod, activeModalVarIdx, activeModalSize);
     document.getElementById('pmQtyVal').innerText = activeModalQty;
     document.getElementById('pmSizesRow').innerHTML = (prod.sizes || ["S","M","L","XL"]).map(sz => `<button type="button" class="size-pill-btn ${sz === activeModalSize ? 'active' : ''}" onclick="selectModalSize('${sz}')">${sz}</button>`).join('');
-    document.getElementById('pmSpecs').innerHTML = `<div>${prod.descAr}</div><div style="margin-top:6px;color:#f5d69c;font-weight:800;">◈ اللون: ${activeVar.colorAr} | المقاس: ${activeModalSize} | السعر: ${prod.price} ${curr}</div>`;
+    const d = SIZE_MEASUREMENTS_CM[activeModalSize] || SIZE_MEASUREMENTS_CM.L;
+    document.getElementById('pmSpecs').innerHTML = `<div>${prod.descAr}</div><div style="margin-top:6px;color:#f5d69c;font-weight:800;">◈ اللون: ${activeVar.colorAr} | المقاس: ${activeModalSize} | العرض: ${formatDimValue(d.width)} × الارتفاع: ${formatDimValue(d.height)}</div>`;
 }
 
 function changeModalQty(d) { activeModalQty = Math.max(1, activeModalQty + d); document.getElementById('pmQtyVal').innerText = activeModalQty; }
@@ -2151,11 +2864,13 @@ function renderAdminProductsList() {
                     <option value="hidden" ${mode === 'hidden' ? 'selected' : ''}>إخفاء للزوار</option>
                     <option value="teaser" ${mode === 'teaser' ? 'selected' : ''}>تنبيه تشويقي</option>
                 </select>
-               <button type="button" class="copy-iban-btn" onclick="openEditProductModal(${idx})">تعديل</button> <button type="button" class="del-item-btn" onclick="deleteProduct(${idx})">حذف</button>
+                <button type="button" class="copy-iban-btn" onclick="openEditProductModal(${idx})">تعديل</button>
+                <button type="button" class="del-item-btn" onclick="deleteProduct(${idx})">حذف</button>
             </div>
         `;
     }).join('');
 }
+
 async function handleEditProductImageFile(e, side) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -2242,6 +2957,7 @@ async function saveEditedProduct(e) {
     closeModal('editProductModal');
     showToast('تم حفظ تعديلات القطعة والصور ◈');
 }
+
 async function addNewProduct(e) {
     e.preventDefault();
     const imgVal = document.getElementById('npImg').value.trim();
