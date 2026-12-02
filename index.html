@@ -1200,40 +1200,83 @@ let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
 let holoVoiceFinished = false;
 
-const HOLO_WELCOME_PHRASE = 'حياك الله في عِزوة.';
+const EZWA_WELCOME_VOICE_FILE = "https://res.cloudinary.com/wdaldoah/video/upload/v1796235652/HOLO_WELCOME_PHRASE.mp3";
+const HOLO_WELCOME_PHRASE = "حيّاك الله في عِزوة… حيث يلتقي وقار الهوية بقوّة التفاصيل. أزياء رجالية بقَصّة بوكس فيت، طباعة متقنة، وشريحة NFC في السدو السفلي توثّق أصالة قطعتك… تفضّل، واختر ما يليق بمكانتك.";
+
+let ezwaWelcomeAudio = null;
+
+function stopHoloWelcomeVoice() {
+    if (ezwaWelcomeAudio) {
+        try {
+            ezwaWelcomeAudio.pause();
+            ezwaWelcomeAudio.currentTime = 0;
+        } catch (e) {}
+        ezwaWelcomeAudio = null;
+    }
+    try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+}
 
 function speakHoloWelcome(forceReplay = false) {
-    if (!('speechSynthesis' in window)) return;
+    if (isVoiceMuted) return;
     if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
 
-    try {
-        if (forceReplay) {
-            window.speechSynthesis.cancel();
-            holoVoiceStarted = false;
-            holoVoiceFinished = false;
-        }
+    holoVoiceStarted = true;
 
-        const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
-        utter.lang = 'ar-SA';
-        utter.rate = 1.0;
-        utter.pitch = 1.0;
-
-        utter.onstart = () => {
-            holoVoiceStarted = true;
-        };
-        utter.onend = () => {
+    const fallbackSpeech = () => {
+        if (!('speechSynthesis' in window)) {
             holoVoiceFinished = true;
-        };
-        utter.onerror = () => {
-            holoVoiceStarted = false;
-        };
+            return;
+        }
+        try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
+            utter.lang = 'ar-SA';
+            utter.rate = 1.1;
+            utter.pitch = 1.02;
+            utter.onend = () => { holoVoiceFinished = true; };
+            utter.onerror = () => { holoVoiceFinished = true; };
+            window.speechSynthesis.speak(utter);
+        } catch (e) {
+            holoVoiceFinished = true;
+        }
+    };
 
-        window.speechSynthesis.speak(utter);
-    } catch (e) {}
+    const clipUrl = (EZWA_WELCOME_VOICE_FILE || '').trim();
+    if (clipUrl) {
+        try {
+            stopHoloWelcomeVoice();
+            const audio = new Audio(clipUrl);
+            ezwaWelcomeAudio = audio;
+            audio.onended = () => {
+                holoVoiceFinished = true;
+                ezwaWelcomeAudio = null;
+            };
+            audio.onerror = () => {
+                ezwaWelcomeAudio = null;
+                fallbackSpeech();
+            };
+            audio.play().catch(() => {
+                ezwaWelcomeAudio = null;
+                fallbackSpeech();
+            });
+            return;
+        } catch (e) {}
+    }
+
+    fallbackSpeech();
 }
 
 function dismissHoloWelcome() {
     if (holoWelcomeTimer) {
+        clearTimeout(holoWelcomeTimer);
+        holoWelcomeTimer = null;
+    }
+    stopHoloWelcomeVoice();
+    const el = document.getElementById('holoWelcomeOverlay');
+    if (el) el.classList.add('hidden');
+}    if (holoWelcomeTimer) {
         clearTimeout(holoWelcomeTimer);
         holoWelcomeTimer = null;
     }
