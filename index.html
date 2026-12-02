@@ -1,1247 +1,895 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عِزوة EZWA | متجر الأزياء الذكية</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-void: #040406;
-            --gold-primary: #D4AF37;
-            --gold-light: #f5d69c;
-            --gold-deep: #8a6518;
-            --holo-cyan: #38bdf8;
-            --holo-cyan-glow: rgba(56, 189, 248, 0.35);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --font-display: 'Aref Ruqaa', serif;
-            --font-latin: 'Cinzel', serif;
-            --font-body: 'Cairo', sans-serif;
-            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: var(--bg-void);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
-                radial-gradient(circle at 50% 62%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
-                linear-gradient(180deg, #050508 0%, #09090e 50%, #040406 100%);
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.24;
-            background-image:
-                linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
-            background-size: 46px 46px;
-            mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 82%);
-            -webkit-mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 82%);
-        }
-
-        #quantum-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.72;
-        }
-
-        .water-ripple-ring {
-            position: fixed;
-            border-radius: 50%;
-            border: 1.5px solid rgba(212, 175, 55, 0.65);
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.35), inset 0 0 10px rgba(212, 175, 55, 0.2);
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%) scale(0.1);
-            animation: rippleExpand 0.95s var(--ease-luxury) forwards;
-        }
-
-        @keyframes rippleExpand {
-            0% { width: 12px; height: 12px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.1); }
-            100% { width: 170px; height: 170px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
-        }
-
-        .holo-welcome-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.16), rgba(4, 4, 7, 0.96) 72%);
-            backdrop-filter: blur(18px);
-            transition: opacity 0.65s var(--ease-luxury), transform 0.65s var(--ease-luxury), visibility 0.65s;
-        }
-
-        .holo-welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.04); }
-
-        .holo-welcome-stage {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-            padding: 28px 22px 24px;
-            border-radius: 28px;
-            background: linear-gradient(165deg, rgba(20, 20, 28, 0.9), rgba(7, 7, 11, 0.96));
-            border: 1px solid rgba(212, 175, 55, 0.42);
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.18);
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .holo-projector-beam {
-            position: relative;
-            width: 170px;
-            height: 170px;
-            margin: 0 auto 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .holo-projector-beam::before {
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(212, 175, 55, 0.55);
-            animation: spinSlow 14s linear infinite;
-        }
-
-        .holo-projector-beam::after {
-            content: '';
-            position: absolute;
-            inset: 22px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.24), transparent 70%);
-            animation: pulseGlow 2.4s ease-in-out infinite;
-        }
-
-        .holo-figure-wrap {
-            position: relative;
-            z-index: 2;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid rgba(212, 175, 55, 0.75);
-            box-shadow: 0 0 28px rgba(212, 175, 55, 0.4);
-            background: #0b0b10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .holo-figure-wrap img.avatar-real,
-        .holo-figure-wrap video.avatar-real {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .holo-welcome-title {
-            font-family: var(--font-display);
-            font-size: 30px;
-            color: var(--gold-light);
-            text-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
-            margin-bottom: 4px;
-        }
-
-        .holo-welcome-sub { font-size: 12px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.6; }
-
-        .holo-welcome-actions { display: flex; flex-direction: column; gap: 9px; }
-
-        .holo-enter-btn {
-            width: 100%;
-            padding: 12px 18px;
-            border-radius: 999px;
-            border: none;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-deep));
-            color: #070709;
-            font-family: var(--font-body);
-            font-size: 13.5px;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
-            transition: transform 0.25s var(--ease-luxury);
-        }
-
-        .holo-enter-btn:hover { transform: translateY(-2px); }
-
-        .holo-avatar-upload-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px dashed rgba(212, 175, 55, 0.45);
-            color: var(--gold-light);
-            border-radius: 999px;
-            padding: 8px 14px;
-            font-family: var(--font-body);
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes pulseGlow { 0%, 100% { transform: scale(0.95); opacity: 0.7; } 50% { transform: scale(1.06); opacity: 1; } }
-
-        .app-shell {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 460px;
-            margin: 0 auto;
-            padding: 14px 16px 48px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .top-utility-bar {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .top-bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-        .pill-mini-btn {
-            background: rgba(16, 16, 22, 0.78);
-            border: 1px solid rgba(212, 175, 55, 0.32);
-            color: var(--gold-light);
-            border-radius: 999px;
-            padding: 5px 10px;
-            font-family: var(--font-body);
-            font-size: 10.5px;
-            font-weight: 700;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            transition: all 0.25s var(--ease-luxury);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .pill-mini-btn:hover { border-color: var(--gold-primary); background: rgba(212, 175, 55, 0.14); }
-        .pill-mini-btn.vip-gold { border-color: rgba(212, 175, 55, 0.72); background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(138, 101, 24, 0.14)); color: #fff3d1; }
-
-        .vip-active-banner {
-            display: none;
-            width: 100%;
-            margin-bottom: 10px;
-            padding: 8px 12px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(14, 14, 20, 0.92));
-            border: 1px solid rgba(212, 175, 55, 0.65);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.14);
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 11px;
-        }
-
-        .vip-active-banner.active { display: flex; }
-
-        .brand-hero { text-align: center; margin-bottom: 12px; position: relative; }
-
-        .brand-logo-emblem {
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 4px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.45));
-        }
-
-        .brand-logo-emblem img.real-logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 50%;
-            position: relative;
-            z-index: 2;
-        }
-
-        .brand-logo-emblem::before {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            border-radius: 50%;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            animation: spinSlow 22s linear infinite;
-        }
-
-        .brand-name-ar {
-            font-family: var(--font-display);
-            font-size: 38px;
-            line-height: 1.15;
-            background: linear-gradient(135deg, #fff5dc 0%, var(--gold-light) 45%, var(--gold-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.28));
-        }
-
-        .brand-name-en { font-family: var(--font-latin); font-size: 12px; letter-spacing: 5px; color: var(--gold-light); opacity: 0.9; margin-top: 2px; }
-        .brand-tagline { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.3px; }
-
-        .holo-categories-ribbon {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin: 10px 0 18px;
-            padding: 10px 8px;
-            border-radius: 22px;
-            background: linear-gradient(180deg, rgba(18, 18, 26, 0.72), rgba(8, 8, 13, 0.85));
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(14px);
-        }
-
-        .cat-holo-unit {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            padding: 8px 4px 7px;
-            border-radius: 16px;
-            cursor: pointer;
-            transition: transform 0.3s var(--ease-luxury), background 0.3s;
-        }
-
-        .cat-holo-unit:hover { transform: translateY(-3px); background: rgba(212, 175, 55, 0.08); }
-        .cat-holo-unit.active { background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.03) 75%); }
-
-        .cat-icon-orb {
-            width: 42px;
-            height: 42px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(145deg, rgba(28, 28, 38, 0.9), rgba(10, 10, 15, 0.95));
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            color: var(--gold-light);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 12px rgba(212, 175, 55, 0.14);
-            transition: all 0.3s var(--ease-luxury);
-            position: relative;
-        }
-
-        .cat-holo-unit.active .cat-icon-orb {
-            border-color: var(--gold-light);
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), inset 0 0 10px rgba(212, 175, 55, 0.22);
-            color: #fff6df;
-        }
-
-        .cat-icon-orb svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; fill: none; }
-        .cat-label-txt { font-size: 10.5px; font-weight: 800; color: #e2e8f0; white-space: nowrap; }
-        .cat-holo-unit.active .cat-label-txt { color: var(--gold-light); }
-
-        .cat-holo-unit.cyan-unit .cat-icon-orb {
-            border-color: rgba(56, 189, 248, 0.45);
-            color: #7dd3fc;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 14px var(--holo-cyan-glow);
-        }
-
-        .cat-holo-unit.cyan-unit:hover .cat-icon-orb {
-            border-color: var(--holo-cyan);
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
-            color: #e0f2fe;
-        }
-
-        .cart-count-micro {
-            position: absolute;
-            top: -5px;
-            left: -5px;
-            min-width: 17px;
-            height: 17px;
-            padding: 0 4px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
-            color: #070709;
-            font-size: 9.5px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-        }
-
-        .products-showcase-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px 14px;
-            margin-bottom: 24px;
-        }
-
-        .product-holo-stage {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 10px 8px 14px;
-            border-radius: 22px;
-            background: linear-gradient(180deg, rgba(18, 18, 25, 0.42) 0%, rgba(10, 10, 15, 0.16) 65%, transparent 100%);
-            border: 1px solid rgba(212, 175, 55, 0.16);
-            transition: transform 0.35s var(--ease-luxury), border-color 0.35s;
-        }
-
-        .product-holo-stage:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.45); }
-
-        .product-top-hud {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-            margin-bottom: 6px;
-            z-index: 3;
-        }
-
-        .zoom-micro-btn {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            background: rgba(12, 12, 18, 0.85);
-            color: var(--gold-light);
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .zoom-micro-btn:hover { background: var(--gold-primary); color: #070709; transform: scale(1.08); }
-
-        .nfc-micro-chip {
-            font-size: 8.5px;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            color: var(--gold-light);
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .product-floater-visual {
-            width: 116px;
-            height: 116px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            position: relative;
-            z-index: 2;
-            animation: holoFloat 4.2s ease-in-out infinite;
-            filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.2));
-        }
-
-        .product-floater-visual img,
-        .product-floater-visual svg {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        @keyframes holoFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-
-        .product-holo-beam {
-            width: 84px;
-            height: 22px;
-            margin-top: -8px;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.26), rgba(212, 175, 55, 0.0) 90%);
-            clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
-            pointer-events: none;
-        }
-
-        .product-holo-pad {
-            width: 78px;
-            height: 10px;
-            margin-top: -2px;
-            border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(245, 214, 156, 0.75) 0%, rgba(212, 175, 55, 0.28) 55%, transparent 75%);
-            box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
-            pointer-events: none;
-        }
-
-        .product-holo-meta { width: 100%; text-align: center; margin-top: 6px; cursor: pointer; }
-        .product-holo-name { font-size: 12.5px; font-weight: 800; color: #f8fafc; line-height: 1.35; }
-        .product-holo-bundle { font-size: 9.5px; color: var(--gold-light); opacity: 0.88; margin-top: 2px; }
-        .product-holo-price { font-size: 13px; font-weight: 900; color: var(--gold-primary); margin-top: 3px; }
-
-        .vip-teaser-card {
-            grid-column: 1 / -1;
-            padding: 12px 14px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(12, 12, 18, 0.92));
-            border: 1px dashed rgba(212, 175, 55, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .footer-holo-dock {
-            width: 100%;
-            margin-top: 8px;
-            padding: 16px 14px;
-            border-radius: 24px;
-            background: linear-gradient(180deg, rgba(16, 16, 24, 0.78), rgba(7, 7, 11, 0.92));
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            backdrop-filter: blur(14px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            text-align: center;
-        }
-
-        .footer-links-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; font-size: 11px; }
-
-        .footer-link-btn {
-            background: none;
-            border: none;
-            color: #cbd5e1;
-            font-family: var(--font-body);
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .footer-link-btn:hover { color: var(--gold-light); }
-        .footer-copy-note { font-size: 10px; color: var(--text-muted); }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 2, 5, 0.84);
-            backdrop-filter: blur(12px);
-            z-index: 2000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-backdrop.active { display: flex; }
-
-        .modal-card {
-            width: 100%;
-            max-width: 420px;
-            max-height: 88vh;
-            overflow-y: auto;
-            background: linear-gradient(165deg, rgba(20, 20, 28, 0.96), rgba(8, 8, 12, 0.98));
-            border: 1px solid rgba(212, 175, 55, 0.42);
-            border-radius: 24px;
-            padding: 20px 18px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.14);
-            position: relative;
-        }
-
-        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.18); }
-        .modal-title { font-size: 15px; font-weight: 900; color: var(--gold-light); }
-        .modal-close-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(255, 255, 255, 0.04); color: #f8fafc; font-size: 14px; cursor: pointer; }
-
-        .primary-holo-btn {
-            width: 100%;
-            padding: 11px 16px;
-            border: none;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-deep));
-            color: #070709;
-            font-family: var(--font-body);
-            font-size: 12.5px;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.3);
-            transition: transform 0.2s;
-        }
-
-        .primary-holo-btn:hover { transform: translateY(-1px); }
-
-        .cyan-holo-btn {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 999px;
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            background: rgba(56, 189, 248, 0.14);
-            color: #e0f2fe;
-            font-family: var(--font-body);
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .screen-modal-card { max-width: 440px; padding: 16px; }
-
-        .holo-screen-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            border-radius: 18px;
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.18), #050508 78%);
-            border: 1.5px solid rgba(212, 175, 55, 0.5);
-            box-shadow: 0 0 28px rgba(212, 175, 55, 0.22), inset 0 0 24px rgba(0, 0, 0, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .holo-screen-stage.drag-over { border-color: var(--holo-cyan); box-shadow: 0 0 32px rgba(56, 189, 248, 0.45); }
-        .holo-screen-stage video { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
-
-        .holo-scanline-overlay {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 2px, transparent 4px);
-            mix-blend-mode: overlay;
-        }
-
-        .screen-hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; justify-content: space-between; z-index: 4; pointer-events: none; }
-        .screen-hud-pill { pointer-events: auto; background: rgba(6, 6, 10, 0.76); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--gold-light); font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px); }
-        .screen-sound-btn { pointer-events: auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(6, 6, 10, 0.78); color: var(--gold-light); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        .screen-nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(6, 6, 10, 0.72); color: var(--gold-light); font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 4; }
-        .screen-nav-arrow.prev { right: 8px; }
-        .screen-nav-arrow.next { left: 8px; }
-        .screen-tabs-bar { display: flex; gap: 6px; margin-top: 10px; }
-        .screen-tab-btn { flex: 1; padding: 7px 6px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(255, 255, 255, 0.03); color: #cbd5e1; font-family: var(--font-body); font-size: 10.5px; font-weight: 800; cursor: pointer; }
-        .screen-tab-btn.active { background: rgba(212, 175, 55, 0.18); border-color: var(--gold-primary); color: var(--gold-light); }
-        .screen-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-        .screen-pill-btn { background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-light); border-radius: 999px; padding: 6px 12px; font-family: var(--font-body); font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-
-        .zoom-lightbox-card { max-width: 430px; padding: 16px; }
-        .zoom-stage-box { position: relative; width: 100%; height: 270px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.18), rgba(6, 6, 10, 0.96) 78%); border: 1px solid rgba(212, 175, 55, 0.42); display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
-        .zoom-stage-box.zoomed-in { cursor: zoom-out; }
-        .zoom-media-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.35s var(--ease-luxury); }
-        .zoom-stage-box.zoomed-in .zoom-media-wrap { transform: scale(1.65); }
-        .zoom-media-wrap img, .zoom-media-wrap svg { max-width: 82%; max-height: 82%; object-fit: contain; border-radius: 12px; }
-        .zoom-hotspot-tag { position: absolute; bottom: 10px; right: 10px; left: 10px; background: rgba(8, 8, 12, 0.82); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 6px 10px; font-size: 10.5px; color: var(--gold-light); text-align: center; pointer-events: none; }
-        .zoom-story-card { width: 90%; max-height: 82%; overflow-y: auto; padding: 12px; border-radius: 14px; background: rgba(10, 10, 16, 0.9); border: 1px solid rgba(212, 175, 55, 0.35); color: #f1f5f9; font-size: 11.5px; line-height: 1.7; text-align: start; }
-        .zoom-toolbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-        .tool-pill-btn { padding: 7px 6px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.32); background: rgba(255, 255, 255, 0.04); color: #f8fafc; font-family: var(--font-body); font-size: 10.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .tool-pill-btn.active { background: rgba(212, 175, 55, 0.2); border-color: var(--gold-primary); color: var(--gold-light); }
-
-        .ai-orb-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 10px; }
-        .ai-holo-avatar { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(245, 214, 156, 0.45), rgba(56, 189, 248, 0.18), rgba(10, 10, 16, 0.95)); border: 1.5px solid rgba(212, 175, 55, 0.75); box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), 0 0 30px rgba(56, 189, 248, 0.2); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 6px; animation: holoFloat 3.6s ease-in-out infinite; }
-        .voice-wave-bars { display: flex; align-items: center; justify-content: center; gap: 3px; height: 18px; margin-top: 4px; }
-        .voice-wave-bars span { width: 3px; height: 5px; border-radius: 999px; background: var(--gold-light); opacity: 0.45; transition: height 0.2s; }
-        .voice-wave-bars.speaking span { opacity: 1; animation: waveBounce 0.75s ease-in-out infinite; }
-        .voice-wave-bars.speaking span:nth-child(2) { animation-delay: 0.12s; }
-        .voice-wave-bars.speaking span:nth-child(3) { animation-delay: 0.24s; }
-        .voice-wave-bars.speaking span:nth-child(4) { animation-delay: 0.36s; }
-        .voice-wave-bars.speaking span:nth-child(5) { animation-delay: 0.48s; }
-        @keyframes waveBounce { 0%, 100% { height: 5px; } 50% { height: 17px; } }
-        .voice-action-row { display: flex; gap: 8px; margin-bottom: 10px; }
-        .mic-speak-btn { flex: 1; padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.6); background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(212, 175, 55, 0.16)); color: #f8fafc; font-family: var(--font-body); font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .mic-speak-btn.listening { background: rgba(239, 68, 68, 0.28); border-color: #f87171; animation: pulseGlow 1.1s infinite; }
-        .mute-toggle-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.45); background: rgba(255, 255, 255, 0.05); color: var(--gold-light); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .ai-chat-feed { display: flex; flex-direction: column; gap: 8px; max-height: 195px; overflow-y: auto; margin-bottom: 10px; padding-right: 2px; }
-        .ai-msg-bubble { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 14px; padding: 10px 12px; font-size: 12px; line-height: 1.65; color: #f1f5f9; }
-        .ai-user-bubble { align-self: flex-start; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 8px 12px; font-size: 11.5px; color: #e0f2fe; max-width: 88%; }
-        .ai-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-        .ai-chip { background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--gold-light); border-radius: 999px; padding: 5px 10px; font-family: var(--font-body); font-size: 10.5px; font-weight: 700; cursor: pointer; }
-        .size-calc-box { display: none; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
-        .size-calc-box.active { display: block; }
-
-        .modal-product-visual { width: 118px; height: 118px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.7)); }
-        .modal-product-visual img, .modal-product-visual svg { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
-        .sizes-row { display: flex; gap: 6px; margin-bottom: 12px; }
-        .size-pill-btn { flex: 1; padding: 7px 4px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(255, 255, 255, 0.03); color: #e2e8f0; font-family: var(--font-body); font-size: 11.5px; font-weight: 800; cursor: pointer; }
-        .size-pill-btn.active { background: linear-gradient(135deg, var(--gold-light), var(--gold-primary)); color: #070709; border-color: transparent; }
-        .qty-stepper { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 6px 12px; margin-bottom: 12px; }
-        .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(212, 175, 55, 0.12); color: var(--gold-light); font-size: 15px; font-weight: 900; cursor: pointer; }
-
-        .cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.16); margin-bottom: 8px; }
-        .cart-item-info { display: flex; flex-direction: column; gap: 2px; }
-        .cart-item-name { font-size: 12px; font-weight: 800; }
-        .cart-item-sub { font-size: 10.5px; color: var(--gold-light); }
-        .del-item-btn { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 8px; padding: 4px 8px; font-size: 10.5px; cursor: pointer; }
-
-        .form-group { margin-bottom: 10px; text-align: start; }
-        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--gold-light); margin-bottom: 4px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(8, 8, 12, 0.85); color: #f8fafc; font-family: var(--font-body); font-size: 12px; }
-
-        .bank-transfer-box { display: none; margin-top: 8px; padding: 11px; border-radius: 14px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35); font-size: 11px; line-height: 1.7; }
-        .bank-transfer-box.active { display: block; }
-        .iban-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: rgba(0, 0, 0, 0.45); padding: 6px 9px; border-radius: 9px; margin-top: 4px; font-family: monospace; font-size: 11px; color: #f5d69c; }
-        .copy-iban-btn { background: var(--gold-primary); color: #070709; border: none; border-radius: 7px; padding: 3px 8px; font-family: var(--font-body); font-size: 10px; font-weight: 800; cursor: pointer; }
-
-        .qr-pay-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 8px; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(212, 175, 55, 0.35); }
-        .qr-pay-box { width: 64px; height: 64px; border-radius: 10px; background: #070709; border: 1px solid rgba(212, 175, 55, 0.45); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-        .qr-pay-box img { width: 100%; height: 100%; object-fit: contain; }
-
-        .invoice-paper { background: #0c0c11; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 18px; padding: 16px; color: #f8fafc; }
-        .invoice-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed rgba(212, 175, 55, 0.35); padding-bottom: 10px; margin-bottom: 10px; }
-        .invoice-brand-ar { font-family: var(--font-display); font-size: 24px; color: var(--gold-light); line-height: 1.1; }
-        .invoice-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 11px; }
-        .invoice-table th, .invoice-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 6px 4px; text-align: start; }
-        .invoice-table th { color: var(--gold-light); }
-        .invoice-total-line { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; color: var(--gold-light); padding-top: 8px; border-top: 1px solid rgba(212, 175, 55, 0.35); }
-
-        .vip-member-card-sheet {
-            position: relative;
-            width: 100%;
-            padding: 18px 16px;
-            border-radius: 20px;
-            background: linear-gradient(145deg, rgba(28, 23, 12, 0.96), rgba(9, 9, 14, 0.98) 65%, rgba(36, 28, 10, 0.92));
-            border: 1.5px solid rgba(212, 175, 55, 0.75);
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.22);
-            text-align: center;
-        }
-
-        .vip-card-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; margin: 0 auto 6px; display: block; border: 1px solid rgba(212, 175, 55, 0.5); padding: 2px; background: rgba(0,0,0,0.4); }
-        .vip-card-name { font-family: var(--font-display); font-size: 24px; color: var(--gold-light); line-height: 1.25; }
-        .vip-card-meta { margin-top: 8px; font-size: 11px; color: #e2e8f0; display: flex; flex-direction: column; gap: 3px; }
-        .vip-card-qr { width: 82px; height: 82px; margin: 10px auto 6px; border-radius: 10px; background: #070709; border: 1px solid rgba(212, 175, 55, 0.5); padding: 4px; display: block; }
-        .vip-card-footer { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.3px; }
-
-        .sig-canvas-pad { width: 100%; height: 110px; border-radius: 12px; background: rgba(6, 6, 10, 0.92); border: 1px dashed rgba(212, 175, 55, 0.45); display: block; touch-action: none; cursor: crosshair; }
-        .guest-entry-card { padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.2); margin-bottom: 8px; text-align: start; }
-        .guest-entry-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--gold-light); margin-bottom: 3px; }
-        .guest-sig-preview { max-height: 36px; margin-top: 4px; border-radius: 6px; background: rgba(255, 255, 255, 0.03); padding: 2px 6px; }
-        .vault-result-card { display: none; margin-top: 10px; padding: 12px; border-radius: 14px; background: rgba(212, 175, 55, 0.09); border: 1px solid rgba(212, 175, 55, 0.45); text-align: start; font-size: 11.5px; line-height: 1.7; }
-        .vault-result-card.active { display: block; }
-
-        .admin-prod-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.18); margin-bottom: 7px; font-size: 11.5px; }
-
-        .toast-box { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15, 15, 22, 0.95); border: 1px solid var(--gold-primary); color: var(--gold-light); padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 800; z-index: 9999; opacity: 0; pointer-events: none; transition: all 0.3s var(--ease-luxury); }
-        .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-        @media print {
-            body * { visibility: hidden; }
-            #invoiceModal.active .invoice-paper, #invoiceModal.active .invoice-paper *,
-            #waybillModal.active .invoice-paper, #waybillModal.active .invoice-paper *,
-            #vipCardModal.active .vip-member-card-sheet, #vipCardModal.active .vip-member-card-sheet * { visibility: visible; }
-            #invoiceModal.active .invoice-paper, #waybillModal.active .invoice-paper, #vipCardModal.active .vip-member-card-sheet {
-                position: fixed; left: 0; top: 0; width: 100%; max-width: 100%; background: #ffffff !important; color: #000000 !important; border: none !important; box-shadow: none !important;
-            }
-            .no-print { display: none !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عِزوة EZWA | متجر الأزياء الذكية — NAMER-IO</title>
+<meta name="description" content="متجر عِزوة (EZWA) للأزياء الرجالية الفاخرة المدمجة بتقنية NFC وتوثيق الملكية السحابي">
+<meta name="theme-color" content="#070709">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EZWA Official">
+<link rel="apple-touch-icon" href="ezwa-logo.png">
+<link rel="icon" type="image/png" href="ezwa-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Readex+Pro:wght@600;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg-void:#070709;
+    --bg-dark:#0e0e12;
+    --gold-primary:#D4AF37;
+    --gold-light:#f5d69c;
+    --gold-matte:#b89228;
+    --text-main:#ffffff;
+    --store-width:min(480px,97vw);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent;}
+html[dir="ltr"] *{font-family:'Orbitron',sans-serif!important;}
+body{
+    background-color:var(--bg-void);
+    color:var(--text-main);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow-x:hidden;
+    position:relative;
+    padding:10px 0 36px 0;
+}
+
+@keyframes zeroGravityFloat{
+    0%,100%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-7px) rotate(0.6deg);}
+}
+@keyframes zeroGravityFloatSlow{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-5px);}
+}
+@keyframes productZeroG{
+    0%,100%{transform:translateY(0px) rotate(-1deg);}
+    50%{transform:translateY(-8px) rotate(1deg);}
+}
+@keyframes emitterPulseRing{
+    0%{transform:scale(0.85);opacity:0.9;}
+    100%{transform:scale(1.45);opacity:0;}
+}
+@keyframes holoBeamFlicker{
+    0%,100%{opacity:0.8;}
+    50%{opacity:1;}
+    75%{opacity:0.65;}
+}
+@keyframes holoScanMove{
+    0%{top:12%;opacity:0;}
+    15%{opacity:0.5;}
+    85%{opacity:0.5;}
+    100%{top:82%;opacity:0;}
+}
+@keyframes fastScanMove{
+    0%{background-position-y:0px;}
+    100%{background-position-y:280px;}
+}
+@keyframes pingDot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.4;transform:scale(1.3);}
+}
+@keyframes waterRippleExpand{
+    0%{width:10px;height:10px;opacity:0.95;transform:translate(-50%,-50%) scale(0.2);}
+    100%{width:130px;height:130px;opacity:0;transform:translate(-50%,-50%) scale(1.2);}
+}
+@keyframes holoReveal{
+    0%{opacity:0;transform:scale(0.92);}
+    100%{opacity:1;transform:scale(1);}
+}
+@keyframes voiceEqualizer{
+    0%{height:5px;}
+    100%{height:22px;}
+}
+
+/* شاشة الترحيب الهولوجرامية الافتتاحية */
+.holo-welcome-overlay{
+    position:fixed;inset:0;z-index:4500;
+    background:#050507;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;text-align:center;
+    transition:opacity 0.65s ease, visibility 0.65s ease;
+}
+.holo-welcome-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.holo-avatar-stage{
+    position:relative;width:255px;height:285px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    margin-bottom:10px;
+}
+.holo-figure-wrap{
+    width:215px;height:238px;
+    display:flex;align-items:flex-end;justify-content:center;
+    position:relative;z-index:3;
+    margin-bottom:-10px;
+    animation:zeroGravityFloat 3.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 22px rgba(212,175,55,0.75));
+}
+.holo-figure-wrap img.avatar-real,
+.holo-figure-wrap video.avatar-real{
+    width:100%;height:100%;object-fit:contain;object-position:bottom center;
+    mix-blend-mode:lighten;
+    filter:contrast(1.12) brightness(1.06) saturate(1.15);
+    -webkit-mask-image:
+        linear-gradient(to bottom, #000 72%, transparent 99%),
+        radial-gradient(ellipse 76% 86% at 50% 48%, #000 72%, transparent 99%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+        linear-gradient(to bottom, #000 72%, transparent 99%),
+        radial-gradient(ellipse 76% 86% at 50% 48%, #000 72%, transparent 99%);
+    mask-composite:intersect;
+    border-radius:14px;
+}
+.holo-scan-line-overlay{
+    position:absolute;inset:10px;pointer-events:none;z-index:5;
+    background:repeating-linear-gradient(to bottom, transparent 0%, rgba(212,175,55,0.04) 1px, transparent 2px, transparent 4px);
+    animation:fastScanMove 4s linear infinite;
+}
+.holo-stage-beam-glow{
+    width:184px;height:52px;margin-top:-18px;
+    background:linear-gradient(to top, rgba(212,175,55,0.55) 0%, transparent 100%);
+    clip-path:polygon(10% 0%, 90% 0%, 75% 100%, 25% 100%);
+    animation:holoBeamFlicker 2.2s infinite alternate;z-index:2;
+}
+.holo-stage-emitter-base{
+    width:146px;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse at center, #f5d69c 0%, #D4AF37 45%, #070709 80%);
+    border:1.5px solid var(--gold-light);
+    box-shadow:0 0 30px rgba(212,175,55,1);
+    position:relative;z-index:2;
+}
+.holo-stage-emitter-base::after{
+    content:'';position:absolute;inset:-8px;border-radius:50%;
+    border:1.2px solid rgba(212,175,55,0.75);animation:emitterPulseRing 1.8s infinite;
+}
+.holo-welcome-title{
+    font-family:'Readex Pro',sans-serif!important;font-size:22px;font-weight:700;
+    background:linear-gradient(180deg,#ffffff 20%,#f5d69c 70%,#c9a24b 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:8px;
+}
+.holo-welcome-sub{
+    font-size:13px;color:#e2e8f0;max-width:350px;line-height:1.7;margin-bottom:20px;
+}
+.holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+.screen-modal-box{
+    width:100%;max-width:390px;
+    background:linear-gradient(165deg,rgba(18,18,22,0.97) 0%,rgba(7,7,9,0.99) 100%);
+    border:1.5px solid rgba(212,175,55,0.75);
+    box-shadow:0 20px 50px rgba(0,0,0,0.9), 0 0 36px rgba(212,175,55,0.25);
+    border-radius:26px;padding:14px;position:relative;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.screen-modal-box.drag-over{
+    box-shadow:inset 0 0 0 2px var(--gold-light), 0 0 40px rgba(212,175,55,0.45);
+}
+.screen-top-controls{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.screen-ctrl-group{display:flex;align-items:center;gap:6px;}
+.screen-pill-btn{
+    height:30px;padding:0 11px;border-radius:999px;
+    background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.48);
+    color:var(--gold-light);font-size:10.5px;font-weight:800;
+    display:flex;align-items:center;gap:4px;cursor:pointer;transition:all 0.2s;
+}
+.screen-pill-btn:hover{border-color:var(--gold-light);color:#fff;}
+.screen-icon-btn{
+    width:30px;height:30px;border-radius:50%;
+    background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.48);
+    color:var(--gold-light);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:15px;font-weight:900;
+}
+
+.holo-projection-zone{
+    position:relative;
+    width:min(82%, 265px);
+    aspect-ratio:9 / 16;
+    max-height:54dvh;
+    border-radius:18px;
+    border:1.5px solid rgba(212,175,55,0.68);
+    box-shadow:0 14px 32px rgba(0,0,0,0.85), 0 0 24px rgba(212,175,55,0.2);
+    background:#050507;
+    overflow:hidden;
+    flex-shrink:0;
+}
+.holo-projection-zone::after{
+    content:'';
+    position:absolute;
+    bottom:4px;
+    left:50%;
+    transform:translateX(-50%);
+    width:130px;
+    height:10px;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(245,214,156,0.85) 0%, rgba(212,175,55,0.35) 60%, transparent 82%);
+    box-shadow:0 0 16px rgba(212,175,55,0.65);
+    z-index:4;
+    pointer-events:none;
+}
+.holo-video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    display:block;
+    background:#050507;
+    transition:opacity 0.25s ease;
+}
+.holo-scanline{
+    position:absolute;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent, rgba(212,175,55,0.55), transparent);
+    opacity:0.45;pointer-events:none;animation:holoScanMove 5.5s ease-in-out infinite;
+}
+.hub-slide-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;background:rgba(7,7,9,0.78);
+    border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);font-size:18px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;
+}
+.hub-slide-arrow.prev-btn{right:8px;}
+.hub-slide-arrow.next-btn{left:8px;}
+.hub-screen-caption{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+    background:rgba(7,7,9,0.9);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);
+    padding:3px 12px;border-radius:999px;font-size:9.8px;font-weight:800;white-space:nowrap;z-index:5;
+}
+.screen-tabs-row{
+    width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.screen-tab-chip{
+    padding:8px 10px;border-radius:12px;background:rgba(16,16,20,0.94);
+    border:1px solid rgba(212,175,55,0.38);color:#cbd5e1;font-size:11px;font-weight:800;
+    cursor:pointer;text-align:center;transition:all 0.2s;
+}
+.screen-tab-chip.active{
+    border-color:var(--gold-light);color:#070709;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));
+}
+
+.font-tech{font-family:'Orbitron',sans-serif!important;}
+.cyber-backdrop{
+    position:fixed;inset:0;z-index:-3;
+    background:
+        radial-gradient(circle at 50% 8%,rgba(212,175,55,0.14) 0%,transparent 52%),
+        radial-gradient(circle at 18% 82%,rgba(212,175,55,0.08) 0%,transparent 50%),
+        linear-gradient(180deg,#070709 0%,#0e0e12 50%,#070709 100%);
+    pointer-events:none;
+}
+.cyber-grid-overlay{
+    position:fixed;inset:0;z-index:-2;
+    background-image:
+        radial-gradient(rgba(212,175,55,0.11) 1px,transparent 1px),
+        linear-gradient(to right,rgba(212,175,55,0.035) 1px,transparent 1px),
+        linear-gradient(to bottom,rgba(212,175,55,0.035) 1px,transparent 1px);
+    background-size:24px 24px,48px 48px,48px 48px;pointer-events:none;
+}
+#quantum-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+.water-ripple-ring{position:fixed;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0.1);border:1.5px solid rgba(212,175,55,0.85);box-shadow:0 0 12px rgba(212,175,55,0.35);z-index:9999;animation:waterRippleExpand 1s cubic-bezier(0.16,1,0.3,1) forwards;}
+
+.store-shell{width:var(--store-width);display:flex;flex-direction:column;gap:10px;position:relative;z-index:10;}
+
+.top-telemetry-bar{
+    position:sticky;top:8px;z-index:950;display:flex;align-items:center;justify-content:space-between;
+    padding:7px 10px;background:rgba(12,12,16,0.94);backdrop-filter:blur(14px);
+    border:1px solid rgba(212,175,55,0.45);box-shadow:0 10px 24px rgba(0,0,0,0.8);
+    border-radius:20px;direction:ltr;gap:6px;
+}
+.portal-tag{font-family:'Orbitron',sans-serif;font-size:8px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 7px #10b981;animation:pingDot 1.8s infinite;flex-shrink:0;}
+.top-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+.pill-mini-btn{background:rgba(18,18,22,0.95);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);padding:5px 8px;border-radius:12px;font-size:9.3px;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:3px;box-shadow:0 4px 12px rgba(0,0,0,0.6);transition:all 0.2s;white-space:nowrap;}
+.pill-mini-btn.vip-gold{border-color:var(--gold-light);color:#070709;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));box-shadow:0 0 12px rgba(212,175,55,0.4);}
+.pill-mini-btn:hover{transform:scale(1.03);}
+
+.brand-holo-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px 0 8px;position:relative;}
+.ezwa-emblem-floater{display:flex;flex-direction:column;align-items:center;margin-bottom:4px;position:relative;}
+.ezwa-crest-orb{
+    width:74px;height:74px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,rgba(212,175,55,0.22) 0%,rgba(7,7,9,0.95) 82%);
+    border:1.8px solid var(--gold-matte);box-shadow:0 0 28px rgba(212,175,55,0.38);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8px;
+    animation:zeroGravityFloat 3.8s ease-in-out infinite;margin-bottom:8px;
+}
+.ezwa-crest-orb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;filter:contrast(1.15) brightness(1.08);pointer-events:none;}
+.ezwa-crest-beam{width:60px;height:20px;margin-top:-10px;background:linear-gradient(to top,rgba(212,175,55,0.4) 0%,transparent 100%);clip-path:polygon(10% 0%,90% 0%,68% 100%,32% 100%);pointer-events:none;animation:holoBeamFlicker 2.8s infinite alternate;}
+.ezwa-crest-pad{width:44px;height:8px;border-radius:50%;background:radial-gradient(ellipse at center,#D4AF37 0%,#0e0e12 75%);border:1.3px solid var(--gold-light);box-shadow:0 0 16px rgba(212,175,55,0.75);position:relative;}
+.ezwa-crest-pad::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(212,175,55,0.5);animation:emitterPulseRing 2.1s infinite;}
+
+.ezwa-main-title{
+    font-family:'Readex Pro',sans-serif!important;font-size:21px;font-weight:700;
+    background:linear-gradient(180deg,#ffffff 20%,#f5d69c 68%,#c9a24b 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:3px;
+    animation:zeroGravityFloatSlow 4.3s ease-in-out infinite;
+}
+.ezwa-sub-tagline{font-size:10.5px;color:#cbd5e1;font-weight:600;margin-top:2px;line-height:1.4;}
+.retail-badge{
+    display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:3px 13px;
+    border-radius:20px;background:rgba(212,175,55,0.12);
+    border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);font-size:10px;font-weight:800;
+    box-shadow:0 6px 16px rgba(0,0,0,0.55);
+    animation:zeroGravityFloatSlow 3.9s ease-in-out infinite;
+}
+.vip-active-banner{
+    display:none;align-items:center;justify-content:center;gap:8px;margin-top:6px;padding:5px 14px;
+    border-radius:16px;background:rgba(212,175,55,0.18);border:1px solid var(--gold-light);
+    color:var(--gold-light);font-size:10.5px;font-weight:800;
+}
+.vip-active-banner.active{display:inline-flex;}
+
+.holo-categories-row{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;justify-items:center;padding:4px 8px;width:100%;gap:4px;}
+.cat-holo-unit{width:100%;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;cursor:pointer;user-select:none;transition:transform 0.2s ease;}
+.cat-holo-unit:active{transform:scale(0.92);}
+.cat-cone{position:absolute;bottom:18px;width:42px;height:36px;clip-path:polygon(12% 0%,88% 0%,68% 100%,32% 100%);pointer-events:none;opacity:0.5;transition:opacity 0.25s;animation:holoBeamFlicker 2.8s infinite alternate;}
+.cat-holo-unit.active .cat-cone{opacity:1;}
+.cat-holo-unit.gold-t .cat-cone,.cat-holo-unit.cyan-t .cat-cone{background:linear-gradient(to top,rgba(212,175,55,0.42) 0%,transparent 100%);}
+
+.cat-pad{width:28px;height:6px;border-radius:50%;position:relative;transition:all 0.25s;}
+.cat-holo-unit.gold-t .cat-pad,.cat-holo-unit.cyan-t .cat-pad{background:radial-gradient(ellipse at center,#D4AF37 0%,#0e0e12 75%);border:1.2px solid rgba(212,175,55,0.5);}
+.cat-holo-unit.active .cat-pad{box-shadow:0 0 14px rgba(212,175,55,0.85);transform:scale(1.12);}
+
+.cat-orb{
+    width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    margin-bottom:7px;position:relative;background:rgba(16,16,20,0.92);
+    border:1.3px solid rgba(212,175,55,0.35);box-shadow:0 8px 18px rgba(0,0,0,0.75);
+    transition:all 0.25s ease;
+    animation:zeroGravityFloat 3.6s ease-in-out infinite;
+}
+.cat-holo-unit:nth-child(2) .cat-orb{animation-delay:0.25s;}
+.cat-holo-unit:nth-child(3) .cat-orb{animation-delay:0.5s;}
+.cat-holo-unit:nth-child(4) .cat-orb{animation-delay:0.75s;}
+.cat-holo-unit.active .cat-orb{border-color:var(--gold-light);box-shadow:0 0 18px rgba(212,175,55,0.6),inset 0 0 10px rgba(212,175,55,0.28);}
+.cat-tag{margin-top:4px;font-size:9.3px;font-weight:800;color:#cbd5e1;white-space:nowrap;transition:color 0.2s;}
+.cat-holo-unit.active .cat-tag{color:var(--gold-light);text-shadow:0 0 8px rgba(212,175,55,0.45);}
+
+.cart-badge-count{position:absolute;top:-4px;right:-4px;background:var(--gold-primary);color:#070709;font-family:'Orbitron',sans-serif!important;font-size:8.5px;font-weight:900;min-width:16px;height:16px;border-radius:50%;border:1.5px solid #070709;box-shadow:0 0 10px rgba(212,175,55,0.75);display:flex;align-items:center;justify-content:center;}
+.ai-online-ring{position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(212,175,55,0.5);animation:emitterPulseRing 2s infinite;pointer-events:none;}
+
+.holo-products-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 10px;padding:18px 0 24px 0;width:100%;}
+.product-holo-stage{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding-top:26px;user-select:none;}
+.product-top-hud{position:absolute;top:0;left:6px;right:6px;display:flex;align-items:center;justify-content:space-between;gap:4px;z-index:8;}
+.nfc-micro-chip{background:rgba(14,14,18,0.94);border:1px solid rgba(212,175,55,0.58);color:var(--gold-light);font-family:'Orbitron',sans-serif!important;font-size:7px;font-weight:800;padding:3px 7px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.6);pointer-events:none;}
+.zoom-micro-btn{background:rgba(14,14,18,0.92);border:1px solid rgba(212,175,55,0.65);color:var(--gold-light);width:23px;height:23px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.6);flex-shrink:0;}
+
+.product-floater-visual{
+    width:min(196px, 45vw);height:min(196px, 45vw);
+    display:flex;align-items:center;justify-content:center;position:relative;z-index:3;cursor:zoom-in;
+    animation:productZeroG 4.2s ease-in-out infinite;
+    filter:drop-shadow(0 18px 22px rgba(0,0,0,0.9)) drop-shadow(0 0 16px rgba(212,175,55,0.2));
+    transition:opacity 0.22s ease,transform 0.22s ease;
+}
+.product-floater-visual:active{transform:scale(0.95);}
+.product-holo-stage:nth-child(even) .product-floater-visual{animation-delay:0.7s;}
+.product-floater-visual img{
+    width:100%;height:100%;object-fit:contain;
+    transform:scale(1.22);transform-origin:center bottom;
+    mix-blend-mode:lighten;
+    -webkit-mask-image:radial-gradient(ellipse 72% 84% at 50% 48%, #000 66%, transparent 98%);
+    mask-image:radial-gradient(ellipse 72% 84% at 50% 48%, #000 66%, transparent 98%);
+    pointer-events:none;
+}
+.product-floater-visual svg{width:162px;height:162px;pointer-events:none;}
+
+.product-holo-beam{width:146px;height:36px;margin-top:-12px;background:linear-gradient(to top,rgba(212,175,55,0.34) 0%,transparent 100%);clip-path:polygon(8% 0%,92% 0%,72% 100%,28% 100%);pointer-events:none;z-index:2;animation:holoBeamFlicker 2.8s infinite alternate;}
+.product-holo-pad{width:100px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,#D4AF37 0%,#0e0e12 75%);border:1.3px solid var(--gold-light);box-shadow:0 0 18px rgba(212,175,55,0.72);position:relative;z-index:2;pointer-events:none;}
+.product-holo-pad::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(212,175,55,0.45);animation:emitterPulseRing 2.2s infinite;}
+
+.product-holo-meta{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px;border-radius:14px;transition:background 0.2s;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
+.product-holo-meta:hover{background:rgba(212,175,55,0.08);}
+.product-holo-name{font-size:12px;font-weight:800;color:#ffffff;line-height:1.3;}
+.product-holo-bundle{font-size:9.2px;color:#cbd5e1;font-weight:600;}
+.product-holo-price{margin-top:2px;font-size:12.5px;font-weight:900;color:var(--gold-light);}
+
+.vip-teaser-card{
+    grid-column:1 / -1;
+    background:linear-gradient(155deg,rgba(22,20,14,0.95),rgba(10,10,14,0.98));
+    border:1px dashed rgba(212,175,55,0.7);
+    border-radius:16px;padding:12px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+
+.holo-verification-card{
+    margin-top:10px;padding:14px 16px;
+    background:linear-gradient(160deg,rgba(18,18,22,0.92) 0%,rgba(7,7,9,0.96) 100%);
+    border:1px solid rgba(212,175,55,0.52);border-radius:18px;
+    backdrop-filter:blur(12px);box-shadow:0 14px 28px rgba(0,0,0,0.75);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    animation:zeroGravityFloatSlow 4.7s ease-in-out infinite;
+}
+.verif-info-col{text-align:start;flex:1;}
+.verif-badge-top{display:inline-flex;align-items:center;gap:5px;color:var(--gold-light);font-size:12.5px;font-weight:800;margin-bottom:3px;}
+.verif-sub-txt{font-size:10px;color:#cbd5e1;margin-bottom:6px;}
+.verif-doc-num{font-size:11.5px;color:#e2e8f0;margin-bottom:9px;}
+.verif-doc-num strong{color:var(--gold-primary);font-family:'Orbitron',sans-serif!important;letter-spacing:0.6px;}
+.verif-check-btn{display:inline-block;padding:5px 13px;font-size:10.5px;font-weight:800;color:#070709;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));border-radius:10px;text-decoration:none;box-shadow:0 6px 16px rgba(212,175,55,0.25);}
+.verif-qr-box{flex-shrink:0;padding:6px;background:rgba(7,7,9,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:12px;text-align:center;animation:zeroGravityFloat 3.9s ease-in-out infinite;}
+.verif-qr-box img{width:68px;height:68px;display:block;border-radius:6px;}
+.verif-qr-box span{display:block;color:var(--gold-light);font-size:8.5px;font-weight:700;margin-top:3px;}
+
+.policy-links-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;}
+.holo-policy-btn{flex:1;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.42);color:var(--gold-light);padding:8px 10px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,0.65);animation:zeroGravityFloatSlow 4.2s ease-in-out infinite;transition:all 0.2s;}
+.policy-links-bar .holo-policy-btn:nth-child(2){animation-delay:0.25s;}
+.policy-links-bar .holo-policy-btn:nth-child(3){animation-delay:0.5s;}
+.holo-policy-btn:hover{border-color:var(--gold-light);color:#fff;}
+
+.store-footer{
+    margin-top:10px;padding-top:10px;
+    border-top:1px solid rgba(212,175,55,0.22);
+    display:flex;flex-direction:column;gap:8px;
+    font-size:10px;color:#94a3b8;
+}
+.store-footer-top{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.store-footer-btns{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;}
+.admin-lock-btn{
+    flex:1;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);
+    color:var(--gold-light);padding:7px 8px;border-radius:14px;font-size:10px;font-weight:800;
+    cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.6);text-align:center;
+}
+.admin-lock-btn.vip-btn{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));
+    color:#070709;border-color:var(--gold-light);
+}
+
+/* بطاقة VIP الرقمية النظيفة */
+.vip-member-card-sheet{
+    background:linear-gradient(160deg,#191712 0%,#08080a 55%,#12100b 100%);
+    border:1.5px solid var(--gold-primary);
+    box-shadow:0 0 28px rgba(212,175,55,0.22);
+    border-radius:20px;padding:18px 16px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+}
+.vip-card-logo{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.45));}
+.vip-card-name{font-size:17px;font-weight:900;color:#fff;}
+.vip-card-meta{font-size:11.5px;color:#e2e8f0;line-height:1.7;}
+.vip-card-meta strong{color:var(--gold-light);}
+.vip-card-qr{width:104px;height:104px;padding:6px;background:#070709;border:1px solid rgba(212,175,55,0.55);border-radius:12px;}
+.vip-card-footer{font-size:11px;font-weight:800;color:var(--gold-light);margin-top:2px;}
+
+.voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
+.v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
+.voice-wave-bar-wrap.speaking .v-bar{animation:voiceEqualizer 0.55s ease-in-out infinite alternate;}
+.voice-wave-bar-wrap.speaking .v-bar:nth-child(2){animation-delay:0.1s;background:var(--gold-light);}
+.voice-wave-bar-wrap.speaking .v-bar:nth-child(3){animation-delay:0.2s;}
+.voice-wave-bar-wrap.speaking .v-bar:nth-child(4){animation-delay:0.3s;background:var(--gold-light);}
+.voice-wave-bar-wrap.speaking .v-bar:nth-child(5){animation-delay:0.15s;}
+
+.voice-controls-row{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.mic-speak-btn{flex:1;background:linear-gradient(135deg,rgba(212,175,55,0.22),rgba(184,146,40,0.25));border:1px solid var(--gold-primary);color:#fff;border-radius:12px;padding:9px 12px;font-size:11.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;}
+.mic-speak-btn.listening{background:rgba(239,68,68,0.28);border-color:#f87171;color:#fecaca;box-shadow:0 0 16px rgba(239,68,68,0.5);}
+.mute-toggle-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);width:38px;height:36px;border-radius:12px;font-size:15px;cursor:pointer;}
+
+.size-selector-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;}
+.size-pill-btn{width:42px;height:36px;border-radius:12px;background:rgba(16,16,20,0.92);border:1.3px solid rgba(255,255,255,0.22);color:#cbd5e1;font-family:'Orbitron',sans-serif!important;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.size-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:#fff;box-shadow:0 0 14px rgba(212,175,55,0.45);transform:scale(1.06);}
+
+.zoom-lightbox-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.96);backdrop-filter:blur(14px);z-index:3600;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;}
+.zoom-lightbox-overlay.active{display:flex;animation:holoReveal 0.28s ease-out;}
+.zoom-top-bar{width:min(94vw,430px);display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;z-index:3620;}
+.zoom-title-pill{background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);padding:6px 14px;border-radius:16px;font-size:11.5px;font-weight:800;}
+.zoom-close-btn{background:rgba(16,16,20,0.92);border:1.5px solid var(--gold-primary);color:var(--gold-light);width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer;}
+.zoom-stage-area{width:min(94vw,430px);height:48vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid rgba(212,175,55,0.28);border-radius:20px;background:rgba(10,10,13,0.92);}
+.zoom-stage-area.zoomed-in{cursor:zoom-out;}
+.zoom-media-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1);filter:drop-shadow(0 20px 35px rgba(0,0,0,0.9)) drop-shadow(0 0 22px rgba(212,175,55,0.22));animation:productZeroG 4s ease-in-out infinite;}
+.zoom-stage-area.zoomed-in .zoom-media-wrap{transform:scale(1.65);animation:none;}
+.zoom-media-wrap img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(1.12);mix-blend-mode:lighten;pointer-events:none;}
+.zoom-media-wrap svg{width:260px;height:260px;pointer-events:none;}
+.zoom-media-wrap video{width:100%;height:100%;object-fit:contain;background:#050507;border-radius:14px;}
+.zoom-story-card{width:92%;max-height:88%;overflow-y:auto;background:rgba(16,16,20,0.96);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:12px;text-align:start;font-size:11.5px;color:#e2e8f0;line-height:1.7;}
+.zoom-story-card strong{color:var(--gold-light);}
+.fabric-hotspot-tag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:4px 12px;border-radius:14px;font-size:9.8px;font-weight:700;white-space:nowrap;pointer-events:none;}
+.zoom-bottom-controls{width:min(94vw,430px);display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;z-index:3620;}
+.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 6px;border-radius:11px;font-size:10px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
+.tool-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:var(--gold-light);}
+
+.bank-transfer-box{display:none;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);border-radius:14px;padding:10px 12px;margin-bottom:9px;text-align:start;}
+.bank-transfer-box.active{display:block;}
+.bank-layout-flex{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.bank-info-col{flex:1;min-width:0;}
+.bank-detail-line{font-size:10.5px;color:#e2e8f0;margin-bottom:4px;line-height:1.45;}
+.bank-detail-line strong{color:var(--gold-light);}
+.bank-qr-panel{flex-shrink:0;padding:5px;background:#070709;border:1px solid rgba(212,175,55,0.48);border-radius:10px;text-align:center;}
+.bank-qr-panel img{width:64px;height:64px;display:block;border-radius:5px;}
+.bank-qr-panel span{display:block;font-size:8.5px;font-weight:800;color:var(--gold-light);margin-top:2px;}
+.iban-copy-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#070709;border:1px dashed rgba(212,175,55,0.48);border-radius:9px;padding:6px 8px;margin:6px 0;}
+.iban-code-str{font-family:'Orbitron',sans-serif!important;font-size:9.5px;font-weight:800;color:var(--gold-light);direction:ltr;overflow-x:auto;white-space:nowrap;}
+.copy-iban-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:7px;padding:4px 9px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+
+.invoice-holo-sheet{background:linear-gradient(165deg,#15151b 0%,#070709 100%);border:1.5px solid var(--gold-primary);border-radius:18px;padding:16px;text-align:start;box-shadow:0 0 28px rgba(212,175,55,0.22);}
+.inv-header-row{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed rgba(212,175,55,0.4);padding-bottom:10px;margin-bottom:10px;}
+.inv-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:#cbd5e1;background:rgba(18,18,22,0.85);padding:9px;border-radius:12px;margin-bottom:10px;}
+.inv-items-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;}
+.inv-items-table th{text-align:start;color:var(--gold-light);border-bottom:1px solid rgba(212,175,55,0.3);padding:5px 2px;}
+.inv-items-table td{padding:6px 2px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.08);}
+.inv-total-banner{display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,0.16);border:1px solid var(--gold-primary);border-radius:12px;padding:9px 12px;font-weight:900;color:var(--gold-light);font-size:13.5px;}
+
+.holo-modal-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.88);backdrop-filter:blur(12px);z-index:3500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
+.holo-modal-overlay.active{display:flex;animation:holoReveal 0.32s cubic-bezier(0.16,1,0.3,1);}
+
+.holo-projected-box{width:100%;max-width:410px;background:linear-gradient(160deg,rgba(18,18,22,0.96) 0%,rgba(7,7,9,0.98) 100%);border:1.5px solid rgba(212,175,55,0.72);box-shadow:0 16px 42px rgba(0,0,0,0.85),0 0 38px rgba(212,175,55,0.2),inset 0 0 18px rgba(212,175,55,0.1);border-radius:26px;padding:18px;position:relative;max-height:86vh;overflow-y:auto;animation:zeroGravityFloatSlow 4.5s ease-in-out infinite;}
+.holo-projected-box:focus-within{animation:none;}
+.holo-projected-box.ai-theme{border-color:rgba(212,175,55,0.78);}
+.modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;}
+.modal-top h3{font-size:15px;font-weight:800;color:var(--gold-light);}
+.close-x{background:rgba(255,255,255,0.08);border:none;color:#fff;width:28px;height:28px;border-radius:9px;font-size:18px;cursor:pointer;}
+
+.detail-visual{width:190px;height:190px;margin:0 auto 8px auto;display:flex;align-items:center;justify-content:center;cursor:zoom-in;animation:productZeroG 3.8s ease-in-out infinite;}
+.detail-visual img{width:100%;height:100%;object-fit:contain;transform:scale(1.18);mix-blend-mode:lighten;}
+.detail-visual svg{width:100%;height:100%;object-fit:contain;}
+
+.detail-specs{background:rgba(18,18,22,0.86);border:1px solid rgba(212,175,55,0.3);border-radius:16px;padding:10px 12px;font-size:11.5px;color:#e2e8f0;line-height:1.65;margin-bottom:10px;}
+.qty-row{display:flex;align-items:center;justify-content:space-between;background:rgba(12,12,16,0.92);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:8px 12px;margin-bottom:10px;}
+.qty-controls{display:flex;align-items:center;gap:12px;}
+.qty-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-primary);background:rgba(212,175,55,0.15);color:#fff;font-size:16px;font-weight:900;cursor:pointer;}
+.primary-holo-btn{width:100%;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;border:none;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(212,175,55,0.25);}
+.cyan-holo-btn{width:100%;background:linear-gradient(135deg,#D4AF37,#8a661a);color:#070709;border:none;border-radius:14px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+.ai-chat-feed{background:rgba(10,10,13,0.9);border:1px solid rgba(212,175,55,0.32);border-radius:18px;padding:11px;min-height:110px;max-height:185px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.ai-msg-bubble{background:rgba(18,18,22,0.94);border:1px solid rgba(212,175,55,0.35);border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:11.5px;color:#f1f5f9;line-height:1.6;}
+.ai-user-bubble{align-self:flex-end;background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.5);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:11px;color:var(--gold-light);font-weight:700;}
+.ai-quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
+.ai-chip-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);padding:8px 8px;border-radius:12px;font-size:10.5px;font-weight:700;cursor:pointer;text-align:center;transition:all 0.2s;}
+.ai-chip-btn:hover{border-color:var(--gold-light);color:#fff;}
+
+.size-calc-box{background:rgba(16,16,20,0.95);border:1px solid rgba(212,175,55,0.55);border-radius:14px;padding:10px;margin-bottom:10px;display:none;}
+.size-calc-box.active{display:block;}
+.size-calc-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;margin-bottom:8px;}
+.calc-field-unit{display:flex;flex-direction:column;gap:3px;}
+.calc-field-lbl{font-size:9.5px;font-weight:700;color:#cbd5e1;text-align:center;}
+.size-calc-grid input,.size-calc-grid select{width:100%;background:#070709;border:1px solid rgba(212,175,55,0.42);border-radius:9px;padding:7px 4px;color:#fff;font-size:11px;text-align:center;}
+
+.cart-item-row{display:flex;align-items:center;justify-content:space-between;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.28);border-radius:14px;padding:9px 11px;margin-bottom:8px;}
+.cart-item-info{display:flex;flex-direction:column;gap:2px;}
+.cart-item-name{font-size:12px;font-weight:800;color:#fff;}
+.cart-item-sub{font-size:10px;color:var(--gold-light);}
+.del-item-btn{background:rgba(248,113,113,0.18);border:1px solid #f87171;color:#fca5a5;border-radius:8px;padding:4px 8px;font-size:10px;cursor:pointer;}
+
+.admin-field{margin-bottom:9px;text-align:start;}
+.admin-field label{display:block;font-size:10.5px;color:#cbd5e1;margin-bottom:3px;}
+.admin-field input,.admin-field select,.admin-field textarea{width:100%;background:#0c0c10;border:1px solid rgba(212,175,55,0.38);border-radius:10px;padding:8px 11px;color:#fff;font-size:12px;resize:vertical;}
+.admin-prod-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.3);border-radius:12px;margin-bottom:7px;font-size:11.5px;}
+
+.policy-list{padding-right:16px;font-size:12px;color:#e2e8f0;line-height:1.75;text-align:start;}
+.policy-list li{margin-bottom:8px;}
+.policy-list strong{color:var(--gold-light);}
+
+.sig-canvas-wrap{position:relative;background:#070709;border:1px dashed rgba(212,175,55,0.55);border-radius:12px;padding:6px;}
+.sig-canvas-wrap canvas{width:100%;height:105px;display:block;touch-action:none;cursor:crosshair;}
+.sig-clear-btn{position:absolute;top:10px;left:10px;background:rgba(18,18,22,0.92);border:1px solid rgba(212,175,55,0.45);color:var(--gold-light);border-radius:8px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;}
+.guestbook-feed{max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+.guest-entry-card{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.28);border-radius:12px;padding:8px 10px;text-align:start;}
+.guest-entry-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:var(--gold-light);margin-bottom:3px;}
+.guest-sig-preview{height:34px;max-width:120px;object-fit:contain;background:#070709;border-radius:6px;padding:2px;margin-top:4px;border:1px solid rgba(212,175,55,0.25);}
+
+.vault-result-card{display:none;background:rgba(18,18,22,0.95);border:1px solid var(--gold-primary);border-radius:14px;padding:11px;margin-top:8px;text-align:start;}
+.vault-result-card.active{display:block;}
+
+.toast-notification{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-100px);background:#121216;border:1px solid var(--gold-primary);color:#fff;padding:9px 20px;border-radius:26px;font-size:12px;font-weight:700;transition:transform 0.35s ease;z-index:3800;box-shadow:0 10px 28px rgba(0,0,0,0.85);white-space:nowrap;}
+.toast-notification.show{transform:translateX(-50%) translateY(0);}
+
+@media print {
+    body * { visibility: hidden; }
+    #invoiceModal, #invoiceModal * { visibility: visible; }
+    #invoiceModal { position: absolute; inset: 0; background: #fff !important; padding: 0; }
+    .invoice-holo-sheet { background: #fff !important; color: #000 !important; border: 2px solid #000; box-shadow: none; }
+    .invoice-holo-sheet * { color: #000 !important; }
+    .no-print { display: none !important; }
+}
+</style>
 </head>
 <body>
     <div class="holo-welcome-overlay" id="holoWelcomeOverlay">
-    <div class="holo-welcome-stage">
-        <div class="holo-projector-beam">
-            <div class="holo-figure-wrap" id="holoFigureWrap">
-                <img src="ezwa-logo.png" alt="شعار عِزوة" class="avatar-real" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-family:var(--font-display);font-size:32px;color:#f5d69c;&quot;>عِزوة</span>';">
-            </div>
+    <div class="holo-avatar-stage">
+        <div class="holo-scan-line-overlay"></div>
+        <div class="holo-figure-wrap" id="holoFigureWrap">
+            <img src="ezwa-holo-man.png" alt="شخصية عِزوة الهولوجرامية" class="avatar-real" id="holoAvatarImg" onerror="this.src='ezwa-logo.png';">
         </div>
-        <div class="holo-welcome-title">حياك الله في عِزوة</div>
-        <div class="holo-welcome-sub">أزياء ذكية مدمجة بشريحة NFC في شريط السدو السفلي • إصدارات محدودة وتغليف برواز فاخر</div>
-        <div class="holo-welcome-actions">
-            <button type="button" class="holo-enter-btn" onclick="dismissHoloWelcome()">دخول المتجر ◈</button>
-            <label class="holo-avatar-upload-btn" for="holoAvatarFileInput">✨ تخصيص شخصية الترحيب (صورة / فيديو)</label>
-            <input type="file" id="holoAvatarFileInput" accept="image/*,video/*" style="display:none;" onchange="applyCustomHoloAvatar(event)">
-        </div>
+        <div class="holo-stage-beam-glow"></div>
+        <div class="holo-stage-emitter-base"></div>
+    </div>
+
+    <div class="holo-welcome-title">حيّاك الله في عِـزوة — EZWA</div>
+    <p class="holo-welcome-sub">◈ أزياء رجالية بقَصّة بوكس فيت، طباعة دقيقة، وشريحة NFC مدمجة في السدو السفلي لتوثيق ملكية قطعتك. ◈</p>
+
+    <input type="file" id="holoCustomAvatarInput" accept="image/*,video/*" style="display:none" onchange="applyCustomHoloAvatar(event)">
+    <div class="holo-welcome-actions">
+        <button type="button" class="primary-holo-btn" style="width:auto;padding:12px 32px;" onclick="dismissHoloWelcome()">دخول المتجر ◈</button>
+        <button type="button" class="screen-pill-btn" style="height:42px;padding:0 18px;" onclick="document.getElementById('holoCustomAvatarInput').click()">📁 إسقاط صورتي / فيديوي</button>
     </div>
 </div>
 
-<canvas id="quantum-canvas"></canvas>
-
-<div class="app-shell">
-    <div class="top-utility-bar">
-        <div class="top-bar-group">
-            <button type="button" class="pill-mini-btn" id="langBtn" onclick="toggleLang()">EN</button>
-            <button type="button" class="pill-mini-btn vip-gold" id="vipCardBtn" onclick="openVipCardModal()">👑 بطاقة VIP</button>
-            <button type="button" class="pill-mini-btn" id="topCustomBtn" onclick="openCustomOrderModal()">🎨 تصميم خاص</button>
-        </div>
-        <div class="top-bar-group">
-            <button type="button" class="pill-mini-btn" id="topGuestBtn" onclick="openGuestbookModal()">✍️ توقيع وتقييم</button>
-            <button type="button" class="pill-mini-btn" id="topFounderBtn" onclick="openCollectorVaultModal()">🪪 المؤسس</button>
+<div class="cyber-backdrop"></div><div class="cyber-grid-overlay"></div><canvas id="quantum-canvas"></canvas>
+<div class="store-shell">
+    <div class="top-telemetry-bar">
+        <div class="portal-tag"><span class="pulse-dot"></span><span>EZWA</span></div>
+        <div class="top-actions">
+            <button type="button" class="pill-mini-btn vip-gold" onclick="openCustomOrderModal()" id="topCustomBtn">🎨 تصميم خاص</button>
+            <button type="button" class="pill-mini-btn" onclick="openGuestbookModal()" id="topGuestBtn">✍️ توقيع وتقييم</button>
+            <a href="https://namer-io.github.io/Nabil-card/" class="pill-mini-btn" id="topFounderBtn">🪪 المؤسس</a>
+            <button type="button" class="pill-mini-btn" onclick="toggleLang()" id="langBtn">EN</button>
         </div>
     </div>
 
-    <div class="vip-active-banner" id="vipActiveBanner">
-        <span id="vipBannerText" style="font-weight:800;color:var(--gold-light);">👑 عضوية VIP مفعّلة</span>
-        <button type="button" class="copy-iban-btn" onclick="clearVipSession()">إلغاء</button>
-    </div>
-
-    <header class="brand-hero">
-        <div class="brand-logo-emblem">
-            <img src="ezwa-logo.png" alt="EZWA Logo" class="real-logo-img" onerror="this.style.display='none';">
+    <header class="brand-holo-hero">
+        <div class="ezwa-emblem-floater">
+            <div class="ezwa-crest-orb"><img src="ezwa-logo.png" alt="شعار عِزوة" onerror="this.outerHTML='<svg width=\'44\' height=\'44\' viewBox=\'0 0 64 64\' fill=\'none\'><path d=\'M32 10V33M18 48L46 31M46 48L18 31\' stroke=\'#D4AF37\' stroke-width=\'2.4\' stroke-linecap=\'round\'/></svg>';"></div>
+            <div class="ezwa-crest-beam"></div><div class="ezwa-crest-pad"></div>
         </div>
-        <h1 class="brand-name-ar" id="uiStoreTitle">عِزوة</h1>
-        <div class="brand-name-en">EZWA</div>
-        <p class="brand-tagline" id="uiStoreTagline">أزياء ذكية مدمجة بـ NFC في السدو السفلي • إصدارات محدودة</p>
+        <h1 class="ezwa-main-title" id="uiStoreTitle">عِـزوة — EZWA</h1>
+        <p class="ezwa-sub-tagline" id="uiStoreSub">أزياء رجالية فاخرة مدمجة بتقنية NFC وتوثيق الملكية السحابي</p>
+        <div class="retail-badge" id="uiRetailBadge">◈ إصدارات حصرية • شحن سريع ◈</div>
+        <div class="vip-active-banner" id="vipActiveBanner">
+            <span id="vipBannerText">👑 عضوية VIP مفعّلة</span>
+            <button type="button" class="copy-iban-btn" onclick="openVipCardModal()">عرض البطاقة</button>
+            <button type="button" class="del-item-btn" onclick="clearVipSession()">خروج</button>
+        </div>
     </header>
 
-    <nav class="holo-categories-ribbon" aria-label="أقسام المتجر">
-        <div class="cat-holo-unit active" data-cat="all" onclick="selectCategory('all', this)">
-            <div class="cat-icon-orb">
-                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <nav class="holo-categories-row" id="categoriesRow">
+        <div class="cat-holo-unit gold-t active" data-cat="all" onclick="selectCategory('all',this)">
+            <div class="cat-cone"></div>
+            <div class="cat-orb">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5d69c" stroke-width="1.9"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>
             </div>
-            <span class="cat-label-txt" id="catAll">الكل</span>
+            <div class="cat-pad"></div>
+            <span class="cat-tag" id="catAll">الكل</span>
         </div>
 
-        <div class="cat-holo-unit cyan-unit" onclick="openHoloScreenModal()">
-            <div class="cat-icon-orb">
-                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><polygon points="10 8.5 15 11 10 13.5"/></svg>
+        <div class="cat-holo-unit cyan-t" onclick="openHoloScreenModal()">
+            <div class="cat-cone"></div>
+            <div class="cat-orb">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5d69c" stroke-width="1.9"><rect x="3" y="4" width="18" height="13" rx="2.5" stroke="#f5d69c"/><polygon points="10 8 15 10.5 10 13 10 8" fill="#D4AF37" stroke="none"/><line x1="8" y1="20" x2="16" y2="20" stroke="#D4AF37"/></svg>
             </div>
-            <span class="cat-label-txt" id="catScreen">الشاشة</span>
+            <div class="cat-pad"></div>
+            <span class="cat-tag" id="catScreen">الشاشة</span>
         </div>
 
-        <div class="cat-holo-unit cyan-unit" onclick="openAiAssistantModal()">
-            <div class="cat-icon-orb">
-                <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/><path d="M8 21h8"/></svg>
+        <div class="cat-holo-unit cyan-t" onclick="openAiAssistantModal()">
+            <div class="cat-cone"></div>
+            <div class="cat-orb">
+                <div class="ai-online-ring"></div>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.9"><rect x="4" y="7" width="16" height="12" rx="4" stroke="#f5d69c"/><circle cx="9" cy="13" r="1.3" fill="#D4AF37"/><circle cx="15" cy="13" r="1.3" fill="#D4AF37"/><line x1="12" y1="3" x2="12" y2="7" stroke="#D4AF37"/></svg>
             </div>
-            <span class="cat-label-txt" id="catAdvisor">المستشار</span>
+            <div class="cat-pad"></div>
+            <span class="cat-tag" id="catAdvisor">المستشار</span>
         </div>
 
-        <div class="cat-holo-unit" onclick="openCartModal()">
-            <div class="cat-icon-orb">
-                <span class="cart-count-micro" id="cartCountBadge">0</span>
-                <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <div class="cat-holo-unit gold-t" onclick="openCartModal()">
+            <div class="cat-cone"></div>
+            <div class="cat-orb">
+                <span class="cart-badge-count" id="cartCountBadge">0</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5d69c" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6" stroke="#D4AF37"/></svg>
             </div>
-            <span class="cat-label-txt" id="catCart">السلة</span>
+            <div class="cat-pad"></div>
+            <span class="cat-tag" id="catCart">السلة</span>
         </div>
     </nav>
 
-    <main class="products-showcase-grid" id="productsGrid"></main>
+    <main class="holo-products-grid" id="productsGrid"></main>
 
-    <footer class="footer-holo-dock">
-        <div class="footer-links-row">
-            <button type="button" class="footer-link-btn" onclick="openReturnPolicyModal()">سياسة الاستبدال والاسترجاع</button>
-            <span>•</span>
-            <button type="button" class="footer-link-btn" onclick="openPinModal('store_mgmt')">⚙️ إدارة المتجر 🔒</button>
-            <span>•</span>
-            <button type="button" class="footer-link-btn" onclick="openPinModal('control_panel')">🎛️ لوحة التحكم 🔒</button>
+    <section class="holo-verification-card">
+        <div class="verif-info-col">
+            <div class="verif-badge-top"><span>✓</span><span id="uiVerifTitle">متجر موثّق رسمياً</span></div>
+            <div class="verif-sub-txt" id="uiVerifSub">منصة العمل الحر — المملكة العربية السعودية</div>
+            <div class="verif-doc-num"><span id="uiDocLbl">رقم الوثيقة:</span> <strong dir="ltr">FL-749408046</strong></div>
+            <a href="https://freelance.sa" target="_blank" rel="noopener noreferrer" class="verif-check-btn" id="uiVerifBtn">التحقق من صحة الوثيقة</a>
         </div>
-        <div class="footer-copy-note" id="vipStatusMini">عضوية VIP: غير مفعّلة</div>
-        <div class="footer-copy-note">عِزوة EZWA • جميع الحقوق محفوظة</div>
+        <div class="verif-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=https://freelance.sa/validate/FL-749408046" alt="QR"><span id="uiScanHint">امسح للتحقق</span></div>
+    </section>
+
+    <div class="policy-links-bar">
+        <button type="button" class="holo-policy-btn" onclick="openReturnPolicyModal()" id="uiReturnPolicyBtn">📜 سياسة الاسترجاع</button>
+        <button type="button" class="holo-policy-btn" onclick="openCollectorVaultModal()" id="uiVaultBtn" style="border-color:var(--gold-primary);color:var(--gold-light);">🏛️ خزانة المقتنين</button>
+        <a href="https://wa.me/966502777884" target="_blank" rel="noopener noreferrer" class="holo-policy-btn" id="uiSupportBtn">💬 واتساب</a>
+    </div>
+
+    <footer class="store-footer">
+        <div class="store-footer-top">
+            <span>EZWA © NAMER-IO • الرياض</span>
+            <span id="vipStatusMini">عضوية VIP: غير مفعّلة</span>
+        </div>
+        <div class="store-footer-btns">
+            <button type="button" class="admin-lock-btn" onclick="openPinModal('store_mgmt')">⚙️ إدارة المتجر 🔒</button>
+            <button type="button" class="admin-lock-btn" onclick="openPinModal('control_panel')">🎛️ لوحة التحكم 🔒</button>
+            <button type="button" class="admin-lock-btn vip-btn" onclick="openVipCardModal()">👑 بطاقة VIP</button>
+        </div>
     </footer>
 </div>
 
-<div class="modal-backdrop" id="holoScreenModal">
-    <div class="modal-card screen-modal-card">
-        <div class="modal-header">
-            <span class="modal-title">شاشة عِزوة الهولوجرامية</span>
-            <button type="button" class="modal-close-btn" onclick="closeHoloScreenModal()">✕</button>
-        </div>
-        <div class="holo-screen-stage" id="ezwaHoloStage">
-            <video id="ezwaEntranceVideo" autoplay muted playsinline></video>
-            <div class="holo-scanline-overlay"></div>
-            <div class="screen-hud-top">
-                <span class="screen-hud-pill" id="hubScreenLabel">◈ هوية عِزوة الملكية • EZWA ◈</span>
-                <button type="button" class="screen-sound-btn" id="entranceSoundBtn" title="تشغيل/كتم الصوت">
-                    <svg id="entranceSoundIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="23" y1="9" x2="17" y2="15"></line>
-                        <line x1="17" y1="9" x2="23" y2="15"></line>
-                    </svg>
+<!-- نافذة الشاشة التفاعلية المنبثقة -->
+<div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
+    <div class="screen-modal-box" id="ezwaHoloStage" onclick="event.stopPropagation()">
+        <div class="screen-top-controls">
+            <div class="screen-ctrl-group">
+                <button type="button" class="screen-icon-btn" id="entranceSoundBtn" aria-label="صوت">
+                    <svg id="entranceSoundIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
                 </button>
+                <input type="file" id="ezwaLocalVideoPicker" accept="video/*" multiple style="display:none" onchange="loadLocalEntranceVideos(event)">
+                <button type="button" class="screen-pill-btn" onclick="document.getElementById('ezwaLocalVideoPicker').click()"><span>📁</span><span>فيديو من جهازي</span></button>
             </div>
-            <button type="button" class="screen-nav-arrow prev" onclick="switchHubSlide(-1)">‹</button>
-            <button type="button" class="screen-nav-arrow next" onclick="switchHubSlide(1)">›</button>
+            <button type="button" class="screen-icon-btn" onclick="closeHoloScreenModal()">×</button>
         </div>
-        <div class="screen-tabs-bar">
-            <button type="button" class="screen-tab-btn active" id="scrTab0" onclick="selectScreenTab(0)">✨ هوية عِزوة</button>
-            <button type="button" class="screen-tab-btn" id="scrTab1" onclick="selectScreenTab(1)">🏛️ تشكيلة المصمك</button>
+
+        <div class="holo-projection-zone">
+            <video id="ezwaEntranceVideo" class="holo-video" muted playsinline preload="auto"></video>
+            <div class="holo-scanline"></div>
+            <button type="button" class="hub-slide-arrow prev-btn" onclick="switchHubSlide(-1)">›</button>
+            <button type="button" class="hub-slide-arrow next-btn" onclick="switchHubSlide(1)">‹</button>
+            <div class="hub-screen-caption" id="hubScreenLabel">◈ هوية عِزوة الملكية • EZWA ◈</div>
         </div>
-        <div class="screen-controls-row">
-            <button type="button" class="screen-pill-btn" onclick="document.getElementById('localEntranceVideoInput').click()"><span>📁</span><span>رفع فيديو من الجهاز</span></button>
-            <input type="file" id="localEntranceVideoInput" accept="video/*" multiple style="display:none;" onchange="loadLocalEntranceVideos(event)">
-            <span style="font-size:10px;color:#94a3b8;">اسحب فيديو هنا أو اختره من جهازك</span>
+
+        <div class="screen-tabs-row">
+            <button type="button" class="screen-tab-chip active" id="scrTab0" onclick="selectScreenTab(0)">◈ هوية عِزوة</button>
+            <button type="button" class="screen-tab-chip" id="scrTab1" onclick="selectScreenTab(1)">◈ تشكيلة المصمك</button>
         </div>
     </div>
 </div>
 
-<div class="modal-backdrop" id="zoomLightbox" onclick="if(event.target===this)closeZoomLightbox()">
-    <div class="modal-card zoom-lightbox-card">
-        <div class="modal-header">
-            <span class="modal-title" id="zoomTitlePill">معاينة القطعة</span>
-            <button type="button" class="modal-close-btn" onclick="closeZoomLightbox()">✕</button>
+<!-- نافذة بطاقة تميّز VIP الرقمية للعميل -->
+<div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>👑 بطاقة تميّز VIP — EZWA</h3>
+            <button type="button" class="close-x" onclick="closeModal('vipCardModal')">×</button>
         </div>
-        <div class="zoom-stage-box" id="zoomStageArea" onclick="handleZoomStageClick()">
-            <div class="zoom-media-wrap" id="zoomMediaWrap"></div>
-            <div class="zoom-hotspot-tag" id="zoomHotspotTag">اضغط للتكبير أو التصغير</div>
+
+        <div class="admin-field">
+            <label>تفعيل عضويتك برقم العضوية (مثال: EZWA-VIP-101):</label>
+            <div style="display:flex;gap:6px;">
+                <input type="text" id="vipActivateCodeInput" placeholder="EZWA-VIP-101" style="direction:ltr;text-transform:uppercase;">
+                <button type="button" class="primary-holo-btn" style="width:auto;padding:0 14px;" onclick="activateVipMemberByCode()">تفعيل</button>
+            </div>
         </div>
-        <input type="file" id="productLocalVideoPicker" accept="video/*" style="display:none;" onchange="handleProductLocalVideo(event)">
-        <div class="zoom-toolbar">
-            <button type="button" class="tool-pill-btn active" id="zoomSideToggleBtn" onclick="toggleZoomSide()">🔄 أمام / خلف</button>
+
+        <div id="vipCardPreviewContainer" style="margin-top:10px;"></div>
+
+        <div style="display:flex;gap:6px;margin-top:10px;" id="vipCardActionsRow">
+            <button type="button" class="cyan-holo-btn" style="margin-top:0;" onclick="copyVipLink()">🔗 نسخ رابط التفعيل</button>
+            <button type="button" class="primary-holo-btn" style="padding:10px;" onclick="shareVipCardWhatsapp()">💬 واتساب</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة توقيع الزوار والتقييم -->
+<div class="holo-modal-overlay" id="guestbookModal" onclick="closeModal('guestbookModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>✍️ توقيع الزوار والتقييم</h3><button type="button" class="close-x" onclick="closeModal('guestbookModal')">×</button></div><div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;"><div class="admin-field"><label>الاسم *:</label><input type="text" id="gbNameInput"></div><div class="admin-field"><label>التقييم:</label><select id="gbRatingSelect"><option value="★★★★★">★★★★★</option><option value="★★★★☆">★★★★☆</option></select></div></div><div class="admin-field"><label>رسالتك:</label><input type="text" id="gbNoteInput"></div><div class="admin-field"><label>توقيعك:</label><div class="sig-canvas-wrap"><canvas id="visitorSigCanvas" width="350" height="105"></canvas><button type="button" class="sig-clear-btn" onclick="clearVisitorSignature()">مسح</button></div></div><button type="button" class="primary-holo-btn" onclick="saveVisitorGuestbook()">حفظ التوقيع ◈</button><div class="guestbook-feed" id="guestbookFeed"></div></div></div>
+
+<!-- نافذة تصميم خاص -->
+<div class="holo-modal-overlay" id="customOrderModal" onclick="closeModal('customOrderModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🎨 تصميم حسب الطلب (NFC)</h3><button type="button" class="close-x" onclick="closeModal('customOrderModal')">×</button></div><form onsubmit="submitCustomApparelOrder(event)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>القطعة *:</label><select id="coType"><option value="تيشيرت بوكس فيت مخصص">تيشيرت بوكس فيت</option><option value="هودي أوفرسايز مخصص">هودي أوفرسايز</option></select></div><div class="admin-field"><label>المقاس *:</label><select id="coSize"><option value="S">S</option><option value="M">M</option><option value="L" selected>L</option><option value="XL">XL</option></select></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>اللون *:</label><input type="text" id="coColor" required></div><div class="admin-field"><label>محتوى NFC:</label><select id="coMediaType"><option value="مقطع فيديو لمناسبة">فيديو مناسبة</option><option value="تهنئة صوتية (بدون موسيقى)">تهنئة صوتية</option></select></div></div><div class="admin-field"><label>رابط الفيديو أو التهنئة الصوتية:</label><input type="text" id="coMediaLink"></div><div class="admin-field"><label>تفاصيل التصميم *:</label><textarea id="coNotes" rows="2" required></textarea></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>الاسم *:</label><input type="text" id="coClientName" required></div><div class="admin-field"><label>الجوال *:</label><input type="tel" id="coClientPhone" required style="direction:ltr;"></div></div><button type="submit" class="primary-holo-btn" id="coSubmitBtn">إرسال الطلب ◈</button></form></div></div>
+
+<!-- نافذة خزانة المقتنين -->
+<div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
+
+<!-- نافذة معاينة القطعة -->
+<div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()">
+    <div class="zoom-top-bar" onclick="event.stopPropagation()">
+        <div class="zoom-title-pill" id="zoomTitlePill">معاينة</div>
+        <button type="button" class="zoom-close-btn" onclick="closeZoomLightbox()">×</button>
+    </div>
+
+    <div class="zoom-stage-area" id="zoomStageArea" onclick="handleZoomStageClick()">
+        <div class="zoom-media-wrap" id="zoomMediaWrap"></div>
+        <div class="fabric-hotspot-tag" id="zoomHotspotTag">◈ قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %</div>
+    </div>
+
+    <input type="file" id="productLocalVideoPicker" accept="video/*" style="display:none" onchange="handleProductLocalVideo(event)">
+
+    <div class="zoom-bottom-controls" onclick="event.stopPropagation()">
+        <div class="zoom-action-tabs">
+            <button type="button" class="tool-pill-btn active" id="zoomSideToggleBtn" onclick="toggleZoomSide()">🔄 الأمام / الخلف</button>
             <button type="button" class="tool-pill-btn" id="zoomVideoBtn" onclick="openZoomVideoMode()">🎬 فيديو القطعة</button>
             <button type="button" class="tool-pill-btn" id="zoomStoryBtn" onclick="openZoomStoryMode()">📜 الخامة والقصة</button>
         </div>
-        <button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="openOrderFromZoom()">اطلب هذه القطعة الآن ◈</button>
+        <button type="button" class="primary-holo-btn" style="padding:10px 24px;" onclick="openOrderFromZoom()">
+            <span>🛍️</span>
+            <span>اختر المقاس واطلب هذه القطعة</span>
+        </button>
     </div>
 </div>
 
-<div class="modal-backdrop" id="aiModal">
-    <div class="modal-card">
-        <div class="modal-header">
-            <span class="modal-title">المستشار الذكي — عِزوة</span>
-            <button type="button" class="modal-close-btn" onclick="closeAiModal()">✕</button>
-        </div>
-        <div class="ai-orb-header">
-            <div class="ai-holo-avatar">◈</div>
-            <div class="voice-wave-bars" id="voiceWaveBars"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        <div class="voice-action-row">
-            <button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎙️</span><span id="micBtnLabel">تحدّث بصوتك</span></button>
-            <button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button>
-        </div>
-        <div class="ai-chat-feed" id="aiChatFeed">
-            <div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong>! اسألني عن المقاسات، شريحة NFC في السدو السفلي، أو تغليف البرواز.</div>
-        </div>
-        <div class="ai-quick-chips">
-            <button type="button" class="ai-chip" onclick="toggleSizeCalc()">📏 حاسبة المقاس</button>
-            <button type="button" class="ai-chip" onclick="askAiTopic('nfc')">📡 ميزة NFC</button>
-            <button type="button" class="ai-chip" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button>
-            <button type="button" class="ai-chip" onclick="askAiTopic('outfit')">👕 ترشيح تيشيرت</button>
-        </div>
-        <div class="size-calc-box" id="sizeCalcBox">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-                <div class="form-group" style="margin:0;"><label>الطول (سم)</label><input type="number" id="userHeightInput" value="175"></div>
-                <div class="form-group" style="margin:0;"><label>الوزن (كجم)</label><input type="number" id="userWeightInput" value="74"></div>
-            </div>
-            <button type="button" class="cyan-holo-btn" onclick="calculateSmartSize()">احسب مقاسي الآن</button>
-        </div>
-    </div>
-</div>
+<!-- نافذة سياسة الاسترجاع -->
+<div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<div class="modal-backdrop" id="productModal">
-    <div class="modal-card">
-        <div class="modal-header">
-            <span class="modal-title" id="pmTitle">تفاصيل القطعة</span>
-            <button type="button" class="modal-close-btn" onclick="closeModal('productModal')">✕</button>
-        </div>
-        <div class="modal-product-visual" id="pmVisual"></div>
-        <div class="form-group"><label>اختر المقاس:</label><div class="sizes-row" id="pmSizesRow"></div></div>
-        <div class="qty-stepper">
-            <span style="font-size:12px;font-weight:800;">الكمية:</span>
-            <div style="display:flex;align-items:center;gap:10px;">
-                <button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button>
-                <span id="pmQtyVal" style="font-weight:900;">1</span>
-                <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
-            </div>
-        </div>
-        <div id="pmSpecs" style="font-size:11.5px;color:#cbd5e1;line-height:1.65;margin-bottom:12px;"></div>
-        <button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()">أضف إلى السلة ◈</button>
-    </div>
-</div>
+<!-- نافذة مستشار عزوة الصوتي -->
+<div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ مستشار عِزوة الصوتي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div><div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:8px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div><div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حياك الله في <strong>عِزوة</strong> ◈ جرّب: <em>"أضف تيشيرت المصمك مقاس لارج"</em>.</div></div><div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div><div class="ai-quick-chips"><button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 المقاسات</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('outfit')">👔 ترشيح تيشيرت</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 ميزة NFC</button><button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🖼️ البرواز والغسيل</button></div><div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
-<div class="modal-backdrop" id="cartModal">
-    <div class="modal-card">
-        <div class="modal-header">
-            <span class="modal-title">سلة المشتريات والطلب المباشر</span>
-            <button type="button" class="modal-close-btn" onclick="closeModal('cartModal')">✕</button>
-        </div>
-        <div id="cartItemsContainer"></div>
-        <div id="cartDiscountSummary" style="display:none;justify-content:space-between;font-size:12px;font-weight:800;color:#86efac;margin:6px 0;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:var(--gold-light);margin:10px 0;">
-            <span>الإجمالي:</span><span id="cmGrandTotal">0 ر.س</span>
-        </div>
-        <div class="form-group"><label>الاسم الكامل *</label><input type="text" id="merchantNameInput" placeholder="مثال: نواف العتيبي"></div>
-        <div class="form-group"><label>رقم الجوال (واتساب) *</label><input type="tel" id="clientPhoneInput" placeholder="05xxxxxxxx"></div>
-        <div class="form-group"><label>المدينة / المنطقة *</label><input type="text" id="clientCityInput" placeholder="مثال: الرياض"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div class="form-group"><label>الرمز البريدي الوطني</label><input type="text" id="nationalPostalInput" placeholder="12345"></div>
-            <div class="form-group"><label>الحي / الشارع</label><input type="text" id="nationalStreetInput" placeholder="العليا - شارع الملك فهد"></div>
-        </div>
-        <div class="form-group">
-            <label>طريقة الدفع:</label>
-            <select id="paymentMethodSelect" onchange="toggleBankTransferDetails()">
-                <option value="تحويل بنكي (مصرف الراجحي)">تحويل بنكي (مصرف الراجحي)</option>
-                <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
-            </select>
-        </div>
-        <div class="bank-transfer-box active" id="bankTransferBox">
-            <div><strong>المصرف:</strong> مصرف الراجحي</div>
-            <div><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div>
-            <div><strong>رقم الوثيقة:</strong> FL-749408046</div>
-            <div class="iban-row">
-                <span>SA6280000448608016270480</span>
-                <button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ</button>
-            </div>
-            <div class="qr-pay-row">
-                <div style="font-size:10.5px;color:#e2e8f0;line-height:1.5;">
-                    <strong style="color:var(--gold-light);">رمز QR السريع للتحويل</strong><br>
-                    امسح الرمز للوصول السريع لبيانات الحساب والآيبان.
-                </div>
-                <div class="qr-pay-box">
-                    <img id="cartBankQrImg" src="" alt="QR التحويل البنكي">
-                </div>
-            </div>
-            <div class="form-group" style="margin-top:8px;margin-bottom:4px;"><label>رقم مرجع التحويل (اختياري)</label><input type="text" id="transferRefInput" placeholder="آخر 6 أرقام من العملية"></div>
-            <div class="form-group" style="margin-top:6px;margin-bottom:0;">
-                <label>إرفاق صورة إيصال التحويل البنكي</label>
-                <input type="file" id="transferReceiptInput" accept="image/*" onchange="previewReceiptFile(event)">
-                <div id="receiptFileStatus" style="display:none;margin-top:4px;font-size:10px;color:#86efac;font-weight:700;"></div>
-            </div>
-        </div>
-        <div class="form-group" style="margin-top:8px;">
-            <label>خيار التغليف:</label>
-            <select id="packagingOption">
-                <option value="تغليف برواز عِزوة المبتكر (إهداء فاخر)">تغليف برواز عِزوة المبتكر (إهداء فاخر)</option>
-                <option value="تغليف عِزوة القياسي">تغليف عِزوة القياسي</option>
-            </select>
-        </div>
-        <div class="form-group"><label>كود إحالة / عضوية VIP (اختياري)</label><input type="text" id="referralInputCode" placeholder="مثال: EZWA-VIP-101" oninput="applyReferralOrVipFromCart()"></div>
-        <button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()">إرسال الطلب وإصدار الفاتورة ◈</button>
-    </div>
-</div>
+<!-- نافذة تفاصيل المنتج -->
+<div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="detail-visual" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
-<div class="modal-backdrop" id="invoiceModal">
-    <div class="modal-card">
-        <div class="modal-header no-print">
-            <span class="modal-title">فاتورة عِزوة الرسمية</span>
-            <button type="button" class="modal-close-btn" onclick="closeModal('invoiceModal')">✕</button>
-        </div>
-        <div class="invoice-paper">
-            <div class="invoice-head">
-                <div><div class="invoice-brand-ar">عِزوة</div><div style="font-size:10px;letter-spacing:3px;color:#94a3b8;">EZWA STORE</div></div>
-                <div style="text-align:end;font-size:11px;"><div id="invNumberTag" style="font-weight:900;color:var(--gold-light);">#EZ-000000</div><div id="invDateTag" style="color:#94a3b8;"></div></div>
-            </div>
-            <div style="font-size:11.5px;line-height:1.7;margin-bottom:8px;">
-                <div><strong>العميل:</strong> <span id="invClientName"></span></div>
-                <div><strong>الجوال:</strong> <span id="invClientPhone"></span></div>
-                <div><strong>العنوان الوطني:</strong> <span id="invClientAddressFull"></span></div>
-                <div><strong>طريقة الدفع:</strong> <span id="invPaymentMethod"></span></div>
-                <div><strong>التغليف:</strong> <span id="invPackaging"></span></div>
-                <div id="invVipLine" style="display:none;color:#86efac;font-weight:800;"></div>
-            </div>
-            <table class="invoice-table"><thead><tr><th>القطعة</th><th>الكمية</th><th>المجموع</th></tr></thead><tbody id="invItemsTbody"></tbody></table>
-            <div id="invBankSummaryRow" class="qr-pay-row" style="margin-bottom:8px;">
-                <div style="font-size:10px;color:#cbd5e1;line-height:1.55;">
-                    <strong style="color:var(--gold-light);">بيانات التحويل البنكي (مصرف الراجحي)</strong><br>
-                    المستفيد: يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات<br>
-                    الوثيقة: FL-749408046 • IBAN: SA6280000448608016270480
-                </div>
-                <div class="qr-pay-box"><img id="invBankQrImg" src="" alt="QR الفاتورة"></div>
-            </div>
-            <div class="invoice-total-line"><span>الإجمالي النهائي:</span><span id="invGrandTotalVal">0 ر.س</span></div>
-        </div>
-        <div class="no-print" style="display:flex;gap:8px;margin-top:12px;">
-            <button type="button" class="primary-holo-btn" id="invWaShareBtn">إرسال لواتساب ◈</button>
-            <button type="button" class="cyan-holo-btn" onclick="window.print()">طباعة / PDF</button>
-        </div>
-    </div>
-</div>
+<!-- نافذة السلة والطلب -->
+<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
 
-<div class="modal-backdrop" id="waybillModal">
-    <div class="modal-card">
-        <div class="modal-header no-print">
-            <span class="modal-title">بوليصة الشحن — عِزوة</span>
-            <button type="button" class="modal-close-btn" onclick="closeModal('waybillModal')">✕</button>
-        </div>
-        <div class="invoice-paper">
-            <div class="invoice-head">
-                <div><div class="invoice-brand-ar">عِزوة</div><div style="font-size:10px;letter-spacing:2px;color:#94a3b8;">SHIPPING WAYBILL</div></div>
-                <div style="text-align:end;font-size:11px;"><div id="wbTrackingCode" style="font-weight:900;color:var(--gold-light);">WB-000000</div><div id="wbDate" style="color:#94a3b8;"></div></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
-                <div style="font-size:11.5px;line-height:1.75;flex:1;">
-                    <div><strong>المرسل:</strong> متجر عِزوة (EZWA)</div>
-                    <div><strong>المرسل إليه:</strong> <span id="wbClientName"></span></div>
-                    <div><strong>الجوال:</strong> <span id="wbClientPhone"></span></div>
-                    <div><strong>العنوان الوطني:</strong> <span id="wbAddress"></span></div>
-                    <div><strong>عدد القطع:</strong> <span id="wbItemsCount"></span></div>
-                    <div><strong>التغليف:</strong> <span id="wbPackaging"></span></div>
-                    <div><strong>حالة الدفع:</strong> <span id="wbPaymentCod"></span></div>
-                </div>
-                <div class="qr-pay-box" style="width:76px;height:76px;"><img id="wbQrImg" src="" alt="QR البوليصة"></div>
-            </div>
-        </div>
-        <div class="no-print" style="display:flex;gap:8px;margin-top:12px;">
-            <button type="button" class="primary-holo-btn" onclick="window.print()">طباعة البوليصة ◈</button>
-            <button type="button" class="cyan-holo-btn" onclick="closeModal('waybillModal')">إغلاق</button>
-        </div>
-    </div>
-</div>
+<!-- نافذة الفاتورة -->
+<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
 
-<div class="modal-backdrop" id="vipCardModal">
-    <div class="modal-card">
-        <div class="modal-header no-print">
-            <span class="modal-title">بطاقة عضوية VIP — عِزوة</span>
-            <button type="button" class="modal-close-btn" onclick="closeModal('vipCardModal')">✕</button>
+<!-- نافذة قفل الإدارة ولوحة التحكم -->
+<div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pinModalTitle">قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح</button></form></div></div>
+
+<!-- نافذة إدارة المتجر (الطلبات + إصدار وإدارة بطاقات VIP) -->
+<div class="holo-modal-overlay" id="storeMgmtModal" onclick="closeModal('storeMgmtModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>⚙️ إدارة متجر عِزوة</h3>
+            <button type="button" class="close-x" onclick="closeModal('storeMgmtModal')">×</button>
         </div>
-        <div id="vipCardPreviewContainer"></div>
-        <div class="no-print" style="margin-top:12px;">
-            <div class="form-group">
-                <label>تفعيل برقم العضوية:</label>
-                <div style="display:flex;gap:6px;">
-                    <input type="text" id="vipActivateCodeInput" placeholder="مثال: EZWA-VIP-101">
-                    <button type="button" class="copy-iban-btn" style="padding:0 12px;" onclick="activateVipMemberByCode()">تفعيل</button>
-                </div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:8px;">
-                <button type="button" class="primary-holo-btn" onclick="shareVipCardWhatsapp()">مشاركة واتساب ◈</button>
-                <button type="button" class="cyan-holo-btn" onclick="copyVipLink()">نسخ رابط التفعيل</button>
-            </div>
-            <button type="button" class="tool-pill-btn" style="width:100%;margin-top:8px;" onclick="window.print()">🖨️ طباعة / حفظ البطاقة</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
+            <button type="button" class="tool-pill-btn active" id="smTabOrdersBtn" onclick="switchStoreMgmtTab('orders')">📦 الطلبات والفواتير</button>
+            <button type="button" class="tool-pill-btn" id="smTabVipBtn" onclick="switchStoreMgmtTab('vip')">👑 بطاقات VIP</button>
         </div>
-    </div>
-</div>
 
-<div class="modal-backdrop" id="returnPolicyModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">سياسة الاستبدال والاسترجاع</span><button type="button" class="modal-close-btn" onclick="closeModal('returnPolicyModal')">✕</button></div>
-        <div style="font-size:12px;line-height:1.8;color:#e2e8f0;">
-            <p>• يُقبل الاستبدال خلال 7 أيام من الاستلام بشرط بقاء القطعة بحالتها الأصلية وبطاقة NFC غير تالفة.</p>
-            <p>• المنتجات المصممة حسب الطلب أو المفعّلة رقمياً تُعالج حسب حالتها الخاصة.</p>
-            <p>• يُغسل التيشيرت مقلوباً بماء بارد للحفاظ على الطباعة والسدو السفلي.</p>
+        <div id="smOrdersSection">
+            <div id="adminOrdersList"></div>
         </div>
-    </div>
-</div>
 
-<div class="modal-backdrop" id="guestbookModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">سجل الزوار — توقيع وتقييم</span><button type="button" class="modal-close-btn" onclick="closeModal('guestbookModal')">✕</button></div>
-        <div class="form-group"><label>الاسم *</label><input type="text" id="gbNameInput" placeholder="اكتب اسمك الكريم"></div>
-        <div class="form-group"><label>التقييم:</label><select id="gbRatingSelect"><option value="★★★★★">★★★★★ (ممتاز جداً)</option><option value="★★★★☆">★★★★☆ (جيد جداً)</option><option value="★★★☆☆">★★★☆☆ (جيد)</option></select></div>
-        <div class="form-group"><label>كلمة أو انطباع (اختياري)</label><textarea id="gbNoteInput" rows="2" placeholder="شاركنا رأيك في تجربة عِزوة..."></textarea></div>
-        <div class="form-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><label style="margin:0;">توقيعك بخط اليد:</label><button type="button" class="copy-iban-btn" onclick="clearVisitorSignature()">مسح التوقيع</button></div>
-            <canvas id="visitorSigCanvas" class="sig-canvas-pad" width="360" height="110"></canvas>
-        </div>
-        <button type="button" class="primary-holo-btn" onclick="saveVisitorGuestbook()">حفظ في السجل ◈</button>
-        <div id="guestbookFeed" style="margin-top:14px;max-height:170px;overflow-y:auto;"></div>
-    </div>
-</div>
-
-<div class="modal-backdrop" id="customOrderModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">طلب تصميم خاص مع NFC</span><button type="button" class="modal-close-btn" onclick="closeModal('customOrderModal')">✕</button></div>
-        <form onsubmit="submitCustomApparelOrder(event)">
-            <div class="form-group"><label>نوع القطعة:</label><select id="coType"><option value="تيشيرت بوكس فيت">تيشيرت بوكس فيت</option><option value="هودي فاخر">هودي فاخر</option><option value="طقم كامل مع تغليف برواز">طقم كامل مع تغليف برواز</option></select></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div class="form-group"><label>المقاس:</label><select id="coSize"><option value="S">S</option><option value="M">M</option><option value="L" selected>L</option><option value="XL">XL</option></select></div>
-                <div class="form-group"><label>اللون المطلوب:</label><input type="text" id="coColor" placeholder="برغندي / أسود / أوف وايت"></div>
-            </div>
-            <div class="form-group"><label>محتوى شريحة NFC في السدو السفلي:</label><select id="coMediaType"><option value="فيديو خاص أو رسالة مرئية">فيديو خاص أو رسالة مرئية</option><option value="بطاقة تعريف / بورتفوليو رقمي">بطاقة تعريف / بورتفوليو رقمي</option><option value="مقطع صوتي أو إهداء">مقطع صوتي أو إهداء</option></select></div>
-            <div class="form-group"><label>رابط الفيديو أو الصوت (اختياري)</label><input type="url" id="coMediaLink" placeholder="https://..."></div>
-            <div class="form-group"><label>تفاصيل التصميم والطباعة:</label><textarea id="coNotes" rows="2" placeholder="اكتب فكرة الطبعة أو العبارة أو الإهداء..."></textarea></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div class="form-group"><label>اسمك *</label><input type="text" id="coClientName" required></div>
-                <div class="form-group"><label>رقم الجوال *</label><input type="tel" id="coClientPhone" required></div>
-            </div>
-            <button type="submit" class="primary-holo-btn" id="coSubmitBtn">إرسال الطلب ◈</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal-backdrop" id="collectorVaultModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">سجل التحقق — إصدارات المؤسس</span><button type="button" class="modal-close-btn" onclick="closeModal('collectorVaultModal')">✕</button></div>
-        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.65;margin-bottom:10px;">أدخل الرقم التسلسلي للقطعة للتحقق من أصالتها وتفاصيل إصدارها المحدود (مثال: <strong style="color:var(--gold-light);">EZWA-001</strong> أو <strong style="color:var(--gold-light);">EZWA-199</strong>).</p>
-        <div class="form-group"><label>الرقم التسلسلي للقطعة:</label><input type="text" id="vaultSerialInput" placeholder="مثال: EZWA-199"></div>
-        <button type="button" class="primary-holo-btn" onclick="verifyCollectorSerial()">تحقق من القطعة ◈</button>
-        <div class="vault-result-card" id="vaultResultCard"><div id="vaultEditionTitle" style="font-weight:900;color:var(--gold-light);margin-bottom:4px;"></div><div id="vaultEditionDetails"></div></div>
-    </div>
-</div>
-
-<div class="modal-backdrop" id="pinModal">
-    <div class="modal-card" style="max-width:340px;">
-        <div class="modal-header"><span class="modal-title" id="pinModalTitle">قفل الإدارة</span><button type="button" class="modal-close-btn" onclick="closeModal('pinModal')">✕</button></div>
-        <form onsubmit="verifyAdminPin(event)">
-            <div class="form-group"><label>أدخل الرقم السري:</label><input type="password" id="adminPinInput" inputmode="numeric" placeholder="••••" required></div>
-            <div id="pinErr" style="display:none;color:#f87171;font-size:11px;margin-bottom:8px;">الرقم السري غير صحيح</div>
-            <button type="submit" class="primary-holo-btn">دخول</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal-backdrop" id="storeMgmtModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">⚙️ إدارة المتجر وبطاقات VIP</span><button type="button" class="modal-close-btn" onclick="closeModal('storeMgmtModal')">✕</button></div>
-        <div class="screen-tabs-bar" style="margin-bottom:12px;">
-            <button type="button" class="screen-tab-btn active" id="smTabOrdersBtn" onclick="switchStoreMgmtTab('orders')">📦 الطلبات والبوالص</button>
-            <button type="button" class="screen-tab-btn" id="smTabVipBtn" onclick="switchStoreMgmtTab('vip')">👑 بطاقات VIP</button>
-        </div>
-        <div id="smOrdersSection"><div id="adminOrdersList"></div></div>
         <div id="smVipSection" style="display:none;">
-            <form onsubmit="createVipMemberCard(event)" style="margin-bottom:12px;">
-                <div class="form-group"><label>اسم عضو VIP *</label><input type="text" id="vipMemberNameInput" placeholder="مثال: سلطان الدوسري" required></div>
+            <form onsubmit="createVipMemberCard(event)" style="border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:10px;margin-bottom:10px;">
+                <div class="admin-field"><label>اسم العميل المميز *:</label><input type="text" id="vipMemberNameInput" required></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <div class="form-group"><label>رقم العضوية (اختياري)</label><input type="text" id="vipMemberIdInput" placeholder="EZWA-VIP-205"></div>
-                    <div class="form-group"><label>نسبة الخصم %</label><input type="number" id="vipDiscountInput" value="15" min="0" max="80"></div>
+                    <div class="admin-field"><label>رقم العضوية (اختياري):</label><input type="text" id="vipMemberIdInput" placeholder="EZWA-VIP-102" style="direction:ltr;text-transform:uppercase;"></div>
+                    <div class="admin-field"><label>نسبة الخصم (%):</label><input type="number" id="vipDiscountInput" min="0" max="70" value="15"></div>
                 </div>
-                <div class="form-group"><label>تاريخ الانضمام</label><input type="text" id="vipJoinDateInput" value="2026/12/01"></div>
-                <button type="submit" class="primary-holo-btn">إصدار بطاقة VIP ◈</button>
+                <div class="admin-field"><label>تاريخ الانضمام:</label><input type="text" id="vipJoinDateInput" value="2026/12/01" style="direction:ltr;"></div>
+                <button type="submit" class="primary-holo-btn">✨ إصدار بطاقة VIP</button>
             </form>
             <div id="vipMembersList"></div>
         </div>
     </div>
 </div>
 
-<div class="modal-backdrop" id="controlPanelModal">
-    <div class="modal-card">
-        <div class="modal-header"><span class="modal-title">🎛️ لوحة تحكم عِزوة</span><button type="button" class="modal-close-btn" onclick="closeModal('controlPanelModal')">✕</button></div>
-        <div class="screen-tabs-bar" style="margin-bottom:12px;">
-            <button type="button" class="screen-tab-btn active" id="cpTabAddBtn" onclick="switchControlPanelTab('add')">➕ إضافة قطعة</button>
-            <button type="button" class="screen-tab-btn" id="cpTabManageBtn" onclick="switchControlPanelTab('manage')">📦 القطع</button>
-            <button type="button" class="screen-tab-btn" id="cpTabSettingsBtn" onclick="switchControlPanelTab('settings')">⚙️ الإعدادات</button>
+<!-- نافذة لوحة التحكم (إضافة وتعديل المنتجات والوصول المبكر وإعدادات المتجر) -->
+<div class="holo-modal-overlay" id="controlPanelModal" onclick="closeModal('controlPanelModal')">
+    <div class="holo-projected-box" onclick="event.stopPropagation()">
+        <div class="modal-top">
+            <h3>🎛️ لوحة التحكم — المنتجات والإعدادات</h3>
+            <button type="button" class="close-x" onclick="closeModal('controlPanelModal')">×</button>
         </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
+            <button type="button" class="tool-pill-btn active" id="cpTabAddBtn" onclick="switchControlPanelTab('add')">➕ إضافة قطعة</button>
+            <button type="button" class="tool-pill-btn" id="cpTabManageBtn" onclick="switchControlPanelTab('manage')">👕 إدارة القطع</button>
+            <button type="button" class="tool-pill-btn" id="cpTabSettingsBtn" onclick="switchControlPanelTab('settings')">⚙️ الإعدادات</button>
+        </div>
+
         <div id="cpAddSection">
             <form onsubmit="addNewProduct(event)">
-                <div class="form-group"><label>اسم القطعة *</label><input type="text" id="npName" required></div>
+                <div class="admin-field"><label>اسم القطعة *:</label><input type="text" id="npName" required></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <div class="form-group"><label>السعر (ر.س) *</label><input type="number" id="npPrice" required></div>
-                    <div class="form-group"><label>اللون</label><input type="text" id="npColorName" placeholder="برغندي"></div>
+                    <div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div>
+                    <div class="admin-field"><label>السعر (ر.س) *:</label><input type="number" id="npPrice" required value="199"></div>
                 </div>
-                <div class="form-group"><label>المقاسات</label><input type="text" id="npSizes" value="S,M,L,XL"></div>
-                <div class="form-group"><label>الوصول المبكر:</label><select id="npEarlyAccess"><option value="public">متاح للجميع</option><option value="hidden">مخفي للزوار (VIP فقط)</option><option value="teaser">تنبيه تشويقي للزوار + متاح لـ VIP</option></select></div>
-                <div class="form-group"><label>رابط صورة الأمام (أو ارفع من الجهاز)</label><input type="text" id="npImg" placeholder="https://... أو 197057.png"></div>
-                <div class="form-group"><label>رابط صورة الخلف (اختياري)</label><input type="text" id="npBackImg" placeholder="https://... أو 197063.png"></div>
-                <button type="submit" class="primary-holo-btn">حفظ القطعة ◈</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div>
+                    <div class="admin-field"><label>اللون:</label><input type="text" id="npColorName" value="برغندي"></div>
+                </div>
+                <div class="admin-field"><label>صورة الأمام (رابط أو اسم الملف):</label><input type="text" id="npImg" style="direction:ltr;"></div>
+                <div class="admin-field"><label>صورة الخلف (اختياري):</label><input type="text" id="npBackImg" style="direction:ltr;"></div>
+                <div class="admin-field"><label>حالة الوصول المبكر (VIP):</label>
+                    <select id="npEarlyAccess">
+                        <option value="public">متاح للجميع</option>
+                        <option value="hidden">إخفاء كامل عن غير الأعضاء</option>
+                        <option value="teaser">تنبيه تشويقي للزوار</option>
+                    </select>
+                </div>
+                <button type="submit" class="primary-holo-btn">➕ إضافة القطعة للمتجر</button>
             </form>
         </div>
-        <div id="cpManageSection" style="display:none;"><div id="adminProductsList"></div></div>
+
+        <div id="cpManageSection" style="display:none;">
+            <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;line-height:1.5;">تعديل حالة الوصول المبكر أو حذف القطع المعروضة:</div>
+            <div id="adminProductsList"></div>
+        </div>
+
         <div id="cpSettingsSection" style="display:none;">
-            <div class="form-group"><label>اسم المتجر</label><input type="text" id="cpStoreTitleInput"></div>
-            <div class="form-group"><label>رقم واتساب الطلبات</label><input type="text" id="cpWhatsappInput"></div>
-            <button type="button" class="primary-holo-btn" onclick="saveControlPanelSettings()">حفظ الإعدادات</button>
-            <button type="button" class="cyan-holo-btn" style="margin-top:8px;" onclick="exportUpdatedHtmlCode()">نسخ الكود الكامل المحدّث</button>
+            <div class="admin-field"><label>عنوان المتجر:</label><input type="text" id="cpStoreTitleInput"></div>
+            <div class="admin-field"><label>رقم واتساب الطلبات والاستفسارات:</label><input type="text" id="cpWhatsappInput" style="direction:ltr;"></div>
+            <button type="button" class="primary-holo-btn" onclick="saveControlPanelSettings()">💾 حفظ الإعدادات</button>
+            <button type="button" class="cyan-holo-btn" onclick="exportUpdatedHtmlCode()">📋 نسخ الكود المحدّث</button>
         </div>
     </div>
 </div>
 
-<div class="toast-box" id="toastBox"></div>
+<div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
 <script>
 const STORE_CONFIG = {
     storeId: "ezwa_main",
@@ -2297,11 +1945,11 @@ async function submitDirectStoreOrder() {
     const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
     const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
     const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
-    const orderRecord = { invoiceNo, waybillNo: 'WB-' + invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
+    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
 
     try {
         await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, رقم_البوليصة: orderRecord.waybillNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
         });
     } catch (e) {}
 
@@ -2347,25 +1995,6 @@ function showGeneratedInvoice(order) {
     document.getElementById('invoiceModal').classList.add('active');
 }
 
-function openOrderWaybill(idx) {
-    const ord = savedOrders[idx];
-    if (!ord) return;
-    const wbNo = ord.waybillNo || ('WB-' + ord.invoiceNo);
-    const isCod = !(ord.isBankTransfer !== false);
-    document.getElementById('wbTrackingCode').innerText = wbNo;
-    document.getElementById('wbClientName').innerText = ord.clientName || '-';
-    document.getElementById('wbClientPhone').innerText = ord.clientPhone || '-';
-    document.getElementById('wbAddress').innerText = ord.fullAddress || '-';
-    document.getElementById('wbItemsCount').innerText = ord.totalItems || (ord.items ? ord.items.reduce((s, i) => s + i.qty, 0) : 1);
-    document.getElementById('wbPackaging').innerText = ord.packaging || 'تغليف عِزوة الفاخر';
-    document.getElementById('wbPaymentCod').innerText = isCod ? `تحصيل عند الاستلام (${ord.totalPrice} ر.س)` : 'مدفوع مسبقاً (تحويل بنكي)';
-    document.getElementById('wbDate').innerText = ord.date || new Date().toLocaleDateString('ar-SA');
-    const qrPayload = `WAYBILL:${wbNo}|TO:${ord.clientName}|PHONE:${ord.clientPhone}|ADDR:${ord.fullAddress}`;
-    document.getElementById('wbQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(qrPayload)}`;
-    closeModal('storeMgmtModal');
-    document.getElementById('waybillModal').classList.add('active');
-}
-
 function openPinModal(target = 'store_mgmt') {
     pendingPinTarget = target;
     const title = document.getElementById('pinModalTitle');
@@ -2394,6 +2023,7 @@ function verifyAdminPin(e) {
     } else document.getElementById('pinErr').style.display = 'block';
 }
 
+/* دوال إدارة المتجر (الطلبات + بطاقات VIP) */
 function switchStoreMgmtTab(tab) {
     document.getElementById('smOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
     document.getElementById('smVipSection').style.display = tab === 'vip' ? 'block' : 'none';
@@ -2403,7 +2033,7 @@ function switchStoreMgmtTab(tab) {
 
 function renderAdminOrdersList() {
     document.getElementById('adminOrdersList').innerHTML = savedOrders.length === 0 ? `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">لا توجد طلبات محلية بعد.</div>`
-        : savedOrders.map((ord, idx) => `<div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:6px;"><div style="display:flex;justify-content:space-between;"><strong>#${ord.invoiceNo}</strong><span>${ord.totalPrice} ر.س</span></div><div style="font-size:10.5px;">${ord.clientName} — ${ord.fullAddress || ''}</div><div style="display:flex;gap:6px;"><button type="button" class="pill-mini-btn vip-gold" style="flex:1;justify-content:center;" onclick="viewSavedOrderInvoice(${idx})">🧾 عرض الفاتورة</button><button type="button" class="pill-mini-btn" style="flex:1;justify-content:center;" onclick="openOrderWaybill(${idx})">📦 بوليصة الشحن</button></div></div>`).join('');
+        : savedOrders.map((ord, idx) => `<div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><strong>#${ord.invoiceNo}</strong><span>${ord.totalPrice} ر.س</span></div><div style="font-size:10.5px;">${ord.clientName} — ${ord.fullAddress || ''}</div><button type="button" class="pill-mini-btn vip-gold" onclick="viewSavedOrderInvoice(${idx})">🧾 عرض الفاتورة</button></div>`).join('');
 }
 
 function viewSavedOrderInvoice(idx) { const ord = savedOrders[idx]; if (ord) { closeModal('storeMgmtModal'); showGeneratedInvoice(ord); } }
@@ -2458,6 +2088,7 @@ async function deleteVipMember(idx) {
     renderVipMembersList();
 }
 
+/* دوال لوحة التحكم (القطع والوصول المبكر والإعدادات) */
 function switchControlPanelTab(tab) {
     document.getElementById('cpAddSection').style.display = tab === 'add' ? 'block' : 'none';
     document.getElementById('cpManageSection').style.display = tab === 'manage' ? 'block' : 'none';
