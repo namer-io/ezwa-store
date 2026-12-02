@@ -671,6 +671,45 @@ body{
     .invoice-holo-sheet * { color: #000 !important; }
     .no-print { display: none !important; }
 }
+    .ezwa-callout-item {
+    position: absolute;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 20;
+    pointer-events: none;
+}
+.ezwa-callout-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f5d061;
+    box-shadow: 0 0 10px rgba(245, 208, 97, 0.95);
+    flex-shrink: 0;
+}
+.ezwa-callout-line {
+    width: 34px;
+    height: 2px;
+    background: linear-gradient(90deg, #f5d061, rgba(245, 208, 97, 0.45));
+    position: relative;
+    flex-shrink: 0;
+}
+.ezwa-callout-line::after {
+    content: "▸";
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-54%);
+    color: #f5d061;
+    font-size: 12px;
+    line-height: 1;
+}
+.ezwa-callout-box {
+    position: static !important;
+    transform: none !important;
+    margin-right: 6px;
+    white-space: nowrap;
+}
 </style>
 </head>
 <body>
@@ -2174,11 +2213,23 @@ function renderZoomContent() {
 
     if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
-        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+ hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
+        wrap.innerHTML = `<div class="ezwa-callout-stage" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
             ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
-            <span class="fabric-hotspot-tag" style="top:24%;bottom:auto;left:50%;transform:translateX(-50%);">◈ طباعة الشعار والهوية</span>
-            <span class="fabric-hotspot-tag" style="bottom:16%;left:50%;transform:translateX(-50%);">◈ شريحة NFC في السدو السفلي</span>
+
+            <!-- مؤشر الشعار والطباعة مع خط وسهم للوصف -->
+            <div class="ezwa-callout-item" style="top:28%;left:50%;">
+                <span class="ezwa-callout-dot"></span>
+                <span class="ezwa-callout-line"></span>
+                <span class="fabric-hotspot-tag ezwa-callout-box">◈ طباعة الشعار والهوية ←</span>
+            </div>
+
+            <!-- مؤشر شريحة NFC في السدو السفلي مع خط وسهم للوصف -->
+            <div class="ezwa-callout-item" style="bottom:18%;left:50%;">
+                <span class="ezwa-callout-dot"></span>
+                <span class="ezwa-callout-line"></span>
+                <span class="fabric-hotspot-tag ezwa-callout-box">◈ شريحة NFC في السدو السفلي ←</span>
+            </div>
         </div>`;
         return;
     }
