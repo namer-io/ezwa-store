@@ -84,74 +84,65 @@ body{
     0%{height:5px;}
     100%{height:22px;}
 }
-@keyframes lipSyncMouth{
-    0%,100%{ry:1.1;opacity:0.55;}
-    50%{ry:3.8;opacity:1;}
+@keyframes ezwaHoloBreath{
+    0%,100%{transform:scale(1) translateY(0px);filter:brightness(1) contrast(1.03);}
+    50%{transform:scale(1.018) translateY(-4px);filter:brightness(1.08) contrast(1.06);}
 }
-@keyframes holoCardSheen{
-    0%{transform:translateX(-140%) rotate(22deg);}
-    100%{transform:translateX(240%) rotate(22deg);}
+@keyframes ezwaVoiceHalo{
+    0%,100%{box-shadow:0 0 22px rgba(56,189,248,0.45), inset 0 0 18px rgba(56,189,248,0.25);}
+    50%{box-shadow:0 0 38px rgba(56,189,248,0.95), inset 0 0 28px rgba(125,211,252,0.55);}
 }
 
-/* شاشة الترحيب الهولوجرامية الافتتاحية الموحدة */
+/* شاشة الترحيب الهولوجرامية الافتتاحية */
 .holo-welcome-overlay{
     position:fixed;inset:0;z-index:4500;
-    background:
-        radial-gradient(circle at 50% 34%, rgba(56,189,248,0.16), transparent 52%),
-        #05060a;
+    background:#050507;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:20px;text-align:center;
     transition:opacity 0.65s ease, visibility 0.65s ease;
 }
 .holo-welcome-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none;}
 .holo-avatar-stage{
-    position:relative;width:270px;height:295px;
+    position:relative;width:255px;height:285px;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
     margin-bottom:10px;
 }
 .holo-figure-wrap{
-    width:225px;height:252px;
+    width:215px;height:238px;
     display:flex;align-items:flex-end;justify-content:center;
     position:relative;z-index:3;
-    margin-bottom:-12px;
+    margin-bottom:-10px;
     animation:zeroGravityFloat 3.6s ease-in-out infinite;
-    filter:drop-shadow(0 0 22px rgba(56,189,248,0.78));
+    filter:drop-shadow(0 0 22px rgba(212,175,55,0.75));
 }
 .holo-figure-wrap img.avatar-real,
 .holo-figure-wrap video.avatar-real{
     width:100%;height:100%;object-fit:contain;object-position:bottom center;
     mix-blend-mode:lighten;
     filter:contrast(1.12) brightness(1.06) saturate(1.15);
-    -webkit-mask-image:linear-gradient(to bottom, #000 76%, transparent 99%);
-    mask-image:linear-gradient(to bottom, #000 76%, transparent 99%);
     border-radius:14px;
 }
 .holo-scan-line-overlay{
     position:absolute;inset:10px;pointer-events:none;z-index:5;
-    background:repeating-linear-gradient(to bottom, transparent 0%, rgba(56,189,248,0.06) 1px, transparent 2px, transparent 4px);
+    background:repeating-linear-gradient(to bottom, transparent 0%, rgba(212,175,55,0.04) 1px, transparent 2px, transparent 4px);
     animation:fastScanMove 4s linear infinite;
 }
 .holo-stage-beam-glow{
-    width:190px;height:48px;margin-top:-16px;
-    background:linear-gradient(to top, rgba(56,189,248,0.48) 0%, transparent 100%);
+    width:184px;height:52px;margin-top:-18px;
+    background:linear-gradient(to top, rgba(212,175,55,0.55) 0%, transparent 100%);
     clip-path:polygon(10% 0%, 90% 0%, 75% 100%, 25% 100%);
     animation:holoBeamFlicker 2.2s infinite alternate;z-index:2;
 }
 .holo-stage-emitter-base{
-    width:166px;height:22px;border-radius:50%;
-    background:radial-gradient(ellipse at center, #bae6fd 0%, #38bdf8 38%, #071122 72%, #05060a 100%);
-    border:1.5px solid #7dd3fc;
-    box-shadow:0 0 28px rgba(56,189,248,0.95);
+    width:146px;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse at center, #f5d69c 0%, #D4AF37 45%, #070709 80%);
+    border:1.5px solid var(--gold-light);
+    box-shadow:0 0 30px rgba(212,175,55,1);
     position:relative;z-index:2;
-    display:flex;align-items:center;justify-content:center;
-}
-.holo-stage-emitter-base span{
-    font-family:'Orbitron',sans-serif!important;font-size:8px;font-weight:900;
-    letter-spacing:1.6px;color:#e0f2fe;text-shadow:0 0 8px #38bdf8;
 }
 .holo-stage-emitter-base::after{
     content:'';position:absolute;inset:-8px;border-radius:50%;
-    border:1.2px solid rgba(56,189,248,0.72);animation:emitterPulseRing 1.8s infinite;
+    border:1.2px solid rgba(212,175,55,0.75);animation:emitterPulseRing 1.8s infinite;
 }
 .holo-welcome-title{
     font-family:'Readex Pro',sans-serif!important;font-size:22px;font-weight:700;
@@ -164,170 +155,51 @@ body{
 }
 .holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-/* المضيف الهولوجرامي التفاعلي داخل الشاشة السوداء */
-.interactive-host-stage{
+/* عرض الصورة الهولوجرامية 201918.jfif بحركة وتفاعل */
+.ezwa-photo-holo-stage{
     position:relative;
     width:100%;
-    min-height:266px;
-    border-radius:20px;
-    background:
-        radial-gradient(circle at 50% 34%, rgba(56,189,248,0.22), transparent 52%),
-        radial-gradient(circle at 50% 88%, rgba(56,189,248,0.28), transparent 58%),
-        #04060b;
-    border:1.2px solid rgba(56,189,248,0.58);
-    box-shadow:inset 0 0 32px rgba(56,189,248,0.16), 0 12px 28px rgba(0,0,0,0.85);
-    display:grid;
-    grid-template-columns:1fr 146px 1fr;
-    align-items:center;
-    gap:5px;
-    padding:34px 7px 14px 7px;
-    margin-bottom:9px;
+    max-width:340px;
+    aspect-ratio:1 / 1.04;
+    margin:0 auto 10px auto;
+    border-radius:18px;
     overflow:hidden;
-    perspective:750px;
-}
-.interactive-host-stage::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    background-image:
-        radial-gradient(rgba(56,189,248,0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, transparent 60%, rgba(56,189,248,0.12) 100%);
-    background-size:18px 18px, 100% 100%;
-    pointer-events:none;
-}
-.host-speech-bubble{
-    position:absolute;
-    top:7px;
-    left:50%;
-    transform:translateX(-50%);
-    background:rgba(6,13,26,0.94);
-    border:1px solid rgba(56,189,248,0.72);
-    box-shadow:0 0 16px rgba(56,189,248,0.28);
-    color:#e0f2fe;
-    font-size:9.5px;
-    font-weight:800;
-    padding:3px 12px;
-    border-radius:12px;
-    white-space:nowrap;
-    z-index:7;
-}
-.host-side-cards{
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    z-index:5;
-}
-.host-hud-chip{
-    background:rgba(7,14,28,0.9);
-    border:1px solid rgba(56,189,248,0.55);
-    box-shadow:inset 0 0 10px rgba(56,189,248,0.12);
-    border-radius:10px;
-    padding:6px 7px;
-    font-size:9.3px;
-    font-weight:800;
-    color:#e0f2fe;
-    text-align:start;
-    cursor:pointer;
-    transition:all 0.2s;
-    line-height:1.35;
-}
-.host-hud-chip:hover{
-    border-color:var(--gold-light);
-    color:var(--gold-light);
-    box-shadow:0 0 14px rgba(56,189,248,0.35);
-    transform:translateY(-1px);
-}
-.host-hud-chip span{
-    display:block;
-    font-size:8px;
-    color:#7dd3fc;
-    font-weight:600;
-}
-.host-center-rig{
-    position:relative;
-    height:214px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-end;
+    border:1.4px solid rgba(56,189,248,0.65);
+    box-shadow:0 16px 36px rgba(0,0,0,0.9), 0 0 24px rgba(56,189,248,0.3);
+    background:#05070c;
     transform-style:preserve-3d;
     transition:transform 0.14s ease-out;
-    z-index:4;
 }
-.host-wireframe-wrap{
-    position:relative;
-    width:144px;
-    height:188px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    filter:drop-shadow(0 0 14px rgba(56,189,248,0.85));
+.ezwa-photo-holo-stage.speaking{
+    animation:ezwaVoiceHalo 0.7s ease-in-out infinite;
 }
-.host-wireframe-wrap svg{
+.ezwa-photo-holo-img{
     width:100%;
     height:100%;
-    overflow:visible;
-}
-.host-wireframe-wrap img,
-.host-wireframe-wrap video{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    object-position:bottom center;
-    mix-blend-mode:lighten;
-    -webkit-mask-image:linear-gradient(to bottom, #000 76%, transparent 99%);
-    mask-image:linear-gradient(to bottom, #000 76%, transparent 99%);
-}
-.host-head-group{
-    transform-origin:70px 44px;
-    transition:transform 0.12s ease-out;
-}
-.host-eyes-group{
-    transition:transform 0.1s ease-out;
-}
-.interactive-host-stage.speaking .host-mouth-ellipse{
-    animation:lipSyncMouth 0.2s ease-in-out infinite;
-}
-.host-orbit-ring-1{
-    position:absolute;
-    width:136px;
-    height:42px;
-    border-radius:50%;
-    border:1.2px solid rgba(56,189,248,0.68);
-    top:62px;
-    pointer-events:none;
-    box-shadow:0 0 12px rgba(56,189,248,0.35);
-}
-.host-orbit-ring-2{
-    position:absolute;
-    width:126px;
-    height:34px;
-    border-radius:50%;
-    border:1px dashed rgba(125,211,252,0.72);
-    bottom:32px;
+    object-fit:cover;
+    display:block;
+    animation:ezwaHoloBreath 4.2s ease-in-out infinite;
     pointer-events:none;
 }
-.host-pedestal-base{
-    width:136px;
-    height:24px;
-    border-radius:50%;
-    background:
-        radial-gradient(ellipse at center, #bae6fd 0%, #38bdf8 34%, #081224 68%, #04060b 100%);
-    border:1.5px solid #7dd3fc;
-    box-shadow:0 0 26px rgba(56,189,248,0.95), inset 0 0 10px #e0f2fe;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    z-index:3;
+.ezwa-photo-scan{
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(to bottom, transparent 0px, rgba(56,189,248,0.05) 1px, transparent 3px, transparent 5px);
+    pointer-events:none;
 }
-.host-pedestal-base span{
-    font-family:'Orbitron',sans-serif!important;
-    font-size:7.5px;
-    font-weight:900;
-    letter-spacing:1.4px;
-    color:#e0f2fe;
-    text-shadow:0 0 8px #38bdf8;
+.ezwa-hotspot-zone{
+    position:absolute;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:10px;
+    cursor:pointer;
+    transition:background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    z-index:6;
+}
+.ezwa-hotspot-zone:hover, .ezwa-hotspot-zone:active{
+    background:rgba(56,189,248,0.14);
+    border-color:rgba(125,211,252,0.8);
+    box-shadow:0 0 14px rgba(56,189,248,0.55);
 }
 
 .screen-modal-box{
@@ -609,151 +481,16 @@ body{
     color:#070709;border-color:var(--gold-light);
 }
 
-/* بطاقة VIP الهولوجرامية المنظمة بدون تداخل نصوص */
-.vip-holo-card-3d{
-    position:relative;
-    padding:2.5px;
-    border-radius:20px;
-    background:linear-gradient(135deg, #38bdf8 0%, #0284c7 35%, #f59e0b 68%, #D4AF37 100%);
-    box-shadow:0 18px 42px rgba(0,0,0,0.9), 0 0 28px rgba(56,189,248,0.32), 0 0 26px rgba(212,175,55,0.28);
-    transform-style:preserve-3d;
-    transition:transform 0.16s ease-out;
-    overflow:hidden;
-}
-.vip-holo-card-inner{
-    position:relative;
-    border-radius:18px;
-    padding:14px 13px;
-    background:
-        radial-gradient(circle at 20% 25%, rgba(56,189,248,0.2), transparent 48%),
-        radial-gradient(circle at 82% 75%, rgba(245,158,11,0.2), transparent 50%),
-        linear-gradient(160deg, #0b111e 0%, #06080f 55%, #161108 100%);
-    overflow:hidden;
-}
-.vip-holo-sheen{
-    position:absolute;
-    top:-40%;
-    left:0;
-    width:45%;
-    height:180%;
-    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), rgba(56,189,248,0.16), transparent);
-    pointer-events:none;
-    animation:holoCardSheen 4.8s ease-in-out infinite;
-}
-.vip-crown-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:10px;
-    position:relative;
-    z-index:2;
-}
-.vip-crown-title{
-    font-family:'Orbitron',sans-serif!important;
-    font-size:10.5px;
-    font-weight:900;
-    letter-spacing:1.4px;
-    color:#e0f2fe;
-    padding:4px 12px;
-    border-radius:999px;
-    background:linear-gradient(90deg, rgba(56,189,248,0.2), rgba(212,175,55,0.22));
-    border:1px solid rgba(125,211,252,0.65);
-}
-.vip-biometric-box{
-    width:34px;
-    height:34px;
-    border-radius:10px;
-    border:1px solid rgba(212,175,55,0.65);
-    background:radial-gradient(circle, rgba(56,189,248,0.2), rgba(7,9,15,0.95));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-}
-.vip-hud-capsule{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:6px;
-    background:rgba(7,13,26,0.88);
-    border:1px solid rgba(56,189,248,0.52);
-    border-radius:12px;
-    padding:8px 10px;
-    margin-bottom:10px;
-    position:relative;
-    z-index:2;
-    text-align:start;
-}
-.vip-hud-cell{
-    font-size:10px;
-    color:#bae6fd;
-    line-height:1.4;
-}
-.vip-hud-cell span{
-    display:block;
-    font-size:8.5px;
-    color:#94a3b8;
-}
-.vip-hud-cell strong{
-    color:var(--gold-light);
-    font-size:10.5px;
-}
-.vip-card-center-emblem{
-    position:relative;
-    width:84px;
-    height:84px;
-    margin:2px auto 10px auto;
-    border-radius:50%;
-    border:1.5px solid rgba(212,175,55,0.75);
-    background:radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(212,175,55,0.16) 55%, rgba(6,8,14,0.96) 100%);
-    box-shadow:0 0 24px rgba(56,189,248,0.32), 0 0 20px rgba(212,175,55,0.3);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:2;
-}
-.vip-card-logo{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(212,175,55,0.7));}
-.vip-bottom-split{
-    display:grid;
-    grid-template-columns:82px 1fr;
-    gap:8px;
-    align-items:stretch;
-    position:relative;
-    z-index:2;
-}
-.vip-crest-badge-box{
-    background:rgba(7,12,22,0.92);
-    border:1px solid rgba(56,189,248,0.62);
-    border-radius:13px;
-    padding:7px 4px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-}
-.vip-crest-badge-box strong{
-    font-family:'Orbitron',sans-serif!important;
-    font-size:8.5px;
-    color:#7dd3fc;
-    margin-top:4px;
-}
-.vip-crest-badge-box span{
-    font-size:8px;
-    color:var(--gold-light);
-    font-weight:800;
-}
-.vip-ability-panel{
-    background:rgba(16,12,7,0.92);
-    border:1px solid rgba(245,158,11,0.72);
-    border-radius:13px;
-    padding:8px 9px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-}
-.vip-card-qr{width:64px;height:64px;padding:3px;background:#070709;border:1px solid rgba(212,175,55,0.65);border-radius:9px;flex-shrink:0;}
-.vip-card-footer{font-size:9.3px;font-weight:700;color:#fef3c7;text-align:start;line-height:1.5;}
+.vip-card-sheet{background:linear-gradient(155deg,#191712 0%,#08080b 65%,#14110a 100%);border:1.8px solid var(--gold-light);border-radius:20px;padding:15px;box-shadow:0 0 32px rgba(212,175,55,0.28);text-align:center;}
+.vip-card-badge{display:inline-block;background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));color:#070709;font-family:'Orbitron',sans-serif!important;font-size:9.5px;font-weight:900;padding:3px 12px;border-radius:999px;letter-spacing:1.2px;margin-bottom:8px;}
+.vip-card-logo{width:52px;height:52px;object-fit:contain;margin:4px auto 8px auto;display:block;}
+.vip-card-member-name{font-size:16px;font-weight:900;color:#fff;}
+.vip-card-member-id{font-family:'Orbitron',sans-serif!important;font-size:11px;color:var(--gold-light);margin-top:2px;letter-spacing:1px;}
+.vip-card-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;background:rgba(10,10,14,0.85);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:8px;font-size:10px;}
+.vip-card-meta-grid span{display:block;color:#94a3b8;font-size:8.5px;}
+.vip-card-meta-grid strong{color:var(--gold-light);font-size:11px;}
+.vip-card-qr{width:76px;height:76px;padding:4px;background:#070709;border:1px solid rgba(212,175,55,0.5);border-radius:10px;margin:6px auto;}
+.vip-card-footer{font-size:9.5px;color:#cbd5e1;line-height:1.5;}
 
 .voice-wave-bar-wrap{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;margin-top:2px;}
 .v-bar{width:3.5px;height:5px;border-radius:4px;background:var(--gold-primary);box-shadow:0 0 8px var(--gold-primary);transition:height 0.15s ease;}
@@ -771,197 +508,6 @@ body{
 .size-selector-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
 .size-pill-btn{width:42px;height:36px;border-radius:12px;background:rgba(16,16,20,0.92);border:1.3px solid rgba(255,255,255,0.22);color:#cbd5e1;font-family:'Orbitron',sans-serif!important;font-size:12px;font-weight:800;cursor:pointer;transition:all 0.2s;}
 .size-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:#fff;box-shadow:0 0 14px rgba(212,175,55,0.45);transform:scale(1.06);}
-
-/* مخطط القياسات الهندسي الاحترافي (CAD Tailoring Blueprint) */
-.blueprint-stage-box{
-    position:relative;
-    width:280px;
-    height:280px;
-    margin:0 auto 10px auto;
-    border-radius:20px;
-    background:
-        linear-gradient(to right, rgba(56,189,248,0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56,189,248,0.06) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% 94%, rgba(56,189,248,0.24), transparent 55%),
-        #050810;
-    background-size:20px 20px, 20px 20px, 100% 100%, 100% 100%;
-    border:1.2px solid rgba(56,189,248,0.55);
-    box-shadow:inset 0 0 26px rgba(56,189,248,0.14), 0 12px 26px rgba(0,0,0,0.85);
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    overflow:hidden;
-    cursor:zoom-in;
-}
-.blueprint-stage-box img{
-    width:72%;
-    height:72%;
-    object-fit:contain;
-    object-position:bottom center;
-    margin-bottom:14px;
-    mix-blend-mode:lighten;
-    filter:drop-shadow(0 0 12px rgba(56,189,248,0.28));
-    pointer-events:none;
-}
-.blueprint-svg-overlay{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    pointer-events:none;
-}
-.bp-dim-badge{
-    position:absolute;
-    background:rgba(4,9,18,0.95);
-    border:1px solid rgba(56,189,248,0.78);
-    color:#e0f2fe;
-    font-size:8.4px;
-    font-weight:800;
-    padding:2px 6px;
-    border-radius:5px;
-    white-space:nowrap;
-    box-shadow:0 2px 8px rgba(0,0,0,0.8);
-    pointer-events:none;
-}
-.bp-dim-badge strong{
-    color:var(--gold-light);
-    font-family:'Orbitron',sans-serif!important;
-}
-.unit-toggle-bar{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    margin-bottom:8px;
-}
-.unit-chip-btn{
-    padding:4px 12px;
-    border-radius:999px;
-    font-family:'Orbitron',sans-serif!important;
-    font-size:10px;
-    font-weight:800;
-    border:1px solid rgba(212,175,55,0.42);
-    background:rgba(14,15,20,0.9);
-    color:#94a3b8;
-    cursor:pointer;
-}
-.unit-chip-btn.active{
-    background:linear-gradient(135deg,var(--gold-light),var(--gold-matte));
-    color:#070709;
-    border-color:var(--gold-light);
-}
-
-/* شاشة تحليل تفاصيل القطعة (EZWA OS Technical Spec) */
-.tech-spec-stage{
-    position:relative;
-    width:100%;
-    height:100%;
-    display:grid;
-    grid-template-columns:1fr 142px 1fr;
-    align-items:center;
-    gap:4px;
-    padding:26px 6px 38px 6px;
-    background:
-        radial-gradient(circle at 50% 44%, rgba(56,189,248,0.16), transparent 58%),
-        radial-gradient(ellipse at 50% 88%, rgba(56,189,248,0.24), transparent 55%),
-        #05070c;
-}
-.tech-spec-banner{
-    position:absolute;
-    top:5px;
-    left:50%;
-    transform:translateX(-50%);
-    font-family:'Orbitron',sans-serif!important;
-    font-size:8.2px;
-    font-weight:800;
-    letter-spacing:1px;
-    color:#bae6fd;
-    background:rgba(7,14,26,0.92);
-    border:1px solid rgba(56,189,248,0.55);
-    padding:2px 10px;
-    border-radius:999px;
-    white-space:nowrap;
-    z-index:8;
-}
-.tech-spec-col{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    z-index:7;
-}
-.tech-node-card{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    background:rgba(7,13,24,0.88);
-    border:1px solid rgba(56,189,248,0.45);
-    border-radius:12px;
-    padding:5px 4px;
-    cursor:pointer;
-    transition:all 0.2s;
-}
-.tech-node-card:hover{
-    border-color:var(--gold-light);
-    box-shadow:0 0 14px rgba(56,189,248,0.4);
-    transform:scale(1.04);
-}
-.tech-node-ring{
-    width:30px;
-    height:30px;
-    border-radius:50%;
-    border:1.5px solid #e0f2fe;
-    box-shadow:0 0 10px rgba(56,189,248,0.65), inset 0 0 8px rgba(56,189,248,0.35);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#e0f2fe;
-    margin-bottom:3px;
-}
-.tech-node-title{
-    font-size:8.8px;
-    font-weight:900;
-    color:#ffffff;
-    line-height:1.25;
-}
-.tech-node-sub{
-    font-size:7.6px;
-    color:#93c5fd;
-    line-height:1.25;
-}
-.tech-center-pedestal{
-    position:relative;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-end;
-    z-index:5;
-}
-.tech-center-pedestal img{
-    width:138px;
-    height:175px;
-    object-fit:contain;
-    mix-blend-mode:lighten;
-    margin-bottom:-10px;
-    filter:drop-shadow(0 0 14px rgba(56,189,248,0.3));
-}
-.tech-pedestal-disc{
-    width:132px;
-    height:22px;
-    border-radius:50%;
-    background:radial-gradient(ellipse at center, #7dd3fc 0%, #0284c7 45%, #060912 85%);
-    border:1.4px solid #bae6fd;
-    box-shadow:0 0 22px rgba(56,189,248,0.85);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:'Orbitron',sans-serif!important;
-    font-size:7px;
-    font-weight:900;
-    color:#fff;
-    letter-spacing:1px;
-}
 
 .zoom-lightbox-overlay{position:fixed;inset:0;background:rgba(7,7,9,0.96);backdrop-filter:blur(14px);z-index:3600;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;}
 .zoom-lightbox-overlay.active{display:flex;animation:holoReveal 0.28s ease-out;}
@@ -1079,40 +625,10 @@ body{
     <div class="holo-avatar-stage">
         <div class="holo-scan-line-overlay"></div>
         <div class="holo-figure-wrap" id="holoFigureWrap">
-            <svg viewBox="0 0 140 185" fill="none" id="holoWelcomeSvg">
-                <defs>
-                    <linearGradient id="welcomeCyanGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-                        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.72"/>
-                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
-                    </linearGradient>
-                    <pattern id="welcomeMeshPat" width="8" height="8" patternUnits="userSpaceOnUse">
-                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="0.6"/>
-                    </pattern>
-                </defs>
-                <g class="host-head-group">
-                    <path d="M56 17C61 10 79 10 84 17C89 23 88 37 82 44C77 50 63 50 58 44C52 37 51 23 56 17Z" fill="rgba(56,189,248,0.14)" stroke="url(#welcomeCyanGrad)" stroke-width="1.4"/>
-                    <path d="M55 18C59 8 81 8 85 18C81 14 76 16 70 14C64 16 59 14 55 18Z" stroke="#bae6fd" stroke-width="1.2"/>
-                    <ellipse cx="63.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
-                    <circle cx="63.5" cy="27" r="1.2" fill="#7dd3fc"/>
-                    <ellipse cx="76.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
-                    <circle cx="76.5" cy="27" r="1.2" fill="#7dd3fc"/>
-                    <path d="M70 28L68.5 34L71 34.5" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
-                    <path d="M64 41C67 45 73 45 76 41" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
-                    <ellipse cx="70" cy="38.5" rx="4.5" ry="1.2" fill="rgba(125,211,252,0.55)" stroke="#e0f2fe" stroke-width="0.9"/>
-                </g>
-                <path d="M64 49L63 56L77 56L76 49" stroke="url(#welcomeCyanGrad)" stroke-width="1.3"/>
-                <path d="M62 56C66 60 74 60 78 56L104 64L122 95L103 105L93 84V135H47V84L37 105L18 95L36 64L62 56Z" fill="url(#welcomeMeshPat)" stroke="url(#welcomeCyanGrad)" stroke-width="1.5"/>
-                <path d="M70 59V135M47 84H93M55 62L47 135M85 62L93 135" stroke="rgba(125,211,252,0.35)" stroke-width="0.7" stroke-dasharray="2 2"/>
-                <text x="70" y="80" fill="#e0f2fe" font-family="Orbitron,sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1.2">EZWA</text>
-                <rect x="79" y="120" width="9" height="6" rx="1.2" stroke="#bae6fd" stroke-width="0.9" fill="rgba(56,189,248,0.22)"/>
-                <path d="M103 105L118 118L113 125L96 112" stroke="url(#welcomeCyanGrad)" stroke-width="1.3"/>
-                <path d="M37 105L33 122L42 125L47 110" stroke="url(#welcomeCyanGrad)" stroke-width="1.3"/>
-                <path d="M49 135L45 170H66L70 148L74 170H95L91 135Z" fill="url(#welcomeMeshPat)" stroke="url(#welcomeCyanGrad)" stroke-width="1.3"/>
-            </svg>
+            <img src="201918.jfif" alt="شخصية عِزوة الهولوجرامية" class="avatar-real" id="holoAvatarImg" onerror="this.src='ezwa-logo.png';">
         </div>
         <div class="holo-stage-beam-glow"></div>
-        <div class="holo-stage-emitter-base"><span>EZWA</span></div>
+        <div class="holo-stage-emitter-base"></div>
     </div>
 
     <div class="holo-welcome-title">حيّاك الله في عِـزوة — EZWA</div>
@@ -1252,11 +768,11 @@ body{
     </div>
 </div>
 
-<!-- نافذة بطاقة تميّز VIP الهولوجرامية -->
+<!-- نافذة بطاقة تميّز VIP -->
 <div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
-            <h3>👑 بطاقة تميّز VIP الهولوجرامية</h3>
+            <h3>👑 بطاقة تميّز VIP</h3>
             <button type="button" class="close-x" onclick="closeModal('vipCardModal')">×</button>
         </div>
 
@@ -1286,7 +802,7 @@ body{
 <!-- نافذة خزانة المقتنين -->
 <div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
 
-<!-- نافذة معاينة القطعة وتحليل التفاصيل والمخطط الهندسي -->
+<!-- نافذة معاينة القطعة -->
 <div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()">
     <div class="zoom-top-bar" onclick="event.stopPropagation()">
         <div class="zoom-title-pill" id="zoomTitlePill">معاينة</div>
@@ -1314,78 +830,20 @@ body{
     </div>
 </div>
 
-<!-- نافذة تكبير التفصيل المحدد عند الضغط على نقطة -->
-<div class="holo-modal-overlay" id="hotspotDetailModal" onclick="closeModal('hotspotDetailModal')">
-    <div class="holo-projected-box" onclick="event.stopPropagation()">
-        <div class="modal-top">
-            <h3 id="hsDetailTitle">تفصيل القطعة</h3>
-            <button type="button" class="close-x" onclick="closeModal('hotspotDetailModal')">×</button>
-        </div>
-        <div id="hsDetailVisualWrap" style="width:100%;height:230px;border-radius:16px;overflow:hidden;border:1px solid rgba(56,189,248,0.45);background:#07090f;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"></div>
-        <div id="hsDetailDesc" class="detail-specs"></div>
-        <button type="button" class="primary-holo-btn" onclick="closeModal('hotspotDetailModal')">العودة للمعاينة ◈</button>
-    </div>
-</div>
-
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<!-- نافذة المضيف الهولوجرامي التفاعلي الموحدة بالشاشة الرئيسية -->
+<!-- نافذة المضيف الهولوجرامي التفاعلي -->
 <div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ المضيف الهولوجرامي التفاعلي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div>
 
-<div class="interactive-host-stage" id="interactiveHostStage" onmousemove="trackHoloHostGaze(event)" ontouchmove="trackHoloHostGaze(event)">
-    <div class="host-speech-bubble" id="hostStatusPill">مرحباً بك في عِزوة • كيف أساعدك؟</div>
-
-    <div class="host-side-cards">
-        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('catalog')">استعرض القطع<span>اكتشف تشكيلتنا</span></button>
-        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('sizing')">قياس ومقاس<span>مخطط CM / INCH</span></button>
-    </div>
-
-    <div class="host-center-rig" id="hostCenterRig">
-        <div class="host-orbit-ring-1"></div>
-        <div class="host-orbit-ring-2"></div>
-        <div class="host-wireframe-wrap" id="hostAvatarMirrorWrap">
-            <svg viewBox="0 0 140 185" fill="none" id="hostHoloSvg">
-                <defs>
-                    <linearGradient id="holoCyanGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-                        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.72"/>
-                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
-                    </linearGradient>
-                    <pattern id="holoMeshPat" width="8" height="8" patternUnits="userSpaceOnUse">
-                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="0.6"/>
-                    </pattern>
-                </defs>
-                <g class="host-head-group" id="hostHeadGroup">
-                    <path d="M56 17C61 10 79 10 84 17C89 23 88 37 82 44C77 50 63 50 58 44C52 37 51 23 56 17Z" fill="rgba(56,189,248,0.14)" stroke="url(#holoCyanGrad)" stroke-width="1.4"/>
-                    <path d="M55 18C59 8 81 8 85 18C81 14 76 16 70 14C64 16 59 14 55 18Z" stroke="#bae6fd" stroke-width="1.2"/>
-                    <g class="host-eyes-group" id="hostEyesGroup">
-                        <ellipse cx="63.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
-                        <circle cx="63.5" cy="27" r="1.2" fill="#7dd3fc"/>
-                        <ellipse cx="76.5" cy="27" rx="3.2" ry="1.6" stroke="#e0f2fe" stroke-width="1.1"/>
-                        <circle cx="76.5" cy="27" r="1.2" fill="#7dd3fc"/>
-                    </g>
-                    <path d="M70 28L68.5 34L71 34.5" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
-                    <path d="M64 41C67 45 73 45 76 41" stroke="#7dd3fc" stroke-width="1" stroke-linecap="round"/>
-                    <ellipse class="host-mouth-ellipse" id="hostMouthEllipse" cx="70" cy="38.5" rx="4.5" ry="1.2" fill="rgba(125,211,252,0.55)" stroke="#e0f2fe" stroke-width="0.9"/>
-                </g>
-                <path d="M64 49L63 56L77 56L76 49" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
-                <path d="M62 56C66 60 74 60 78 56L104 64L122 95L103 105L93 84V135H47V84L37 105L18 95L36 64L62 56Z" fill="url(#holoMeshPat)" stroke="url(#holoCyanGrad)" stroke-width="1.5"/>
-                <path d="M70 59V135M47 84H93M55 62L47 135M85 62L93 135" stroke="rgba(125,211,252,0.35)" stroke-width="0.7" stroke-dasharray="2 2"/>
-                <text x="70" y="80" fill="#e0f2fe" font-family="Orbitron,sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1.2">EZWA</text>
-                <rect x="79" y="120" width="9" height="6" rx="1.2" stroke="#bae6fd" stroke-width="0.9" fill="rgba(56,189,248,0.22)"/>
-                <path d="M103 105L118 118L113 125L96 112" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
-                <path d="M37 105L33 122L42 125L47 110" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
-                <path d="M49 135L45 170H66L70 148L74 170H95L91 135Z" fill="url(#holoMeshPat)" stroke="url(#holoCyanGrad)" stroke-width="1.3"/>
-            </svg>
-        </div>
-        <div class="host-pedestal-base"><span>EZWA</span></div>
-    </div>
-
-    <div class="host-side-cards">
-        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('nfc')">تقنية NFC<span>السدو السفلي والتوثيق</span></button>
-        <button type="button" class="host-hud-chip" onclick="hostNavigateAction('cart')">إتمام الطلب<span>الانتقال إلى السلة</span></button>
-    </div>
+<div class="ezwa-photo-holo-stage" id="hostPhotoHoloStage"
+     onmousemove="tiltEzwaPhotoStage(event, 'hostPhotoHoloStage')"
+     ontouchmove="tiltEzwaPhotoStage(event, 'hostPhotoHoloStage')"
+     onmouseleave="resetEzwaPhotoStage('hostPhotoHoloStage')"
+     ontouchend="resetEzwaPhotoStage('hostPhotoHoloStage')">
+    <img src="201918.jfif" alt="مضيف عِزوة الهولوجرامي" class="ezwa-photo-holo-img" onerror="this.src='ezwa-logo.png';">
+    <div class="ezwa-photo-scan"></div>
+    <button type="button" class="ezwa-hotspot-zone" style="bottom:14.5%;left:31%;width:38%;height:7.5%;" title="اسألني عن أي شيء" onclick="startVoiceRecognition()"></button>
 </div>
 
 <div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:7px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div>
@@ -1398,21 +856,8 @@ body{
 
 <div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
-<!-- نافذة تفاصيل المنتج مع مخطط القياسات الهندسي CM / INCH -->
-<div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div>
-
-<div class="unit-toggle-bar">
-    <button type="button" class="unit-chip-btn active" id="unitCmBtn" onclick="setMeasureUnit('cm')">CM</button>
-    <button type="button" class="unit-chip-btn" id="unitInchBtn" onclick="setMeasureUnit('inch')">INCH</button>
-</div>
-
-<div class="blueprint-stage-box" id="pmVisual" onclick="openZoomLightbox(activeModalProduct.id, activeModalVarIdx)"></div>
-
-<div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس لتحديث القياسات:</div>
-<div class="size-selector-row" id="pmSizesRow"></div>
-<div class="detail-specs" id="pmSpecs"></div>
-<div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div>
-<button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
+<!-- نافذة تفاصيل المنتج -->
+<div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="product-floater-visual" id="pmVisual" style="margin:0 auto 10px auto;"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
 <!-- نافذة السلة والطلب -->
 <div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
@@ -1564,30 +1009,7 @@ const STORE_CONFIG = {
     bankIban: "SA6280000448608016270480"
 };
 
-/* قياسات قصة بوكس فيت بالسم لكل مقاس */
-const SIZE_MEASUREMENTS_CM = {
-    S:  { neckToSleeve: 22, sleeveLen: 21, width: 54, height: 68 },
-    M:  { neckToSleeve: 24, sleeveLen: 22, width: 57, height: 70 },
-    L:  { neckToSleeve: 26, sleeveLen: 23, width: 60, height: 72 },
-    XL: { neckToSleeve: 28, sleeveLen: 24, width: 63, height: 75 }
-};
-
-let currentMeasureUnit = 'cm';
-
-function formatDimValue(cmVal) {
-    const num = Number(cmVal) || 0;
-    if (currentMeasureUnit === 'inch') {
-        return `${(num / 2.54).toFixed(1)} INCH`;
-    }
-    return `${num} سم`;
-}
-
-function setMeasureUnit(unit) {
-    currentMeasureUnit = unit === 'inch' ? 'inch' : 'cm';
-    document.getElementById('unitCmBtn').classList.toggle('active', currentMeasureUnit === 'cm');
-    document.getElementById('unitInchBtn').classList.toggle('active', currentMeasureUnit === 'inch');
-    updateProductModalContent();
-}
+const EZWA_HOLO_CHARACTER_IMG = "201918.jfif";
 
 function getCloudBaseUrl() {
     const base = (STORE_CONFIG.firebaseDbUrl || '').trim().replace(/\/+$/, '');
@@ -1776,12 +1198,36 @@ function applyCustomHoloAvatar(e) {
         : `<img src="${url}" alt="هولوجرام عِزوة" class="avatar-real" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;">`;
 
     const welcomeWrap = document.getElementById('holoFigureWrap');
-    const hostWrap = document.getElementById('hostAvatarMirrorWrap');
+    const hostWrap = document.getElementById('hostPhotoHoloStage');
     if (welcomeWrap) welcomeWrap.innerHTML = mediaHtml;
-    if (hostWrap) hostWrap.innerHTML = mediaHtml;
+    if (hostWrap) {
+        const imgEl = hostWrap.querySelector('img.ezwa-photo-holo-img');
+        if (imgEl && !file.type.startsWith('video/')) imgEl.src = url;
+    }
 
     speakHoloWelcome(true);
     showToast('تم تفعيل الشخصية الهولوجرامية في الشاشة الرئيسية والمستشار ◈');
+}
+
+function tiltEzwaPhotoStage(e, id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const pt = e.touches ? e.touches[0] : e;
+    if (!pt) return;
+    const nx = Math.max(-1, Math.min(1, ((pt.clientX - r.left) / r.width - 0.5) * 2));
+    const ny = Math.max(-1, Math.min(1, ((pt.clientY - r.top) / r.height - 0.5) * 2));
+    el.style.transform = `perspective(800px) rotateY(${(nx * 9).toFixed(1)}deg) rotateX(${(-ny * 7).toFixed(1)}deg)`;
+}
+
+function resetEzwaPhotoStage(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+}
+
+function setHostSpeakingPulse(active) {
+    const stage = document.getElementById('hostPhotoHoloStage');
+    if (stage) stage.classList.toggle('speaking', Boolean(active));
 }
 
 let uploadedReceiptName = '';
@@ -2150,65 +1596,13 @@ let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', act
 let activeZoomProdId = null, activeZoomVarIdx = 0, activeZoomSide = 'front', activeZoomMode = 'photo', customUploadedVideoUrl = '';
 let isVoiceMuted = false, pendingPinTarget = 'store_mgmt';
 
-/* ذاكرة سياق المحادثة للمضيف الهولوجرامي التفاعلي */
 const advisorContext = {
     turns: [],
     lastProductId: null,
     lastVarIdx: 0,
     lastSize: 'L',
-    lastTopic: 'general',
-    lipSyncTimeout: null
+    lastTopic: 'general'
 };
-
-function trackHoloHostGaze(e) {
-    const stage = document.getElementById('interactiveHostStage');
-    const rig = document.getElementById('hostCenterRig');
-    const head = document.getElementById('hostHeadGroup');
-    const eyes = document.getElementById('hostEyesGroup');
-    if (!stage || !rig) return;
-    const rect = stage.getBoundingClientRect();
-    const pt = e.touches ? e.touches[0] : e;
-    if (!pt) return;
-    const nx = Math.max(-1, Math.min(1, ((pt.clientX - rect.left) / rect.width - 0.5) * 2));
-    const ny = Math.max(-1, Math.min(1, ((pt.clientY - rect.top) / rect.height - 0.5) * 2));
-    rig.style.transform = `rotateY(${(nx * 14).toFixed(1)}deg) rotateX(${(-ny * 7).toFixed(1)}deg) translateX(${(nx * 4).toFixed(1)}px)`;
-    if (head) head.style.transform = `rotate(${(nx * 8).toFixed(1)}deg) translate(${(nx * 2.5).toFixed(1)}px, ${(ny * 1.8).toFixed(1)}px)`;
-    if (eyes) eyes.style.transform = `translate(${(nx * 2.2).toFixed(1)}px, ${(ny * 1.4).toFixed(1)}px)`;
-}
-
-function setHostLipSyncActive(active, durationMs = 2600) {
-    const stage = document.getElementById('interactiveHostStage');
-    if (advisorContext.lipSyncTimeout) {
-        clearTimeout(advisorContext.lipSyncTimeout);
-        advisorContext.lipSyncTimeout = null;
-    }
-    if (stage) stage.classList.toggle('speaking', Boolean(active));
-    if (active && durationMs > 0) {
-        advisorContext.lipSyncTimeout = setTimeout(() => {
-            if (stage) stage.classList.remove('speaking');
-        }, durationMs);
-    }
-}
-
-function hostNavigateAction(action) {
-    const prod = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
-    const pill = document.getElementById('hostStatusPill');
-    if (action === 'catalog') {
-        if (pill) pill.innerText = 'أفتح لك القطعة الآن...';
-        closeAiModal();
-        if (prod) openProductModal(prod.id, advisorContext.lastVarIdx || 0);
-    } else if (action === 'sizing') {
-        if (pill) pill.innerText = 'مخطط القياسات جاهز';
-        closeAiModal();
-        if (prod) openProductModal(prod.id, advisorContext.lastVarIdx || 0);
-    } else if (action === 'nfc') {
-        askAiTopic('nfc', 'اشرح لي شريحة NFC في السدو السفلي');
-    } else if (action === 'cart') {
-        if (pill) pill.innerText = 'ننتقل إلى السلة...';
-        closeAiModal();
-        openCartModal();
-    }
-}
 
 function syncVipSessionUI() {
     const banner = document.getElementById('vipActiveBanner');
@@ -2253,26 +1647,6 @@ function buildVipVerifyUrl(memberId) {
     return `${base}?vip=${encodeURIComponent(memberId)}`;
 }
 
-function attachVipCardTilt() {
-    const card = document.getElementById('vipHoloCard3d');
-    if (!card) return;
-    const handleMove = (ev) => {
-        const r = card.getBoundingClientRect();
-        const pt = ev.touches ? ev.touches[0] : ev;
-        if (!pt) return;
-        const px = Math.max(-1, Math.min(1, ((pt.clientX - r.left) / r.width - 0.5) * 2));
-        const py = Math.max(-1, Math.min(1, ((pt.clientY - r.top) / r.height - 0.5) * 2));
-        card.style.transform = `perspective(750px) rotateY(${(px * 12).toFixed(1)}deg) rotateX(${(-py * 10).toFixed(1)}deg)`;
-    };
-    const resetTilt = () => {
-        card.style.transform = 'perspective(750px) rotateY(0deg) rotateX(0deg)';
-    };
-    card.addEventListener('mousemove', handleMove);
-    card.addEventListener('touchmove', handleMove, { passive: true });
-    card.addEventListener('mouseleave', resetTilt);
-    card.addEventListener('touchend', resetTilt);
-}
-
 function renderVipCardSheet(member) {
     const container = document.getElementById('vipCardPreviewContainer');
     if (!container) return;
@@ -2283,42 +1657,20 @@ function renderVipCardSheet(member) {
     }
     const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(buildVipVerifyUrl(target.id))}`;
     container.innerHTML = `
-        <div class="vip-holo-card-3d" id="vipHoloCard3d">
-            <div class="vip-holo-card-inner">
-                <div class="vip-holo-sheen"></div>
-                <div class="vip-crown-header">
-                    <span class="vip-crown-title">EZWA ROYAL VIP</span>
-                    <div class="vip-biometric-box">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5d69c" stroke-width="1.6"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/></svg>
-                    </div>
-                </div>
-                <div class="vip-hud-capsule">
-                    <div class="vip-hud-cell"><span>العضو المميز</span><strong>${target.name}</strong></div>
-                    <div class="vip-hud-cell"><span>رقم العضوية</span><strong dir="ltr">${target.id}</strong></div>
-                    <div class="vip-hud-cell"><span>نسبة الخصم</span><strong>${target.discount}%</strong></div>
-                    <div class="vip-hud-cell"><span>الانضمام / الحالة</span><strong dir="ltr">${target.joinDate} • نشط</strong></div>
-                </div>
-                <div class="vip-card-center-emblem">
-                    <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
-                </div>
-                <div class="vip-bottom-split">
-                    <div class="vip-crest-badge-box">
-                        <svg width="24" height="20" viewBox="0 0 36 28" fill="none" stroke="#7dd3fc" stroke-width="1.6"><path d="M6 20C3 14 7 6 12 8C10 12 12 16 18 16C24 16 26 12 24 8C29 6 33 14 30 20H6Z"/><circle cx="18" cy="10" r="3" stroke="#f5d69c"/></svg>
-                        <strong>VIP ELITE</strong>
-                        <span>مقتنٍ مميز</span>
-                    </div>
-                    <div class="vip-ability-panel">
-                        <div class="vip-card-footer">
-                            <div>وصول مبكر للإصدارات وتوثيق NFC في السدو السفلي</div>
-                            <div style="color:var(--gold-light);font-weight:900;margin-top:3px;">صادرة من متجر عزوة</div>
-                        </div>
-                        <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
-                    </div>
-                </div>
+        <div class="vip-card-sheet">
+            <span class="vip-card-badge">EZWA VIP MEMBER</span>
+            <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
+            <div class="vip-card-member-name">${target.name}</div>
+            <div class="vip-card-member-id">${target.id}</div>
+            <div class="vip-card-meta-grid">
+                <div><span>الخصم</span><strong>${target.discount}%</strong></div>
+                <div><span>الانضمام</span><strong>${target.joinDate}</strong></div>
+                <div><span>الحالة</span><strong>نشط</strong></div>
             </div>
+            <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
+            <div class="vip-card-footer">وصول مبكر للإصدارات وتوثيق NFC في السدو السفلي • صادرة من متجر عزوة</div>
         </div>
     `;
-    attachVipCardTilt();
 }
 
 function openVipCardModal() {
@@ -2342,31 +1694,35 @@ function shareVipCardWhatsapp() {
 }
 
 function speakAiVoice(plainText) {
-    const estMs = Math.max(1800, Math.min(7500, (plainText || '').length * 68));
-    setHostLipSyncActive(true, estMs);
-    if (isVoiceMuted || !('speechSynthesis' in window)) return;
+    setHostSpeakingPulse(true);
+    if (isVoiceMuted || !('speechSynthesis' in window)) {
+        setTimeout(() => setHostSpeakingPulse(false), 2200);
+        return;
+    }
     try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plainText);
         utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US'; utter.rate = 0.98; utter.pitch = 1.02;
         utter.onstart = () => {
             document.getElementById('voiceWaveBars').classList.add('speaking');
-            setHostLipSyncActive(true, 6500);
+            setHostSpeakingPulse(true);
         };
         utter.onend = () => {
             document.getElementById('voiceWaveBars').classList.remove('speaking');
-            setHostLipSyncActive(false, 0);
+            setHostSpeakingPulse(false);
         };
         utter.onerror = () => {
             document.getElementById('voiceWaveBars').classList.remove('speaking');
-            setHostLipSyncActive(false, 0);
+            setHostSpeakingPulse(false);
         };
         window.speechSynthesis.speak(utter);
-    } catch (e) {}
+    } catch (e) {
+        setHostSpeakingPulse(false);
+    }
 }
 
 function stopAiVoice() {
-    setHostLipSyncActive(false, 0);
+    setHostSpeakingPulse(false);
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {}
 }
 
@@ -2383,18 +1739,9 @@ function startVoiceRecognition() {
     stopAiVoice();
     const rec = new SpeechRec(); rec.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
     const btn = document.getElementById('micSpeakBtn'), lbl = document.getElementById('micBtnLabel');
-    const pill = document.getElementById('hostStatusPill');
-    rec.onstart = () => {
-        btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...';
-        if (pill) pill.innerText = 'أستمع إليك...';
-        document.getElementById('voiceWaveBars').classList.add('speaking');
-    };
+    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; document.getElementById('voiceWaveBars').classList.add('speaking'); setHostSpeakingPulse(true); };
     rec.onresult = (event) => handleSpokenQuery(event.results[0][0].transcript);
-    rec.onend = () => {
-        btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك';
-        if (pill) pill.innerText = 'متصل وجاهز';
-        document.getElementById('voiceWaveBars').classList.remove('speaking');
-    };
+    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; document.getElementById('voiceWaveBars').classList.remove('speaking'); setHostSpeakingPulse(false); };
     rec.start();
 }
 
@@ -2425,7 +1772,7 @@ function handleSpokenQuery(text) {
     advisorContext.turns.push({ role: 'user', text, productId: targetProd ? targetProd.id : null, size: chosenSize });
 
     if (q.includes('افتح') || q.includes('اعرض') || q.includes('وجهني') || q.includes('صفحة') || q.includes('المنتج')) {
-        const reply = `أوجّهك الآن إلى <strong>${targetProd.nameAr}</strong> لاستعراض القياسات والتفاصيل.`;
+        const reply = `أوجّهك الآن إلى <strong>${targetProd.nameAr}</strong> لاستعراض المقاسات والتفاصيل.`;
         advisorContext.turns.push({ role: 'bot', text: reply });
         appendAiChat(text, reply);
         speakAiVoice(`أوجّهك الآن إلى ${targetProd.nameAr}.`);
@@ -2481,56 +1828,6 @@ function renderVariantVisual(prod, varIdx, side = 'front') {
     const fallbackSvg = getHologramSvg(prod.cat, v).replace(/"/g, "'");
     if (imgSrc && imgSrc.trim() !== '') return `<img src="${imgSrc}" alt="${prod.nameAr}" onerror="this.outerHTML=\`${fallbackSvg}\`">`;
     return getHologramSvg(prod.cat, v);
-}
-
-/* مخطط القياسات الهندسي الاحترافي (CAD Tailoring Blueprint) بدون تداخل مع الوجه أو خروج عن الإطار */
-function renderSizeBlueprintDiagram(prod, varIdx, sizeCode) {
-    const dims = SIZE_MEASUREMENTS_CM[sizeCode] || SIZE_MEASUREMENTS_CM.L;
-    const baseImg = renderVariantVisual(prod, varIdx, 'front');
-    return `
-        ${baseImg}
-        <svg class="blueprint-svg-overlay" viewBox="0 0 280 280" fill="none">
-            <defs>
-                <marker id="cadArrowStart" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 7 1 L 1 4 L 7 7 z" fill="#38bdf8"/>
-                </marker>
-                <marker id="cadArrowEnd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-                    <path d="M 1 1 L 7 4 L 1 7 z" fill="#38bdf8"/>
-                </marker>
-                <marker id="goldArrowStart" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 7 1 L 1 4 L 7 7 z" fill="#f5d69c"/>
-                </marker>
-                <marker id="goldArrowEnd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-                    <path d="M 1 1 L 7 4 L 1 7 z" fill="#f5d69c"/>
-                </marker>
-            </defs>
-
-            <!-- زوايا إطار المسح الهندسي -->
-            <path d="M12 28V12H28M252 12H268V28M268 252V268H252M28 268H12V252" stroke="#7dd3fc" stroke-width="1.8"/>
-
-            <!-- خط امتداد وبُعد: من الرقبة إلى الكتف (أسفل الرقبة مباشرة وعلى الكتف) -->
-            <line x1="140" y1="88" x2="140" y2="70" stroke="rgba(245,214,156,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="94" y1="104" x2="94" y2="70" stroke="rgba(245,214,156,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="140" y1="73" x2="94" y2="73" stroke="#f5d69c" stroke-width="1.3" marker-start="url(#goldArrowStart)" marker-end="url(#goldArrowEnd)"/>
-
-            <!-- خط امتداد وبُعد: طول الكم -->
-            <line x1="94" y1="104" x2="64" y2="104" stroke="rgba(56,189,248,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="76" y1="154" x2="64" y2="154" stroke="rgba(56,189,248,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="67" y1="104" x2="67" y2="154" stroke="#38bdf8" stroke-width="1.3" marker-start="url(#cadArrowStart)" marker-end="url(#cadArrowEnd)"/>
-
-            <!-- خط بُعد: العرض / الصدر -->
-            <line x1="92" y1="142" x2="188" y2="142" stroke="#38bdf8" stroke-width="1.3" marker-start="url(#cadArrowStart)" marker-end="url(#cadArrowEnd)"/>
-
-            <!-- خط امتداد وبُعد: الارتفاع الكلي (من بداية التيشيرت حتى السدو السفلي) -->
-            <line x1="186" y1="88" x2="218" y2="88" stroke="rgba(212,175,55,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="186" y1="224" x2="218" y2="224" stroke="rgba(212,175,55,0.45)" stroke-width="0.9" stroke-dasharray="2 2"/>
-            <line x1="214" y1="88" x2="214" y2="224" stroke="#f5d69c" stroke-width="1.3" marker-start="url(#goldArrowStart)" marker-end="url(#goldArrowEnd)"/>
-        </svg>
-        <span class="bp-dim-badge" style="top:46px;left:50%;transform:translateX(-50%);">رقبة←كم: <strong>${formatDimValue(dims.neckToSleeve)}</strong></span>
-        <span class="bp-dim-badge" style="top:160px;left:10px;">كم: <strong>${formatDimValue(dims.sleeveLen)}</strong></span>
-        <span class="bp-dim-badge" style="top:148px;left:50%;transform:translateX(-50%);">العرض: <strong>${formatDimValue(dims.width)}</strong></span>
-        <span class="bp-dim-badge" style="bottom:14px;right:12px;">الارتفاع: <strong>${formatDimValue(dims.height)}</strong></span>
-    `;
 }
 
 function renderProducts() {
@@ -2596,8 +1893,6 @@ function selectCategory(cat, el) {
 function openReturnPolicyModal() { document.getElementById('returnPolicyModal').classList.add('active'); }
 function openAiAssistantModal() {
     document.getElementById('aiModal').classList.add('active');
-    const pill = document.getElementById('hostStatusPill');
-    if (pill) pill.innerText = advisorContext.turns.length ? 'أستحضر محادثتنا...' : 'مرحباً بك في عِزوة • كيف أساعدك؟';
     speakAiVoice(advisorContext.turns.length ? 'أهلاً بعودتك، نكمل حديثنا عن تشكيل عِزوة.' : 'حياك الله في عِزوة، كيف أساعدك؟');
 }
 function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
@@ -2611,7 +1906,7 @@ function calculateSmartSize() {
     let idx = w < 62 && h < 172 ? 0 : (w < 75 && h < 178 ? 1 : (w < 90 ? 2 : 3));
     const finalSize = order[idx];
     advisorContext.lastSize = finalSize;
-    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} وفتح المخطط ◈</button>`);
+    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} وفتح القطعة ◈</button>`);
     speakAiVoice(`مقاسك المثالي في عِزوة هو ${finalSize}.`);
     document.getElementById('sizeCalcBox').classList.remove('active');
 }
@@ -2645,98 +1940,6 @@ function setZoomTabActive(tabId) {
     });
 }
 
-function getProductHotspots(prod, varIdx) {
-    const v = (prod.variants || [])[varIdx] || (prod.variants || [])[0] || {};
-    const frontSrc = getVariantSideImage(v, 'front') || '197057.png';
-    const backSrc = getVariantSideImage(v, 'back') || frontSrc;
-    return [
-        {
-            id: 'print_front',
-            label: 'طباعة الشعار',
-            sub: 'دقة وثبات عالٍ',
-            title: 'تفصيل الطباعة الأمامية والشعار',
-            imgSrc: frontSrc,
-            origin: '50% 34%',
-            iconSvg: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>',
-            desc: 'طباعة عالية الدقة على قطن 100% بثبات لوني مدروس وملمس متوازن مع قَصّة البوكس فيت.'
-        },
-        {
-            id: 'back_graphic',
-            label: 'الطبعة الخلفية',
-            sub: 'تصميم المصمك',
-            title: 'تفصيل التصميم الخلفي',
-            imgSrc: backSrc,
-            origin: '50% 42%',
-            iconSvg: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><circle cx="12" cy="12" r="2"/>',
-            desc: 'التصميم الخلفي مطبوع بدقة عالية ليبرز تفاصيل الهوية من الخلف دون تأثير على راحة اللبس.'
-        },
-        {
-            id: 'cotton_fit',
-            label: 'خامة بوكس فيت',
-            sub: 'قطن 100% فاخر',
-            title: 'خامة القطن 100% وقَصّة بوكس فيت',
-            imgSrc: frontSrc,
-            origin: '32% 48%',
-            iconSvg: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14M12 5v14"/>',
-            desc: 'قماش قطني 100% بقَصّة بوكس فيت مريحة تمنح انسيابية وأناقة في الحركة اليومية.'
-        },
-        {
-            id: 'nfc_sadu',
-            label: 'NFC السدو السفلي',
-            sub: 'توثيق ملكية سحابي',
-            title: 'شريحة NFC المدمجة في السدو السفلي',
-            imgSrc: frontSrc,
-            origin: '50% 84%',
-            iconSvg: '<path d="M8.5 14.5a5 5 0 0 1 7 0"/><path d="M5.5 11.5a9 9 0 0 1 13 0"/><circle cx="12" cy="17" r="1.5"/>',
-            desc: 'شريحة NFC مدمجة في شريط السدو السفلي للتحقق من أصالة القطعة وتوثيق ملكيتها سحابياً.'
-        }
-    ];
-}
-
-function openHotspotDetailModal(hotspotId) {
-    const prod = PRODUCTS.find(p => p.id === activeZoomProdId) || PRODUCTS[0];
-    if (!prod) return;
-    const spots = getProductHotspots(prod, activeZoomVarIdx);
-    const spot = spots.find(s => s.id === hotspotId) || spots[0];
-    document.getElementById('hsDetailTitle').innerText = spot.title;
-    document.getElementById('hsDetailVisualWrap').innerHTML = `
-        <img src="${spot.imgSrc}" alt="${spot.title}" style="width:100%;height:100%;object-fit:cover;transform:scale(1.85);transform-origin:${spot.origin};transition:transform 0.3s ease;" onerror="this.src='ezwa-logo.png';">
-    `;
-    document.getElementById('hsDetailDesc').innerHTML = `<div><strong>${spot.label}:</strong> ${spot.desc}</div>`;
-    document.getElementById('hotspotDetailModal').classList.add('active');
-}
-
-function renderTechnicalSpecBoard(prod, varIdx) {
-    const spots = getProductHotspots(prod, varIdx);
-    const leftNodes = spots.slice(0, 2).map(sp => `
-        <div class="tech-node-card" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')">
-            <div class="tech-node-ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${sp.iconSvg}</svg></div>
-            <div class="tech-node-title">${sp.label}</div>
-            <div class="tech-node-sub">${sp.sub}</div>
-        </div>
-    `).join('');
-
-    const rightNodes = spots.slice(2, 4).map(sp => `
-        <div class="tech-node-card" onclick="event.stopPropagation();openHotspotDetailModal('${sp.id}')">
-            <div class="tech-node-ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${sp.iconSvg}</svg></div>
-            <div class="tech-node-title">${sp.label}</div>
-            <div class="tech-node-sub">${sp.sub}</div>
-        </div>
-    `).join('');
-
-    return `
-        <div class="tech-spec-stage" onclick="event.stopPropagation()">
-            <div class="tech-spec-banner">EZWA OS • SPEC ANALYSIS</div>
-            <div class="tech-spec-col">${leftNodes}</div>
-            <div class="tech-center-pedestal">
-                ${renderVariantVisual(prod, varIdx, 'front')}
-                <div class="tech-pedestal-disc">EZWA</div>
-            </div>
-            <div class="tech-spec-col">${rightNodes}</div>
-        </div>
-    `;
-}
-
 function renderZoomContent() {
     const prod = PRODUCTS.find(p => p.id === activeZoomProdId) || PRODUCTS[0];
     if (!prod) return;
@@ -2752,8 +1955,12 @@ function renderZoomContent() {
 
     if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 اضغط على أي أيقونة تفصيل لفتح صورة أوضح';
-        wrap.innerHTML = renderTechnicalSpecBoard(prod, activeZoomVarIdx);
+        hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
+        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+            ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
+            <span class="fabric-hotspot-tag" style="top:24%;bottom:auto;left:50%;transform:translateX(-50%);">◈ طباعة الشعار والهوية</span>
+            <span class="fabric-hotspot-tag" style="bottom:16%;left:50%;transform:translateX(-50%);">◈ شريحة NFC في السدو السفلي</span>
+        </div>`;
         return;
     }
 
@@ -2867,13 +2074,11 @@ function updateProductModalContent() {
     const prod = activeModalProduct;
     if (!prod) return;
     const activeVar = (prod.variants || [])[activeModalVarIdx] || (prod.variants || [])[0] || { colorAr: '' };
-    const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
     document.getElementById('pmTitle').innerText = currentLang === 'ar' ? prod.nameAr : (prod.nameEn || prod.nameAr);
-    document.getElementById('pmVisual').innerHTML = renderSizeBlueprintDiagram(prod, activeModalVarIdx, activeModalSize);
+    document.getElementById('pmVisual').innerHTML = renderVariantVisual(prod, activeModalVarIdx, 'front');
     document.getElementById('pmQtyVal').innerText = activeModalQty;
     document.getElementById('pmSizesRow').innerHTML = (prod.sizes || ["S","M","L","XL"]).map(sz => `<button type="button" class="size-pill-btn ${sz === activeModalSize ? 'active' : ''}" onclick="selectModalSize('${sz}')">${sz}</button>`).join('');
-    const d = SIZE_MEASUREMENTS_CM[activeModalSize] || SIZE_MEASUREMENTS_CM.L;
-    document.getElementById('pmSpecs').innerHTML = `<div>${prod.descAr}</div><div style="margin-top:6px;color:#f5d69c;font-weight:800;">◈ اللون: ${activeVar.colorAr} | المقاس: ${activeModalSize} | العرض: ${formatDimValue(d.width)} × الارتفاع: ${formatDimValue(d.height)}</div>`;
+    document.getElementById('pmSpecs').innerHTML = `<div>${prod.descAr}</div><div style="margin-top:6px;color:#f5d69c;font-weight:800;">◈ اللون المختار: ${activeVar.colorAr} | المقاس المختار: ${activeModalSize}</div>`;
 }
 
 function changeModalQty(d) { activeModalQty = Math.max(1, activeModalQty + d); document.getElementById('pmQtyVal').innerText = activeModalQty; }
@@ -3041,7 +2246,6 @@ function verifyAdminPin(e) {
     } else document.getElementById('pinErr').style.display = 'block';
 }
 
-/* دوال إدارة المتجر (الطلبات + بطاقات VIP) */
 function switchStoreMgmtTab(tab) {
     document.getElementById('smOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
     document.getElementById('smVipSection').style.display = tab === 'vip' ? 'block' : 'none';
@@ -3106,7 +2310,6 @@ async function deleteVipMember(idx) {
     renderVipMembersList();
 }
 
-/* دوال لوحة التحكم (القطع والوصول المبكر والإعدادات) */
 function switchControlPanelTab(tab) {
     document.getElementById('cpAddSection').style.display = tab === 'add' ? 'block' : 'none';
     document.getElementById('cpManageSection').style.display = tab === 'manage' ? 'block' : 'none';
