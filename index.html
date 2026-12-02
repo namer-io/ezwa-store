@@ -671,151 +671,6 @@ body{
     .invoice-holo-sheet * { color: #000 !important; }
     .no-print { display: none !important; }
 }
-    .ezwa-callout-item {
-    position: absolute;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    z-index: 20;
-    pointer-events: none;
-}
-.ezwa-callout-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #f5d061;
-    box-shadow: 0 0 10px rgba(245, 208, 97, 0.95);
-    flex-shrink: 0;
-}
-.ezwa-callout-line {
-    width: 34px;
-    height: 2px;
-    background: linear-gradient(90deg, #f5d061, rgba(245, 208, 97, 0.45));
-    position: relative;
-    flex-shrink: 0;
-}
-.ezwa-callout-line::after {
-    content: "▸";
-    position: absolute;
-    right: -7px;
-    top: 50%;
-    transform: translateY(-54%);
-    color: #f5d061;
-    font-size: 12px;
-    line-height: 1;
-}
-.ezwa-callout-box {
-    position: static !important;
-    transform: none !important;
-    margin-right: 6px;
-    white-space: nowrap;
-}
-    .ezwa-callout-item {
-    position: absolute;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    z-index: 25;
-}
-.ezwa-callout-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid #fff3c4;
-    background: #f5d061;
-    box-shadow: 0 0 0 4px rgba(245, 208, 97, 0.25), 0 0 14px rgba(245, 208, 97, 0.95);
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-}
-.ezwa-callout-line {
-    width: 42px;
-    height: 2px;
-    background: linear-gradient(90deg, #f5d061, rgba(245, 208, 97, 0.55));
-    position: relative;
-    flex-shrink: 0;
-    pointer-events: none;
-}
-.ezwa-callout-line::after {
-    content: "▸";
-    position: absolute;
-    right: -7px;
-    top: 50%;
-    transform: translateY(-54%);
-    color: #f5d061;
-    font-size: 13px;
-    line-height: 1;
-}
-.ezwa-callout-box {
-    position: static !important;
-    transform: none !important;
-    margin-right: 6px;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-/* شاشة معاينة تفاصيل العنصر عند النقر */
-.ezwa-detail-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 7, 15, 0.82);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    padding: 16px;
-}
-.ezwa-detail-card {
-    width: min(94vw, 440px);
-    background: #0d1322;
-    border: 1px solid rgba(245, 208, 97, 0.55);
-    border-radius: 18px;
-    padding: 16px;
-    color: #fff;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    text-align: right;
-}
-.ezwa-detail-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    color: #f5d061;
-    font-size: 16px;
-}
-.ezwa-detail-close {
-    background: rgba(255, 255, 255, 0.08);
-    border: none;
-    color: #fff;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    font-size: 20px;
-    cursor: pointer;
-    line-height: 1;
-}
-.ezwa-detail-img-wrap {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #070b14;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 12px;
-}
-.ezwa-detail-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-.ezwa-detail-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.65;
-    color: #e2e8f0;
-}
 </style>
 </head>
 <body>
@@ -1009,46 +864,6 @@ body{
 
     <div class="zoom-stage-area" id="zoomStageArea" onclick="handleZoomStageClick()">
         <div class="zoom-media-wrap" id="zoomMediaWrap"></div>
-
-        <!-- نقاط التفاصيل التفاعلية مع خط وسهم للخارج -->
-        <div class="ezwa-hotspots-layer" id="ezwaHotspotsLayer" onclick="event.stopPropagation()">
-            <!-- نقطة الشعار والطباعة -->
-            <div class="ezwa-callout-item to-right" style="top: 34%; left: 52%;">
-                <button type="button" class="ezwa-callout-dot" title="معاينة الشعار والطباعة" onclick="openDetailInspector('print')"></button>
-                <span class="ezwa-callout-line"></span>
-                <button type="button" class="fabric-hotspot-tag ezwa-callout-box" onclick="openDetailInspector('print')">◈ الشعار والطباعة ↗</button>
-            </div>
-
-            <!-- نقطة السدو السفلي وشريحة NFC -->
-            <div class="ezwa-callout-item to-right" style="top: 72%; left: 53%;">
-                <button type="button" class="ezwa-callout-dot" title="معاينة السدو السفلي و NFC" onclick="openDetailInspector('sadu')"></button>
-                <span class="ezwa-callout-line"></span>
-                <button type="button" class="fabric-hotspot-tag ezwa-callout-box" onclick="openDetailInspector('sadu')">◈ السدو السفلي • NFC ↗</button>
-            </div>
-        </div>
-
-        <!-- شاشة معاينة تفاصيل العنصر عند النقر -->
-        <div class="ezwa-detail-modal" id="ezwaDetailModal" style="display: none;" onclick="closeDetailInspector()">
-            <div class="ezwa-detail-card" onclick="event.stopPropagation()">
-                <div class="ezwa-detail-head">
-                    <strong id="ezwaDetailTitle">تفاصيل القطعة</strong>
-                    <button type="button" class="ezwa-detail-close" onclick="closeDetailInspector()">×</button>
-                </div>
-                <div class="ezwa-detail-img-wrap">
-                    <img id="ezwaDetailImg" src="" alt="تفصيل القطعة">
-                </div>
-                <p id="ezwaDetailDesc"></p>
-            </div>
-        </div>
-        <!-- بطاقة عرض تفاصيل النقطة المختارة -->
-        <div class="ezwa-hotspot-card" id="ezwaHotspotCard" onclick="event.stopPropagation()" style="display:none;">
-            <div class="ezwa-hotspot-card-head">
-                <strong id="ezwaHotspotTitle">تفصيل القطعة</strong>
-                <button type="button" class="ezwa-hotspot-close" onclick="closeEzwaHotspotCard()">×</button>
-            </div>
-            <p id="ezwaHotspotDesc"></p>
-        </div>
-
         <div class="fabric-hotspot-tag" id="zoomHotspotTag">◈ قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %</div>
     </div>
 
@@ -1067,11 +882,6 @@ body{
         </button>
     </div>
 </div>
-            <span>اختر المقاس واطلب هذه القطعة</span>
-        </button>
-    </div>
-</div>
-
 <!-- نافذة سياسة الاسترجاع -->
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
@@ -1230,7 +1040,6 @@ body{
         </form>
     </div>
 </div>
-
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
 <script>
 const STORE_CONFIG = {
@@ -1389,7 +1198,8 @@ let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
 let holoVoiceFinished = false;
 
-const EZWA_WELCOME_VOICE_FILE = "https://res.cloudinary.com/wdaldoah/video/upload/v1796238530/ezwa_gate_welcome.mp3";const HOLO_WELCOME_PHRASE = "حيّاك الله في عِزوة… حيث يلتقي وقار الهوية بقوّة التفاصيل. أزياء رجالية بقَصّة بوكس فيت، طباعة متقنة، وشريحة NFC في السدو السفلي توثّق أصالة قطعتك… تفضّل، واختر ما يليق بمكانتك.";
+const EZWA_WELCOME_VOICE_FILE = "https://res.cloudinary.com/wdaldoah/video/upload/v1796238530/ezwa_gate_welcome.mp3";
+const HOLO_WELCOME_PHRASE = "حيّاك الله في عِزوة… حيث يلتقي وقار الهوية بقوّة التفاصيل. أزياء رجالية بقَصّة بوكس فيت، طباعة متقنة، وشريحة NFC في السدو السفلي توثّق أصالة قطعتك… تفضّل، واختر ما يليق بمكانتك.";
 
 let ezwaWelcomeAudio = null;
 
@@ -1423,7 +1233,7 @@ function speakHoloWelcome(forceReplay = false) {
             if (ezwaWelcomeAudio && !ezwaWelcomeAudio.paused && !forceReplay) {
                 return;
             }
-         stopHoloWelcomeVoice();
+            stopHoloWelcomeVoice();
             holoVoiceStarted = true;
 
             const audio = new Audio();
@@ -1510,7 +1320,7 @@ function applyCustomHoloAvatar(e) {
         if (imgEl && !file.type.startsWith('video/')) imgEl.src = url;
     }
 
-attachHoloScannerAndParticles(welcomeWrap);
+    attachHoloScannerAndParticles(welcomeWrap);
     attachHoloScannerAndParticles(hostWrap);
     speakHoloWelcome(true);
     showToast('تم تفعيل الشخصية الهولوجرامية في الشاشة الرئيسية والمستشار ◈');
@@ -2336,37 +2146,11 @@ function renderZoomContent() {
 
     if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
-        wrap.innerHTML = `<div class="ezwa-callout-stage" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
+        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
             ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
-
-            <!-- نقطة الشعار والطباعة + خط وسهم للخارج -->
-            <div class="ezwa-callout-item to-right" style="top:34%;left:52%;">
-                <button type="button" class="ezwa-callout-dot" title="معاينة الشعار والطباعة" onclick="event.stopPropagation();openDetailInspector('print')"></button>
-                <span class="ezwa-callout-line"></span>
-                <button type="button" class="fabric-hotspot-tag ezwa-callout-box" onclick="event.stopPropagation();openDetailInspector('print')">◈ الشعار والطباعة ↗</button>
-            </div>
-
-            <!-- نقطة السدو السفلي وشريحة NFC + خط وسهم للخارج -->
-            <div class="ezwa-callout-item to-right" style="top:72%;left:53%;">
-                <button type="button" class="ezwa-callout-dot" title="معاينة السدو السفلي و NFC" onclick="event.stopPropagation();openDetailInspector('sadu')"></button>
-                <span class="ezwa-callout-line"></span>
-                <button type="button" class="fabric-hotspot-tag ezwa-callout-box" onclick="event.stopPropagation();openDetailInspector('sadu')">◈ السدو السفلي • NFC ↗</button>
-            </div>
-        </div>
-
-        <!-- شاشة عرض تفاصيل العنصر (الشعار / الطباعة / السدو السفلي) -->
-        <div class="ezwa-detail-modal" id="ezwaDetailModal" style="display:none;" onclick="closeDetailInspector()">
-            <div class="ezwa-detail-card" onclick="event.stopPropagation()">
-                <div class="ezwa-detail-head">
-                    <strong id="ezwaDetailTitle">تفاصيل القطعة</strong>
-                    <button type="button" class="ezwa-detail-close" onclick="closeDetailInspector()">×</button>
-                </div>
-                <div class="ezwa-detail-img-wrap">
-                    <img id="ezwaDetailImg" src="" alt="تفصيل القطعة">
-                </div>
-                <p id="ezwaDetailDesc"></p>
-            </div>
+            <span class="fabric-hotspot-tag" style="top:24%;bottom:auto;left:50%;transform:translateX(-50%);">◈ طباعة الشعار والهوية</span>
+            <span class="fabric-hotspot-tag" style="bottom:16%;left:50%;transform:translateX(-50%);">◈ شريحة NFC في السدو السفلي</span>
         </div>`;
         return;
     }
@@ -2449,43 +2233,6 @@ function closeZoomLightbox() {
     if (vid) vid.pause();
     document.getElementById('zoomLightbox').classList.remove('active');
     document.getElementById('zoomStageArea').classList.remove('zoomed-in');
-}
-
-const EZWA_HOTSPOT_DETAILS = {
-    boxfit: {
-        title: "1. قصّة البوكس فيت (Box Fit)",
-        desc: "قصّة عصرية مريحة ومحددة الحضور تمنح حركة مرنة ومظهراً متوازناً يليق بأزياء عِزوة الرجالية."
-    },
-    print: {
-        title: "2. طباعة عالية الثبات",
-        desc: "شعار وتصاميم عِزوة منفّذة بطباعة دقيقة وثابتة على القماش دون تطريز."
-    },
-    nfc: {
-        title: "3. شريحة NFC في السدو السفلي",
-        desc: "شريحة ذكية مدمجة أسفل في السدو السفلي لتوثيق القطعة والوصول السريع لتجربتها الرقمية."
-    }
-};
-
-function selectEzwaHotspot(key) {
-    const info = EZWA_HOTSPOT_DETAILS[key];
-    const card = document.getElementById('ezwaHotspotCard');
-    const titleEl = document.getElementById('ezwaHotspotTitle');
-    const descEl = document.getElementById('ezwaHotspotDesc');
-    if (!info || !card || !titleEl || !descEl) return;
-
-    titleEl.textContent = info.title;
-    descEl.textContent = info.desc;
-    card.style.display = 'block';
-
-    document.querySelectorAll('.ezwa-hotspot-dot').forEach(dot => {
-        dot.classList.toggle('active', dot.dataset.point === key);
-    });
-}
-
-function closeEzwaHotspotCard() {
-    const card = document.getElementById('ezwaHotspotCard');
-    if (card) card.style.display = 'none';
-    document.querySelectorAll('.ezwa-hotspot-dot').forEach(dot => dot.classList.remove('active'));
 }
 
 function openOrderFromZoom() {
