@@ -941,6 +941,10 @@ body{
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
 <script>
 const STORE_CONFIG = {
+    storeId: "ezwa_main",
+    firebaseDbUrl: "", // مثال: "https://ezwa-store-default-rtdb.firebaseio.com"
+    cloudinaryCloudName: "", // مثال: "wdaldoah"
+    cloudinaryUploadPreset: "", // مثال: "ezwa_unsigned_preset"
     formspreeEndpoint: "https://formspree.io/f/xaqaazbz",
     whatsappNumber: "966502777884",
     adminPin: "7884",
@@ -953,6 +957,138 @@ const STORE_CONFIG = {
     bankDoc: "FL-749408046",
     bankIban: "SA6280000448608016270480"
 };
+
+function getCloudBaseUrl() {
+    const base = (STORE_CONFIG.firebaseDbUrl || '').trim().replace(/\/+$/, '');
+    const sid = (STORE_CONFIG.storeId || 'default_store').trim();
+    return base ? `${base}/stores/${encodeURIComponent(sid)}` : '';
+}
+
+async function cloudFetchGet(node) {
+    const base = getCloudBaseUrl();
+    if (!base) return null;
+    try {
+        const res = await fetch(`${base}/${node}.json`);
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (e) {
+        return null;
+    }
+}
+
+async function cloudFetchPut(node, data) {
+    const base = getCloudBaseUrl();
+    if (!base) return false;
+    try {
+        const res = await fetch(`${base}/${node}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        return res.ok;
+    } catch (e) {
+        return false;
+    }
+}
+
+async function uploadImageFileToCloud(file) {
+    if (!file) return '';
+    const cloudName = (STORE_CONFIG.cloudinaryCloudName || '').trim();
+    const preset = (STORE_CONFIG.cloudinaryUploadPreset || '').trim();
+
+    if (cloudName && preset) {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('upload_preset', preset);
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
+            method: 'POST',
+            body: fd
+        });
+        const data = await res.json();
+        if (data && data.secure_url) return data.secure_url;
+    }
+
+    return await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+    });
+}
+
+function attachDeviceImageUploaders() {
+    const addForm = document.querySelector('#cpAddSection form');
+    if (!addForm || document.getElementById('npFrontFileBtn')) return;
+
+    const frontInp = document.getElementById('npImg');
+    const backInp = document.getElementById('npBackImg');
+
+    if (frontInp) {
+        const fInput = document.createElement('input');
+        fInput.type = 'file';
+        fInput.accept = 'image/*';
+        fInput.id = 'npFrontFileInput';
+        fInput.style.display = 'none';
+
+        const fBtn = document.createElement('button');
+        fBtn.type = 'button';
+        fBtn.id = 'npFrontFileBtn';
+        fBtn.className = 'screen-pill-btn';
+        fBtn.style.marginTop = '5px';
+        fBtn.innerHTML = '<span>📁</span><span>رفع صورة الأمام من الجهاز</span>';
+
+        fBtn.onclick = () => fInput.click();
+        fInput.onchange = async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            fBtn.disabled = true;
+            fBtn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
+            const url = await uploadImageFileToCloud(file);
+            if (url) {
+                frontInp.value = url;
+                showToast('تم تجهيز صورة الأمام بنجاح ◈');
+            }
+            fBtn.disabled = false;
+            fBtn.innerHTML = '<span>📁</span><span>رفع صورة الأمام من الجهاز</span>';
+        };
+
+        frontInp.parentElement.appendChild(fInput);
+        frontInp.parentElement.appendChild(fBtn);
+    }
+
+    if (backInp) {
+        const bInput = document.createElement('input');
+        bInput.type = 'file';
+        bInput.accept = 'image/*';
+        bInput.id = 'npBackFileInput';
+        bInput.style.display = 'none';
+
+        const bBtn = document.createElement('button');
+        bBtn.type = 'button';
+        bBtn.id = 'npBackFileBtn';
+        bBtn.className = 'screen-pill-btn';
+        bBtn.style.marginTop = '5px';
+        bBtn.innerHTML = '<span>📁</span><span>رفع صورة الخلف من الجهاز</span>';
+
+        bBtn.onclick = () => bInput.click();
+        bInput.onchange = async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            bBtn.disabled = true;
+            bBtn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
+            const url = await uploadImageFileToCloud(file);
+            if (url) {
+                backInp.value = url;
+                showToast('تم تجهيز صورة الخلف بنجاح ◈');
+            }
+            bBtn.disabled = false;
+            bBtn.innerHTML = '<span>📁</span><span>رفع صورة الخلف من الجهاز</span>';
+        };
+
+        backInp.parentElement.appendChild(bInput);
+        backInp.parentElement.appendChild(bBtn);
+    }
+}
 
 let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
@@ -1341,6 +1477,39 @@ try { const rawActiveVip = sessionStorage.getItem('ezwa_active_vip_v1'); if (raw
 
 let savedOrders = [];
 try { const rawOrders = localStorage.getItem('ezwa_store_orders_v1'); if (rawOrders) savedOrders = JSON.parse(rawOrders); } catch(e) {}
+
+async function persistProductsState() {
+    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+    await cloudFetchPut('products', PRODUCTS);
+}
+
+async function persistVipMembersState() {
+    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+    await cloudFetchPut('vipMembers', vipMembers);
+}
+
+async function syncCloudStoreData() {
+    const cloudProds = await cloudFetchGet('products');
+    if (Array.isArray(cloudProds) && cloudProds.length) {
+        PRODUCTS = cloudProds;
+        try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+        renderProducts();
+    }
+    const cloudVip = await cloudFetchGet('vipMembers');
+    if (Array.isArray(cloudVip) && cloudVip.length) {
+        vipMembers = cloudVip;
+        try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const vipParam = params.get('vip');
+            if (vipParam) {
+                const found = vipMembers.find(m => m.id.toUpperCase() === vipParam.toUpperCase());
+                if (found) activeVipMember = found;
+            }
+        } catch(e) {}
+        syncVipSessionUI();
+    }
+}
 
 let selectedCardVariantIdx = {}, currentLang = 'ar', currentCat = 'all', cart = [];
 let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', activeModalQty = 1;
@@ -1908,6 +2077,7 @@ function verifyAdminPin(e) {
     if (document.getElementById('adminPinInput').value.trim() === STORE_CONFIG.adminPin) {
         closeModal('pinModal');
         if (pendingPinTarget === 'control_panel') {
+            attachDeviceImageUploaders();
             renderAdminProductsList();
             loadSettingsForm();
             switchControlPanelTab('add');
@@ -1921,7 +2091,6 @@ function verifyAdminPin(e) {
     } else document.getElementById('pinErr').style.display = 'block';
 }
 
-/* دوال إدارة المتجر (الطلبات والفواتير وبوليصة الشحن + بطاقات VIP) */
 function switchStoreMgmtTab(tab) {
     document.getElementById('smOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
     document.getElementById('smVipSection').style.display = tab === 'vip' ? 'block' : 'none';
@@ -1936,7 +2105,7 @@ function renderAdminOrdersList() {
 
 function viewSavedOrderInvoice(idx) { const ord = savedOrders[idx]; if (ord) { closeModal('storeMgmtModal'); showGeneratedInvoice(ord); } }
 
-function createVipMemberCard(e) {
+async function createVipMemberCard(e) {
     e.preventDefault();
     const name = document.getElementById('vipMemberNameInput').value.trim();
     const customId = document.getElementById('vipMemberIdInput').value.trim().toUpperCase();
@@ -1946,7 +2115,7 @@ function createVipMemberCard(e) {
     const id = customId || `EZWA-VIP-${Math.floor(100 + Math.random() * 899)}`;
     const newMember = { id, name, joinDate, discount };
     vipMembers.unshift(newMember);
-    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+    await persistVipMembersState();
     e.target.reset();
     document.getElementById('vipDiscountInput').value = '15';
     document.getElementById('vipJoinDateInput').value = '2026/12/01';
@@ -1980,13 +2149,12 @@ function previewMemberFromStoreMgmt(idx) {
     openVipCardModal();
 }
 
-function deleteVipMember(idx) {
+async function deleteVipMember(idx) {
     vipMembers.splice(idx, 1);
-    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
+    await persistVipMembersState();
     renderVipMembersList();
 }
 
-/* دوال لوحة التحكم (القطع والوصول المبكر والإعدادات) */
 function switchControlPanelTab(tab) {
     document.getElementById('cpAddSection').style.display = tab === 'add' ? 'block' : 'none';
     document.getElementById('cpManageSection').style.display = tab === 'manage' ? 'block' : 'none';
@@ -2016,7 +2184,7 @@ function renderAdminProductsList() {
     }).join('');
 }
 
-function addNewProduct(e) {
+async function addNewProduct(e) {
     e.preventDefault();
     const imgVal = document.getElementById('npImg').value.trim();
     const backImgVal = document.getElementById('npBackImg').value.trim() || imgVal;
@@ -2034,20 +2202,20 @@ function addNewProduct(e) {
         descEn: "Box Fit • NFC • 100% Cotton",
         variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'برغندي', colorEn: 'Burgundy', swatch: '#D4AF37', bodyHex: '#151518', frontImage: imgVal, backImage: backImgVal, image: imgVal }]
     });
-    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+    await persistProductsState();
     renderProducts(); renderAdminProductsList(); e.target.reset(); showToast('تمت إضافة القطعة ◈');
 }
 
-function deleteProduct(idx) {
+async function deleteProduct(idx) {
     PRODUCTS.splice(idx, 1);
-    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+    await persistProductsState();
     renderProducts(); renderAdminProductsList();
 }
 
-function updateProductEarlyMode(idx, mode) {
+async function updateProductEarlyMode(idx, mode) {
     if (!PRODUCTS[idx]) return;
     PRODUCTS[idx].earlyAccessMode = mode;
-    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
+    await persistProductsState();
     renderProducts();
     showToast('تم تحديث حالة وصول القطعة ◈');
 }
@@ -2142,6 +2310,7 @@ window.onload = function() {
     syncVipSessionUI();
     renderProducts();
     updateCartUI();
+    syncCloudStoreData();
 };
 </script>
 </body>
