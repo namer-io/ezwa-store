@@ -1234,15 +1234,10 @@ function speakHoloWelcome(forceReplay = false) {
             if (ezwaWelcomeAudio && !ezwaWelcomeAudio.paused && !forceReplay) {
                 return;
             }
-            stopHoloWelcomeVoice();
+         stopHoloWelcomeVoice();
             holoVoiceStarted = true;
 
             const audio = new Audio();
-            audio.preload = 'auto';
-            audio.src = clipUrl;
-            ezwaWelcomeAudio = audio;
-
-          const audio = new Audio();
             audio.preload = 'auto';
             audio.src = clipUrl;
             audio.playbackRate = 1.25;
