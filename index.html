@@ -1219,68 +1219,95 @@ function stopHoloWelcomeVoice() {
 }
 
 function speakHoloWelcome(forceReplay = false) {
-    if (isVoiceMuted) return;
+    if (typeof isVoiceMuted !== 'undefined' && isVoiceMuted) return;
     if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
 
-    holoVoiceStarted = true;
-
-    const fallbackSpeech = () => {
-        if (!('speechSynthesis' in window)) {
-            holoVoiceFinished = true;
-            return;
-        }
-        try {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
-            utter.lang = 'ar-SA';
-            utter.rate = 1.1;
-            utter.pitch = 1.02;
-            utter.onend = () => { holoVoiceFinished = true; };
-            utter.onerror = () => { holoVoiceFinished = true; };
-            window.speechSynthesis.speak(utter);
-        } catch (e) {
-            holoVoiceFinished = true;
-        }
-    };
-
     const clipUrl = (EZWA_WELCOME_VOICE_FILE || '').trim();
+
+    if (forceReplay) {
+        stopHoloWelcomeVoice();
+        holoVoiceStarted = false;
+        holoVoiceFinished = false;
+    }
+
     if (clipUrl) {
         try {
+            if (ezwaWelcomeAudio && !ezwaWelcomeAudio.paused && !forceReplay) {
+                return;
+            }
             stopHoloWelcomeVoice();
-            const audio = new Audio(clipUrl);
+            holoVoiceStarted = true;
+
+            const audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = clipUrl;
             ezwaWelcomeAudio = audio;
+
             audio.onended = () => {
                 holoVoiceFinished = true;
                 ezwaWelcomeAudio = null;
             };
+
             audio.onerror = () => {
                 ezwaWelcomeAudio = null;
-                fallbackSpeech();
+                holoVoiceStarted = false;
             };
-            audio.play().catch(() => {
-                ezwaWelcomeAudio = null;
-                fallbackSpeech();
-            });
+
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    holoVoiceStarted = false;
+                    ezwaWelcomeAudio = null;
+                });
+            }
             return;
-        } catch (e) {}
+        } catch (e) {
+            holoVoiceStarted = false;
+        }
     }
 
-    fallbackSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    try {
+        holoVoiceStarted = true;
+        const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
+        utter.lang = 'ar-SA';
+        utter.rate = 1.05;
+        utter.pitch = 1.02;
+        utter.onend = () => {
+            holoVoiceFinished = true;
+        };
+        utter.onerror = () => {
+            holoVoiceStarted = false;
+        };
+        window.speechSynthesis.speak(utter);
+    } catch (e) {
+        holoVoiceStarted = false;
+    }
 }
 
 function dismissHoloWelcome() {
-    if (holoWelcomeTimer) {
+    if (typeof holoWelcomeTimer !== 'undefined' && holoWelcomeTimer) {
         clearTimeout(holoWelcomeTimer);
         holoWelcomeTimer = null;
     }
-    stopHoloWelcomeVoice();
     const el = document.getElementById('holoWelcomeOverlay');
-    if (el) el.classList.add('hidden');
+    if (el) {
+        el.classList.add('hidden');
+        el.style.display = 'none';
+    }
 }
+
+window.addEventListener('pointerdown', () => {
+    if (!holoVoiceStarted && !holoVoiceFinished) {
+        speakHoloWelcome(false);
+    }
+}, { passive: true });
+
 function applyCustomHoloAvatar(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
+    if (typeof holoWelcomeTimer !== 'undefined' && holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
     const url = URL.createObjectURL(file);
     const mediaHtml = file.type.startsWith('video/')
         ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;"></video>`
@@ -1298,7 +1325,7 @@ function applyCustomHoloAvatar(e) {
     attachHoloScannerAndParticles(hostWrap);
     speakHoloWelcome(true);
     showToast('تم تفعيل الشخصية الهولوجرامية في الشاشة الرئيسية والمستشار ◈');
-}
+}}
 
 function tiltEzwaPhotoStage(e, id) {
     const el = document.getElementById(id);
