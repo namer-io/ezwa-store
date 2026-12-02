@@ -1321,11 +1321,11 @@ function applyCustomHoloAvatar(e) {
         if (imgEl && !file.type.startsWith('video/')) imgEl.src = url;
     }
 
-    attachHoloScannerAndParticles(welcomeWrap);
+attachHoloScannerAndParticles(welcomeWrap);
     attachHoloScannerAndParticles(hostWrap);
     speakHoloWelcome(true);
     showToast('تم تفعيل الشخصية الهولوجرامية في الشاشة الرئيسية والمستشار ◈');
-}}
+}
 
 function tiltEzwaPhotoStage(e, id) {
     const el = document.getElementById(id);
