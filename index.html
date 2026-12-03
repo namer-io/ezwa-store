@@ -1206,10 +1206,41 @@ let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
 let holoVoiceFinished = false;
 
-const EZWA_WELCOME_VOICE_FILE = "https://res.cloudinary.com/wdaldoah/video/upload/v1796238530/ezwa_gate_welcome.mp3";
+const EZWA_WELCOME_VOICE_FILE = "";
 const HOLO_WELCOME_PHRASE = "حيّاك الله في عِزوة… حيث يلتقي وقار الهوية بقوّة التفاصيل. أزياء رجالية بقَصّة بوكس فيت، طباعة متقنة، وشريحة NFC في السدو السفلي توثّق أصالة قطعتك… تفضّل، واختر ما يليق بمكانتك.";
 
 let ezwaWelcomeAudio = null;
+
+function playHoloCuteRobotBlip(steps = 3) {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [620, 880, 1040, 760];
+
+        for (let i = 0; i < steps; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const startAt = now + i * 0.11;
+            const freq = notes[i % notes.length];
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startAt);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.18, startAt + 0.085);
+
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.linearRampToValueAtTime(0.06, startAt + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.095);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startAt);
+            osc.stop(startAt + 0.1);
+        }
+    } catch (e) {}
+}
 
 function stopHoloWelcomeVoice() {
     if (ezwaWelcomeAudio) {
@@ -1228,72 +1259,49 @@ function speakHoloWelcome(forceReplay = false) {
     if (typeof isVoiceMuted !== 'undefined' && isVoiceMuted) return;
     if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
 
-    const clipUrl = (EZWA_WELCOME_VOICE_FILE || '').trim();
-
-  if (forceReplay) {
+    if (forceReplay) {
         stopHoloWelcomeVoice();
         holoVoiceStarted = false;
         holoVoiceFinished = false;
     }
 
-    if (clipUrl) {
-        try {
-            if (ezwaWelcomeAudio && !ezwaWelcomeAudio.paused && !forceReplay) {
-                return;
-            }
-            stopHoloWelcomeVoice();
-            holoVoiceStarted = true;
+    holoVoiceStarted = true;
+    playHoloCuteRobotBlip(3);
 
-            const audio = new Audio();
-            audio.preload = 'auto';
-            audio.src = clipUrl;
-            audio.playbackRate = 1.0;
-            ezwaWelcomeAudio = audio;
-            audio.onended = () => {
-                holoVoiceFinished = true;
-                ezwaWelcomeAudio = null;
-                setTimeout(dismissHoloWelcome, 600);
-            };
-
-            audio.onerror = () => {
-                ezwaWelcomeAudio = null;
-                holoVoiceStarted = false;
-            };
-
-            const playPromise = audio.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => {
-                    holoVoiceStarted = false;
-                    ezwaWelcomeAudio = null;
-                });
-            }
-            return;
-        } catch (e) {
-            holoVoiceStarted = false;
-        }
+    if (!('speechSynthesis' in window)) {
+        setTimeout(() => {
+            holoVoiceFinished = true;
+            if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
+        }, 2500);
+        return;
     }
 
-    if (!('speechSynthesis' in window)) return;
-
     try {
-        holoVoiceStarted = true;
+        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
         utter.lang = 'ar-SA';
-        utter.rate = 1.05;
-        utter.pitch = 1.02;
+        utter.rate = 1.12;
+        utter.pitch = 1.65;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+        if (arVoice) utter.voice = arVoice;
+
         utter.onend = () => {
             holoVoiceFinished = true;
+            setTimeout(() => {
+                if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
+            }, 600);
         };
         utter.onerror = () => {
             holoVoiceStarted = false;
         };
+
         window.speechSynthesis.speak(utter);
     } catch (e) {
         holoVoiceStarted = false;
     }
-}
-
-function dismissHoloWelcome() {
+}function dismissHoloWelcome() {
     if (typeof holoWelcomeTimer !== 'undefined' && holoWelcomeTimer) {
         clearTimeout(holoWelcomeTimer);
         holoWelcomeTimer = null;
