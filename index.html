@@ -571,17 +571,23 @@ body{
 .zoom-stage-area.zoomed-in{cursor:zoom-out;}
 .zoom-media-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1);filter:drop-shadow(0 20px 35px rgba(0,0,0,0.9)) drop-shadow(0 0 22px rgba(212,175,55,0.22));animation:productZeroG 4s ease-in-out infinite;}
 .zoom-stage-area.zoomed-in .zoom-media-wrap{transform:scale(1.65);animation:none;}
-.zoom-media-wrap img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;}.zoom-media-wrap svg{width:260px;height:260px;pointer-events:none;}
-    .ezwa-pin{position:absolute !important;display:inline-flex !important;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(10,16,26,0.9) !important;border:1px solid rgba(56,189,248,0.6) !important;box-shadow:0 0 14px rgba(56,189,248,0.35),inset 0 0 8px rgba(56,189,248,0.12);color:#f1f5f9 !important;font-family:inherit;font-size:0.76rem;font-weight:700;white-space:nowrap;cursor:pointer;z-index:10;transition:transform 0.2s ease,border-color 0.2s ease;}
-.ezwa-pin:hover{transform:scale(1.05);border-color:#d4af37 !important;}
-.ezwa-pin-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8;flex-shrink:0;}
+.zoom-media-wrap img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;}
+.zoom-media-wrap svg{width:260px;height:260px;pointer-events:none;}
+.ezwa-callout{position:absolute !important;display:inline-flex !important;align-items:center;background:transparent !important;border:none !important;padding:0 !important;cursor:pointer;z-index:12;}
+.ezwa-callout.to-right{flex-direction:row;}
+.ezwa-callout.to-left{flex-direction:row-reverse;}
+.ezwa-target-dot{width:11px;height:11px;border-radius:50%;background:#38bdf8;border:2px solid #fff;box-shadow:0 0 12px #38bdf8,0 0 22px rgba(56,189,248,0.85);flex-shrink:0;animation:ezwaPulse 1.8s infinite;}
+.ezwa-leader-line{width:28px;height:1.5px;background:linear-gradient(90deg,#38bdf8,rgba(212,175,55,0.85));box-shadow:0 0 6px rgba(56,189,248,0.6);flex-shrink:0;}
+.ezwa-callout.to-left .ezwa-leader-line{background:linear-gradient(270deg,#38bdf8,rgba(212,175,55,0.85));}
+.ezwa-label-box{padding:5px 11px;border-radius:10px;background:rgba(10,16,26,0.92);border:1px solid rgba(56,189,248,0.65);box-shadow:0 0 14px rgba(56,189,248,0.28);color:#f8fafc;font-family:inherit;font-size:0.72rem;font-weight:800;white-space:nowrap;transition:transform 0.2s,border-color 0.2s;}
+.ezwa-callout:hover .ezwa-label-box{border-color:#d4af37;transform:scale(1.04);}
+@keyframes ezwaPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:0.75;}}
 .zoom-media-wrap video{width:100%;height:100%;object-fit:contain;background:#050507;border-radius:14px;}
 .zoom-story-card{width:92%;max-height:88%;overflow-y:auto;background:rgba(16,16,20,0.96);border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:12px;text-align:start;font-size:11.5px;color:#e2e8f0;line-height:1.7;}
 .zoom-story-card strong{color:var(--gold-light);}
 .fabric-hotspot-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:3px 11px;border-radius:14px;font-size:9.3px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:10;}
 .zoom-bottom-controls{width:min(94vw,430px);display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;z-index:3620;}
-.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
-.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
+.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
 .tool-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:var(--gold-light);}
 
 .bank-transfer-box{display:none;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);border-radius:14px;padding:10px 12px;margin-bottom:9px;text-align:start;}
@@ -2148,18 +2154,32 @@ function renderZoomContent() {
 
 if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 اضغط على أي نقطة لفتح صورة أو فيديو أوضح للتفصيل';
+        hotspot.innerText = '📍 اضغط على أي مستطيل وصف لفتح صورة أو فيديو أوضح';
+        const pinsHtml = activeZoomSide === 'back'
+            ? `<button type="button" class="ezwa-callout to-right" style="top:38%;left:48%;" onclick="event.stopPropagation();openEzwaPinModal('backprint')">
+                <span class="ezwa-target-dot"></span>
+                <span class="ezwa-leader-line"></span>
+                <span class="ezwa-label-box">الطبعة الخلفية</span>
+               </button>`
+            : `<button type="button" class="ezwa-callout to-left" style="top:34%;right:39%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
+                <span class="ezwa-target-dot"></span>
+                <span class="ezwa-leader-line"></span>
+                <span class="ezwa-label-box">طباعة الشعار</span>
+               </button>
+               <button type="button" class="ezwa-callout to-left" style="top:52%;right:26%;" onclick="event.stopPropagation();openEzwaPinModal('sleeve')">
+                <span class="ezwa-target-dot"></span>
+                <span class="ezwa-leader-line"></span>
+                <span class="ezwa-label-box">سدو الكم</span>
+               </button>
+               <button type="button" class="ezwa-callout to-right" style="bottom:23%;left:45%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
+                <span class="ezwa-target-dot"></span>
+                <span class="ezwa-leader-line"></span>
+                <span class="ezwa-label-box">السدو السفلي NFC</span>
+               </button>`;
+
         wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
             ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
-            <button type="button" class="ezwa-pin" style="top:28%;right:6%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
-                <span class="ezwa-pin-dot"></span> طباعة الشعار والهوية
-            </button>
-            <button type="button" class="ezwa-pin" style="top:54%;left:6%;" onclick="event.stopPropagation();openEzwaPinModal('fabric')">
-                <span class="ezwa-pin-dot"></span> خامة وبوكس فيت
-            </button>
-            <button type="button" class="ezwa-pin" style="bottom:14%;right:8%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
-                <span class="ezwa-pin-dot"></span> السدو السفلي NFC
-            </button>
+            ${pinsHtml}
         </div>`;
         return;
     }
@@ -2745,7 +2765,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('pointerdown', onFirstInteraction, { once: true });
     holoWelcomeTimer = setTimeout(dismissHoloWelcome, 9500);
 
-    try {
+try {
         const params = new URLSearchParams(window.location.search);
         const vipParam = params.get('vip');
         if (vipParam) {
@@ -2764,24 +2784,29 @@ window.onload = function() {
     updateCartUI();
     syncCloudStoreData();
 };
-    const EZWA_PIN_DETAILS = {
+
+const EZWA_PIN_DETAILS = {
     print: {
         title: 'طباعة الشعار والهوية',
-        media: 'رابط_صورة_أو_فيديو_الطباعة_هنا',
+        media: 'رابط_صورة_أو_فيديو_الشعار_هنا',
         desc: 'طباعة عالية الدقة ثابتة ومقاومة للغسيل بتفاصيل بارزة.'
     },
-    fabric: {
-        title: 'خامة وبوكس فيت',
-        media: 'رابط_صورة_أو_فيديو_الخامة_هنا',
-        desc: 'قماش قطني فاخر مريح بقَصّة بوكس فيت عصرية متوازنة.'
+    sleeve: {
+        title: 'سدو الكم',
+        media: 'رابط_صورة_أو_فيديو_سدو_الكم_هنا',
+        desc: 'نقشة السدو الأصيلة مطبوعة بدقة عالية على طرف الكم بلمسة تراثية فاخرة.'
     },
     nfc: {
-        title: 'شريحة NFC في السدو السفلي',
-        media: 'رابط_صورة_أو_فيديو_شريحة_NFC_هنا',
-        desc: 'شريحة NFC مدمجة في السدو السفلي لتوثيق ملكية وأصالة قطعتك بمجرد تقريب الجوال.'
+        title: 'السدو السفلي + شريحة NFC',
+        media: 'رابط_صورة_أو_فيديو_السدو_السفلي_NFC_هنا',
+        desc: 'شريحة NFC ذكية مدمجة في السدو السفلي لتوثيق أصالة وملكية قطعتك.'
+    },
+    backprint: {
+        title: 'الطبعة الخلفية',
+        media: 'رابط_صورة_أو_فيديو_الطبعة_الخلفية_هنا',
+        desc: 'طباعة خلفية متقنة بألوان ثابتة وتفاصيل واضحة.'
     }
 };
-
 function openEzwaPinModal(key) {
     const item = EZWA_PIN_DETAILS[key];
     if (!item) return;
