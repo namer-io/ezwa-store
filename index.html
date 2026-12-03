@@ -2624,6 +2624,51 @@ async function sendInvoiceToClientEmail(order) {
     }
 }
 
+const EZWA_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHe_BfRw0c9641qhNr8tDJubdJ7o42pyZkUbV7jfTKAkRzz5ffWgilGpCDcl-sKR7G-Q/exec";
+
+function formatSaudiPhoneForWa(phoneRaw) {
+    const digits = String(phoneRaw || '').replace(/\D+/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('966')) return digits;
+    if (digits.startsWith('05') && digits.length === 10) return '966' + digits.slice(1);
+    if (digits.startsWith('5') && digits.length === 9) return '966' + digits;
+    return digits;
+}
+
+function buildInvoiceTextSummary(order) {
+    const receiptReminder = order.isBankTransfer ? '\n*(مرفق صورة إيصال التحويل البنكي)*' : '';
+    const vipPart = order.vipInfo ? `\nعضوية VIP: ${order.vipInfo}` : '';
+    const itemsLines = Array.isArray(order.items) && order.items.length
+        ? '\nالقطع:\n' + order.items.map(i => `• ${i.nameAr} (${i.size}) × ${i.qty} = ${i.qty * i.price} ر.س`).join('\n')
+        : '';
+    return `*فاتورة عِزوة* #${order.invoiceNo}\nالتاريخ: ${order.date || ''}\nالعميل: ${order.clientName}\nالجوال: ${order.clientPhone || '-'}\nالعنوان الوطني: ${order.fullAddress || '-'}${itemsLines}\nالدفع: ${order.paymentMethod || 'تحويل بنكي (الراجحي)'}${vipPart}\nالإجمالي: ${order.totalPrice} ر.س${receiptReminder}`;
+}
+
+async function dispatchInvoiceAutomatically(order) {
+    if (!EZWA_APPS_SCRIPT_URL) return;
+    try {
+        await fetch(EZWA_APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+                invoiceNo: order.invoiceNo,
+                date: order.date || '',
+                clientName: order.clientName || '',
+                clientEmail: (order.clientEmail || order.email || '').trim(),
+                clientPhone: order.clientPhone || '',
+                fullAddress: order.fullAddress || '',
+                packaging: order.packaging || '',
+                paymentMethod: order.paymentMethod || 'تحويل بنكي (الراجحي)',
+                vipInfo: order.vipInfo || '',
+                isBankTransfer: order.isBankTransfer !== false,
+                totalPrice: order.totalPrice || 0,
+                items: Array.isArray(order.items) ? order.items : []
+            })
+        });
+    } catch (e) {}
+}
+
 function showGeneratedInvoice(order) {
     refreshBankQrCodes(order.totalPrice);
     document.getElementById('invNumberTag').innerText = '#' + order.invoiceNo;
@@ -2647,8 +2692,6 @@ function showGeneratedInvoice(order) {
     document.getElementById('invItemsTbody').innerHTML = order.items.map(item => `<tr><td>${item.nameAr} (${item.size})</td><td>${item.qty}</td><td>${item.qty * item.price} ر.س</td></tr>`).join('');
 
     const msg = buildInvoiceTextSummary(order);
-
-    // زر واتساب المتجر الأصلي
     const waStoreBtn = document.getElementById('invWaShareBtn');
     if (waStoreBtn) {
         waStoreBtn.onclick = () => {
@@ -2656,35 +2699,10 @@ function showGeneratedInvoice(order) {
         };
     }
 
-    // إضافة أزرار إرسال الفاتورة لجوال العميل وبريده تلقائياً داخل نافذة الفاتورة إذا لم تكن مضافة مسبقاً
-    const invoiceModal = document.getElementById('invoiceModal');
-    if (invoiceModal && !document.getElementById('invClientDeliveryActions')) {
-        const actionsBox = document.createElement('div');
-        actionsBox.id = 'invClientDeliveryActions';
-        actionsBox.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;';
-        actionsBox.innerHTML = `
-            <button type="button" id="invClientWaBtn" class="primary-holo-btn" style="padding:8px;font-size:11px;">📱 واتساب العميل</button>
-            <button type="button" id="invClientEmailBtn" class="cyan-holo-btn" style="padding:8px;font-size:11px;">✉️ إرسال للبريد</button>
-        `;
-        const targetContainer = waStoreBtn ? waStoreBtn.parentElement : invoiceModal.querySelector('.holo-projected-box');
-        if (targetContainer) targetContainer.appendChild(actionsBox);
-    }
-
-    const clientWaBtn = document.getElementById('invClientWaBtn');
-    if (clientWaBtn) {
-        clientWaBtn.onclick = () => {
-            const waPhone = formatSaudiPhoneForWa(order.clientPhone);
-            if (!waPhone) {
-                showToast('رقم جوال العميل غير متوفر في الفاتورة');
-                return;
-            }
-            window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
-        };
-    }
-
-    const clientEmailBtn = document.getElementById('invClientEmailBtn');
-    if (clientEmailBtn) {
-        clientEmailBtn.onclick = () => sendInvoiceToClientEmail(order);
+    const dispatchKey = String(order.invoiceNo || '') + '_' + String(order.clientPhone || '');
+    if (order._lastDispatchedKey !== dispatchKey) {
+        order._lastDispatchedKey = dispatchKey;
+        dispatchInvoiceAutomatically(order);
     }
 
     document.getElementById('invoiceModal').classList.add('active');
