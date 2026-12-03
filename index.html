@@ -2152,26 +2152,26 @@ function renderZoomContent() {
     const colorTxt = activeVar ? ` (${activeVar.colorAr})` : '';
     titlePill.innerText = `${prod.nameAr}${colorTxt}`;
 
-if (activeZoomMode === 'hotspots') {
+    if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
         hotspot.innerText = '📍 اضغط على أي مستطيل وصف لفتح صورة أو فيديو أوضح';
         const pinsHtml = activeZoomSide === 'back'
-            ? `<button type="button" class="ezwa-callout to-right" style="top:38%;left:48%;" onclick="event.stopPropagation();openEzwaPinModal('backprint')">
+            ? `<button type="button" class="ezwa-callout to-left" style="top:38%;left:50%;" onclick="event.stopPropagation();openEzwaPinModal('backprint')">
                 <span class="ezwa-target-dot"></span>
                 <span class="ezwa-leader-line"></span>
                 <span class="ezwa-label-box">الطبعة الخلفية</span>
                </button>`
-            : `<button type="button" class="ezwa-callout to-left" style="top:34%;right:39%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
+            : `<button type="button" class="ezwa-callout to-left" style="top:42.5%;left:61.5%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
                 <span class="ezwa-target-dot"></span>
                 <span class="ezwa-leader-line"></span>
                 <span class="ezwa-label-box">طباعة الشعار</span>
                </button>
-               <button type="button" class="ezwa-callout to-left" style="top:52%;right:26%;" onclick="event.stopPropagation();openEzwaPinModal('sleeve')">
+               <button type="button" class="ezwa-callout to-left" style="top:52.5%;left:74%;" onclick="event.stopPropagation();openEzwaPinModal('sleeve')">
                 <span class="ezwa-target-dot"></span>
                 <span class="ezwa-leader-line"></span>
                 <span class="ezwa-label-box">سدو الكم</span>
                </button>
-               <button type="button" class="ezwa-callout to-right" style="bottom:23%;left:45%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
+               <button type="button" class="ezwa-callout to-right" style="top:65.5%;right:62%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
                 <span class="ezwa-target-dot"></span>
                 <span class="ezwa-leader-line"></span>
                 <span class="ezwa-label-box">السدو السفلي NFC</span>
