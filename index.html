@@ -2144,14 +2144,10 @@ function renderZoomContent() {
     const colorTxt = activeVar ? ` (${activeVar.colorAr})` : '';
     titlePill.innerText = `${prod.nameAr}${colorTxt}`;
 
-    if (activeZoomMode === 'hotspots') {
+  if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
         hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
-        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
-            ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
-            <span class="fabric-hotspot-tag" style="top:24%;bottom:auto;left:50%;transform:translateX(-50%);">◈ طباعة الشعار والهوية</span>
-            <span class="fabric-hotspot-tag" style="bottom:16%;left:50%;transform:translateX(-50%);">◈ شريحة NFC في السدو السفلي</span>
-        </div>`;
+        wrap.innerHTML = renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide);
         return;
     }
 
