@@ -1910,37 +1910,96 @@ function playCuteRobotChime() {
     } catch (e) {}
 }
 
+function playRobotSynthPulse(durationSec = 0.45, baseFreq = 320) {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const carrier = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const mainGain = ctx.createGain();
+
+        carrier.type = 'sawtooth';
+        carrier.frequency.setValueAtTime(baseFreq, now);
+        carrier.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + durationSec * 0.5);
+        carrier.frequency.exponentialRampToValueAtTime(baseFreq * 0.9, now + durationSec);
+
+        lfo.type = 'square';
+        lfo.frequency.setValueAtTime(18, now);
+        lfoGain.gain.setValueAtTime(65, now);
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(carrier.frequency);
+
+        mainGain.gain.setValueAtTime(0.001, now);
+        mainGain.gain.linearRampToValueAtTime(0.05, now + 0.03);
+        mainGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+        carrier.connect(mainGain);
+        mainGain.connect(ctx.destination);
+
+        carrier.start(now);
+        lfo.start(now);
+        carrier.stop(now + durationSec + 0.02);
+        lfo.stop(now + durationSec + 0.02);
+    } catch (e) {}
+}
+
 function speakAiVoice(plainText) {
     setHostSpeakingPulse(true);
-    if (isVoiceMuted || !('speechSynthesis' in window)) {
-        setTimeout(() => setHostSpeakingPulse(false), 2200);
+    if (isVoiceMuted) {
+        setTimeout(() => setHostSpeakingPulse(false), 1800);
         return;
     }
+
+    const cleanText = String(plainText || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleanText) {
+        setHostSpeakingPulse(false);
+        return;
+    }
+
+    playRobotSynthPulse(0.38, 340);
+
+    if (!('speechSynthesis' in window)) {
+        setTimeout(() => setHostSpeakingPulse(false), 2000);
+        return;
+    }
+
     try {
-        playCuteRobotChime();
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(plainText);
+        const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
-        utter.rate = 1.07;  // سرعة حيوية خفيفة تناسب الروبوت
-        utter.pitch = 1.52; // نبرة صوت عالية ولطيفة بدل النبرة البشرية الثقيلة
+        utter.rate = 1.12;
+        utter.pitch = 1.65;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const preferred = voices.find(v =>
+            /robot|bot|google|microsoft|siri|zira|david|ar/i.test(v.name) &&
+            v.lang.toLowerCase().startsWith(currentLang === 'ar' ? 'ar' : 'en')
+        );
+        if (preferred) utter.voice = preferred;
+
         utter.onstart = () => {
-            document.getElementById('voiceWaveBars').classList.add('speaking');
+            document.getElementById('voiceWaveBars')?.classList.add('speaking');
             setHostSpeakingPulse(true);
         };
         utter.onend = () => {
-            document.getElementById('voiceWaveBars').classList.remove('speaking');
+            document.getElementById('voiceWaveBars')?.classList.remove('speaking');
             setHostSpeakingPulse(false);
         };
         utter.onerror = () => {
-            document.getElementById('voiceWaveBars').classList.remove('speaking');
+            document.getElementById('voiceWaveBars')?.classList.remove('speaking');
             setHostSpeakingPulse(false);
         };
+
         window.speechSynthesis.speak(utter);
     } catch (e) {
         setHostSpeakingPulse(false);
     }
-}
-function stopAiVoice() {
+}function stopAiVoice() {
     setHostSpeakingPulse(false);
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {}
 }
