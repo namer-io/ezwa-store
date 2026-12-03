@@ -2144,10 +2144,21 @@ function renderZoomContent() {
     const colorTxt = activeVar ? ` (${activeVar.colorAr})` : '';
     titlePill.innerText = `${prod.nameAr}${colorTxt}`;
 
-  if (activeZoomMode === 'hotspots') {
+if (activeZoomMode === 'hotspots') {
         setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 طباعة عالية الدقة + شريحة NFC في السدو السفلي';
-        wrap.innerHTML = renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide);
+        hotspot.innerText = '📍 اضغط على أي نقطة لفتح صورة أو فيديو أوضح للتفصيل';
+        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+            ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
+            <button type="button" class="ezwa-pin" style="top:28%;right:6%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
+                <span class="ezwa-pin-dot"></span> طباعة الشعار والهوية
+            </button>
+            <button type="button" class="ezwa-pin" style="top:54%;left:6%;" onclick="event.stopPropagation();openEzwaPinModal('fabric')">
+                <span class="ezwa-pin-dot"></span> خامة وبوكس فيت
+            </button>
+            <button type="button" class="ezwa-pin" style="bottom:14%;right:8%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
+                <span class="ezwa-pin-dot"></span> السدو السفلي NFC
+            </button>
+        </div>`;
         return;
     }
 
@@ -2751,6 +2762,58 @@ window.onload = function() {
     updateCartUI();
     syncCloudStoreData();
 };
+    const EZWA_PIN_DETAILS = {
+    print: {
+        title: 'طباعة الشعار والهوية',
+        media: 'رابط_صورة_أو_فيديو_الطباعة_هنا',
+        desc: 'طباعة عالية الدقة ثابتة ومقاومة للغسيل بتفاصيل بارزة.'
+    },
+    fabric: {
+        title: 'خامة وبوكس فيت',
+        media: 'رابط_صورة_أو_فيديو_الخامة_هنا',
+        desc: 'قماش قطني فاخر مريح بقَصّة بوكس فيت عصرية متوازنة.'
+    },
+    nfc: {
+        title: 'شريحة NFC في السدو السفلي',
+        media: 'رابط_صورة_أو_فيديو_شريحة_NFC_هنا',
+        desc: 'شريحة NFC مدمجة في السدو السفلي لتوثيق ملكية وأصالة قطعتك بمجرد تقريب الجوال.'
+    }
+};
+
+function openEzwaPinModal(key) {
+    const item = EZWA_PIN_DETAILS[key];
+    if (!item) return;
+    document.getElementById('ezwaPinTitle').innerText = item.title;
+    document.getElementById('ezwaPinDesc').innerText = item.desc;
+
+    const mediaBox = document.getElementById('ezwaPinMedia');
+    const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(item.media);
+
+    if (item.media.startsWith('http')) {
+        mediaBox.innerHTML = isVideo
+            ? `<video src="${item.media}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>`
+            : `<img src="${item.media}" alt="${item.title}" style="width:100%;height:100%;object-fit:contain;">`;
+    } else {
+        mediaBox.innerHTML = `<span style="color:#94a3b8;font-size:0.85rem;">أضف رابط الصورة أو الفيديو الخاص بـ (${item.title})</span>`;
+    }
+
+    document.getElementById('ezwaPinModal').style.display = 'flex';
+}
+
+function closeEzwaPinModal() {
+    document.getElementById('ezwaPinMedia').innerHTML = '';
+    document.getElementById('ezwaPinModal').style.display = 'none';
+}
 </script>
+    <div id="ezwaPinModal" onclick="if(event.target===this)closeEzwaPinModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#0f141d;border:1px solid rgba(212,175,55,0.65);border-radius:18px;width:min(92vw,390px);padding:14px;text-align:center;box-shadow:0 0 30px rgba(0,0,0,0.8);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong id="ezwaPinTitle" style="color:#f5d076;font-size:0.95rem;">تفصيل القطعة</strong>
+            <button type="button" onclick="closeEzwaPinModal()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(212,175,55,0.5);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;">✕</button>
+        </div>
+        <div id="ezwaPinMedia" style="width:100%;height:260px;background:#070a0f;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;"></div>
+        <p id="ezwaPinDesc" style="color:#cbd5e1;font-size:0.84rem;line-height:1.6;margin:0;"></p>
+    </div>
+</div>
 </body>
 </html>
