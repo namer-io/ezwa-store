@@ -480,6 +480,7 @@ body{
 .product-holo-meta:hover{background:rgba(212,175,55,0.08);}
 .product-holo-name{font-size:12px;font-weight:800;color:#ffffff;line-height:1.3;}
 .product-holo-bundle{font-size:9.2px;color:#cbd5e1;font-weight:600;}
+.product-holo-model{font-family:'Orbitron',sans-serif!important;font-size:8px;font-weight:800;color:var(--gold-light);letter-spacing:0.6px;margin-top:1px;}
 .product-holo-price{margin-top:2px;font-size:12.5px;font-weight:900;color:var(--gold-light);}
 
 .vip-teaser-card{
@@ -605,6 +606,8 @@ body{
 .invoice-holo-sheet{background:linear-gradient(165deg,#15151b 0%,#070709 100%);border:1.5px solid var(--gold-primary);border-radius:18px;padding:16px;text-align:start;box-shadow:0 0 28px rgba(212,175,55,0.22);}
 .inv-header-row{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed rgba(212,175,55,0.4);padding-bottom:10px;margin-bottom:10px;}
 .inv-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:#cbd5e1;background:rgba(18,18,22,0.85);padding:9px;border-radius:12px;margin-bottom:10px;}
+.inv-waybill-box{grid-column:1 / -1;background:rgba(212,175,55,0.09);border:1px dashed rgba(212,175,55,0.45);border-radius:10px;padding:7px 9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;}
+.inv-waybill-code{font-family:'Orbitron',sans-serif!important;color:var(--gold-light);font-weight:900;letter-spacing:0.6px;}
 .inv-items-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;}
 .inv-items-table th{text-align:start;color:var(--gold-light);border-bottom:1px solid rgba(212,175,55,0.3);padding:5px 2px;}
 .inv-items-table td{padding:6px 2px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.08);}
@@ -912,7 +915,7 @@ body{
 
 <div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div class="admin-field"><label>البريد الإلكتروني لإرسال الفاتورة (اختياري):</label><input type="email" id="clientEmailInput" placeholder="name@example.com" style="direction:ltr;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
 
-<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
+<div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div class="inv-waybill-box"><div><strong>بوليصة الشحن:</strong> <span class="inv-waybill-code" dir="ltr" id="invWaybillNo">-</span></div><div><strong>الحالة:</strong> <span id="invWaybillStatus" style="color:#f5d69c;font-weight:800;">بانتظار التجهيز</span></div></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والموديل</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
 
 <div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pinModalTitle">قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح</button></form></div></div>
 
@@ -962,13 +965,14 @@ body{
             <form onsubmit="addNewProduct(event)">
                 <div class="admin-field"><label>اسم القطعة *:</label><input type="text" id="npName" required></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div>
+                    <div class="admin-field"><label>رقم الموديل *:</label><input type="text" id="npModelCode" value="EZWA-MOD-01" required style="direction:ltr;text-transform:uppercase;"></div>
                     <div class="admin-field"><label>السعر (ر.س) *:</label><input type="number" id="npPrice" required value="199"></div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div>
+                    <div class="admin-field"><label>القسم:</label><select id="npCat"><option value="tshirts">تيشيرت بوكسي</option></select></div>
                     <div class="admin-field"><label>اللون:</label><input type="text" id="npColorName" value="برغندي"></div>
                 </div>
+                <div class="admin-field"><label>المقاسات:</label><input type="text" id="npSizes" required value="S, M, L, XL" style="direction:ltr;"></div>
                 <div class="admin-field"><label>صورة الأمام (رابط أو اسم الملف):</label><input type="text" id="npImg" style="direction:ltr;"></div>
                 <div class="admin-field"><label>صورة الخلف (اختياري):</label><input type="text" id="npBackImg" style="direction:ltr;"></div>
                 <div class="admin-field"><label>حالة الوصول المبكر (VIP):</label>
@@ -1006,9 +1010,10 @@ body{
             <input type="hidden" id="epIndex">
             <div class="admin-field"><label>اسم القطعة *:</label><input type="text" id="epName" required></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="admin-field"><label>رقم الموديل *:</label><input type="text" id="epModelCode" required style="direction:ltr;text-transform:uppercase;"></div>
                 <div class="admin-field"><label>السعر (ر.س) *:</label><input type="number" id="epPrice" required></div>
-                <div class="admin-field"><label>اللون:</label><input type="text" id="epColorName"></div>
             </div>
+            <div class="admin-field"><label>اللون:</label><input type="text" id="epColorName"></div>
             <div class="admin-field"><label>المقاسات:</label><input type="text" id="epSizes" required style="direction:ltr;"></div>
             <div class="admin-field">
                 <label>صورة الأمام (رابط أو اسم الملف):</label>
@@ -1033,1950 +1038,1736 @@ body{
         </form>
     </div>
 </div>
-
-<div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
+<div class="toast-notification" id="toastBox"></div>
 
 <script>
-const STORE_CONFIG = {
-    storeId: "ezwa_main",
-    firebaseDbUrl: "https://ezwa-store-default-rtdb.asia-southeast1.firebasedatabase.app",
-    cloudinaryCloudName: "wdaldoah",
-    cloudinaryUploadPreset: "ezwa_unsigned",
-    formspreeEndpoint: "https://formspree.io/f/xaqaazbz",
-    whatsappNumber: "966502777884",
-    adminPin: "7884",
-    currencyAr: "ر.س",
-    currencyEn: "SAR",
-    featuredProductId: "ezwa-masmak-edition",
-    defaultProductVideo: "https://res.cloudinary.com/wdaldoah/video/upload/v1795791409/video_1.mp4.mp4",
-    bankName: "مصرف الراجحي",
-    bankBeneficiary: "يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات",
-    bankDoc: "FL-749408046",
-    bankIban: "SA6280000448608016270480"
-};
-
-const EZWA_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHe_BfRw0c9641qhNr8tDJubdJ7o42pyZkUbV7jfTKAkRzz5ffWgilGpCDcl-sKR7G-Q/exec";
-const EZWA_HOLO_CHARACTER_IMG = "201918.png";
-
-function getCloudBaseUrl() {
-    const base = (STORE_CONFIG.firebaseDbUrl || '').trim().replace(/\/+$/, '');
-    const sid = (STORE_CONFIG.storeId || 'default_store').trim();
-    return base ? `${base}/stores/${encodeURIComponent(sid)}` : '';
-}
-
-async function cloudFetchGet(node) {
-    const base = getCloudBaseUrl();
-    if (!base) return null;
-    try {
-        const res = await fetch(`${base}/${node}.json`);
-        if (!res.ok) return null;
-        return await res.json();
-    } catch (e) {
-        return null;
-    }
-}
-
-async function cloudFetchPut(node, data) {
-    const base = getCloudBaseUrl();
-    if (!base) return false;
-    try {
-        const res = await fetch(`${base}/${node}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-        return res.ok;
-    } catch (e) {
-        return false;
-    }
-}
-
-async function uploadImageFileToCloud(file) {
-    if (!file) return '';
-    const cloudName = (STORE_CONFIG.cloudinaryCloudName || '').trim();
-    const preset = (STORE_CONFIG.cloudinaryUploadPreset || '').trim();
-
-    if (cloudName && preset) {
-        const fd = new FormData();
-        fd.append('file', file);
-        fd.append('upload_preset', preset);
-        const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
-            method: 'POST',
-            body: fd
-        });
-        const data = await res.json();
-        if (data && data.secure_url) return data.secure_url;
-    }
-
-    return await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(file);
-    });
-}
-
-function attachDeviceImageUploaders() {
-    const addForm = document.querySelector('#cpAddSection form');
-    if (!addForm || document.getElementById('npFrontFileBtn')) return;
-
-    const frontInp = document.getElementById('npImg');
-    const backInp = document.getElementById('npBackImg');
-
-    if (frontInp) {
-        const fInput = document.createElement('input');
-        fInput.type = 'file';
-        fInput.accept = 'image/*';
-        fInput.id = 'npFrontFileInput';
-        fInput.style.display = 'none';
-
-        const fBtn = document.createElement('button');
-        fBtn.type = 'button';
-        fBtn.id = 'npFrontFileBtn';
-        fBtn.className = 'screen-pill-btn';
-        fBtn.style.marginTop = '5px';
-        fBtn.innerHTML = '<span>📁</span><span>رفع صورة الأمام من الجهاز</span>';
-
-        fBtn.onclick = () => fInput.click();
-        fInput.onchange = async (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            fBtn.disabled = true;
-            fBtn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
-            const url = await uploadImageFileToCloud(file);
-            if (url) {
-                frontInp.value = url;
-                showToast('تم تجهيز صورة الأمام بنجاح ◈');
-            }
-            fBtn.disabled = false;
-            fBtn.innerHTML = '<span>📁</span><span>رفع صورة الأمام من الجهاز</span>';
-        };
-
-        frontInp.parentElement.appendChild(fInput);
-        frontInp.parentElement.appendChild(fBtn);
-    }
-
-    if (backInp) {
-        const bInput = document.createElement('input');
-        bInput.type = 'file';
-        bInput.accept = 'image/*';
-        bInput.id = 'npBackFileInput';
-        bInput.style.display = 'none';
-
-        const bBtn = document.createElement('button');
-        bBtn.type = 'button';
-        bBtn.id = 'npBackFileBtn';
-        bBtn.className = 'screen-pill-btn';
-        bBtn.style.marginTop = '5px';
-        bBtn.innerHTML = '<span>📁</span><span>رفع صورة الخلف من الجهاز</span>';
-
-        bBtn.onclick = () => bInput.click();
-        bInput.onchange = async (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            bBtn.disabled = true;
-            bBtn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
-            const url = await uploadImageFileToCloud(file);
-            if (url) {
-                backInp.value = url;
-                showToast('تم تجهيز صورة الخلف بنجاح ◈');
-            }
-            bBtn.disabled = false;
-            bBtn.innerHTML = '<span>📁</span><span>رفع صورة الخلف من الجهاز</span>';
-        };
-
-        backInp.parentElement.appendChild(bInput);
-        backInp.parentElement.appendChild(bBtn);
-    }
-}
-
-let holoWelcomeTimer = null;
-let holoVoiceStarted = false;
-let holoVoiceFinished = false;
-const HOLO_WELCOME_PHRASE = "أهلاً بك في عِزوة… اكتشف بُعداً جديداً للأناقة لم يسبق له مثيل حيث يلتقي وقار الهوية بقوّة التفاصيل";
-let ezwaWelcomeAudio = null;
-
-function playHoloCuteRobotBlip(steps = 3) {
-    try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const notes = [640, 920, 780];
-
-        for (let i = 0; i < steps; i++) {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            const startAt = now + i * 0.1;
-            const freq = notes[i % notes.length];
-
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, startAt);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.16, startAt + 0.08);
-
-            gain.gain.setValueAtTime(0.001, startAt);
-            gain.gain.linearRampToValueAtTime(0.06, startAt + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.09);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-
-            osc.start(startAt);
-            osc.stop(startAt + 0.095);
-        }
-    } catch (e) {}
-}
-
-function stopHoloWelcomeVoice() {
-    if (ezwaWelcomeAudio) {
-        try {
-            ezwaWelcomeAudio.pause();
-            ezwaWelcomeAudio.currentTime = 0;
-        } catch (e) {}
-        ezwaWelcomeAudio = null;
-    }
-    try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    } catch (e) {}
-}
-
-function speakHoloWelcome(forceReplay = false) {
-    if (typeof isVoiceMuted !== 'undefined' && isVoiceMuted) return;
-    if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
-
-    if (forceReplay) {
-        stopHoloWelcomeVoice();
-        holoVoiceStarted = false;
-        holoVoiceFinished = false;
-    }
-
-    holoVoiceStarted = true;
-    playHoloCuteRobotBlip(3);
-
-    if (!('speechSynthesis' in window)) {
-        setTimeout(() => {
-            holoVoiceFinished = true;
-            if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
-        }, 2500);
-        return;
-    }
-
-    try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
-        utter.lang = 'ar-SA';
-        utter.rate = 1.12;
-        utter.pitch = 1.65;
-
-        const voices = window.speechSynthesis.getVoices() || [];
-        const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-        if (arVoice) utter.voice = arVoice;
-
-        utter.onend = () => {
-            holoVoiceFinished = true;
-            setTimeout(() => {
-                if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
-            }, 600);
-        };
-        utter.onerror = () => {
-            holoVoiceStarted = false;
-        };
-
-        window.speechSynthesis.speak(utter);
-    } catch (e) {
-        holoVoiceStarted = false;
-    }
-}
-
-function dismissHoloWelcome() {
-    if (holoWelcomeTimer) {
-        clearTimeout(holoWelcomeTimer);
-        holoWelcomeTimer = null;
-    }
-    const el = document.getElementById('holoWelcomeOverlay');
-    if (el) {
-        el.classList.add('hidden');
-        el.style.display = 'none';
-    }
-}
-
-window.addEventListener('pointerdown', () => {
-    if (!holoVoiceStarted && !holoVoiceFinished) {
-        speakHoloWelcome(false);
-    }
-}, { passive: true });
-
-function applyCustomHoloAvatar(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
-    const url = URL.createObjectURL(file);
-    const mediaHtml = file.type.startsWith('video/')
-        ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;"></video>`
-        : `<img src="${url}" alt="هولوجرام عِزوة" class="avatar-real" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;">`;
-
-    const welcomeWrap = document.getElementById('holoFigureWrap');
-    const hostWrap = document.getElementById('hostPhotoHoloStage');
-    if (welcomeWrap) welcomeWrap.innerHTML = mediaHtml;
-    if (hostWrap) {
-        const imgEl = hostWrap.querySelector('img.ezwa-photo-holo-img');
-        if (imgEl && !file.type.startsWith('video/')) imgEl.src = url;
-    }
-
-    attachHoloScannerAndParticles(welcomeWrap);
-    attachHoloScannerAndParticles(hostWrap);
-    speakHoloWelcome(true);
-    showToast('تم تفعيل الشخصية الهولوجرامية في الشاشة الرئيسية والمستشار ◈');
-}
-
-function tiltEzwaPhotoStage(e, id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const pt = e.touches ? e.touches[0] : e;
-    if (!pt) return;
-    const nx = Math.max(-1, Math.min(1, ((pt.clientX - r.left) / r.width - 0.5) * 2));
-    const ny = Math.max(-1, Math.min(1, ((pt.clientY - r.top) / r.height - 0.5) * 2));
-    el.style.transform = `perspective(800px) rotateY(${(nx * 9).toFixed(1)}deg) rotateX(${(-ny * 7).toFixed(1)}deg)`;
-}
-
-function resetEzwaPhotoStage(id) {
-    const el = document.getElementById(id);
-    if (el) el.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
-}
-
-function setHostSpeakingPulse(active) {
-    const stage = document.getElementById('hostPhotoHoloStage');
-    if (stage) stage.classList.toggle('speaking', Boolean(active));
-}
-
-function makeBlackBackgroundTransparent(imgElement) {
-    if (!imgElement || !imgElement.src) return;
-    const tempImg = new Image();
-    tempImg.crossOrigin = 'anonymous';
-    tempImg.onload = function() {
-        try {
-            const c = document.createElement('canvas');
-            c.width = tempImg.naturalWidth || tempImg.width;
-            c.height = tempImg.naturalHeight || tempImg.height;
-            const ctx = c.getContext('2d');
-            ctx.drawImage(tempImg, 0, 0);
-            const imgData = ctx.getImageData(0, 0, c.width, c.height);
-            const d = imgData.data;
-            for (let i = 0; i < d.length; i += 4) {
-                const r = d[i], g = d[i + 1], b = d[i + 2];
-                const brightness = Math.max(r, g, b);
-                if (brightness < 24) {
-                    d[i + 3] = 0;
-                } else if (brightness < 65) {
-                    d[i + 3] = Math.round(((brightness - 24) / 41) * 255);
-                }
-            }
-            ctx.putImageData(imgData, 0, 0);
-            const cleanPng = c.toDataURL('image/png');
-            document.querySelectorAll('img.avatar-real, img.ezwa-photo-holo-img').forEach(el => {
-                el.src = cleanPng;
-                el.style.mixBlendMode = 'normal';
-            });
-        } catch (err) {}
-    };
-    tempImg.src = imgElement.src;
-}
-
-function attachHoloScannerAndParticles(container) {
-    if (!container || container.querySelector('.ezwa-holo-scanner-beam')) return;
-
-    const beam = document.createElement('div');
-    beam.className = 'ezwa-holo-scanner-beam';
-    container.appendChild(beam);
-
-    const layer = document.createElement('div');
-    layer.className = 'ezwa-holo-particles-layer';
-
-    const specks = [
-        { left: '24%', dx: '-12px', dur: '3.1s', del: '0.1s', size: '3px', gold: false },
-        { left: '34%', dx: '14px',  dur: '3.8s', del: '0.7s', size: '2.5px', gold: true },
-        { left: '45%', dx: '-8px',  dur: '2.9s', del: '1.3s', size: '3.5px', gold: false },
-        { left: '54%', dx: '11px',  dur: '3.5s', del: '0.4s', size: '2.5px', gold: false },
-        { left: '63%', dx: '-14px', dur: '4.1s', del: '1.8s', size: '3px', gold: true },
-        { left: '72%', dx: '9px',   dur: '3.3s', del: '1.0s', size: '2.5px', gold: false },
-        { left: '40%', dx: '16px',  dur: '3.6s', del: '2.2s', size: '2px', gold: false },
-        { left: '60%', dx: '-10px', dur: '3.0s', del: '2.5s', size: '3px', gold: false }
-    ];
-
-    specks.forEach(s => {
-        const dot = document.createElement('span');
-        dot.className = 'ezwa-holo-speck';
-        dot.style.left = s.left;
-        dot.style.width = s.size;
-        dot.style.height = s.size;
-        dot.style.setProperty('--dx', s.dx);
-        dot.style.setProperty('--dur', s.dur);
-        dot.style.setProperty('--del', s.del);
-        if (s.gold) {
-            dot.style.background = '#f5d69c';
-            dot.style.boxShadow = '0 0 8px #D4AF37, 0 0 14px #f5d69c';
-        }
-        layer.appendChild(dot);
-    });
-
-    container.appendChild(layer);
-}
-
-let uploadedReceiptName = '';
-
-function previewReceiptFile(e) {
-    const file = e.target.files && e.target.files[0];
-    const statusEl = document.getElementById('receiptFileStatus');
-    if (!file) {
-        uploadedReceiptName = '';
-        if (statusEl) statusEl.style.display = 'none';
-        return;
-    }
-    uploadedReceiptName = file.name;
-    if (statusEl) {
-        statusEl.style.display = 'block';
-        statusEl.innerText = `✓ تم اختيار الإيصال: ${file.name} (يُرجى إرفاق الصورة في محادثة واتساب)`;
-    }
-}
-
-function buildBankQrUrl(amountSar) {
-    const payload = amountSar && Number(amountSar) > 0
-        ? `IBAN:${STORE_CONFIG.bankIban}|BANK:${STORE_CONFIG.bankName}|AMOUNT:${Number(amountSar)}SAR`
-        : STORE_CONFIG.bankIban;
-    return `https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(payload)}`;
-}
-
-function refreshBankQrCodes(amountSar) {
-    const url = buildBankQrUrl(amountSar);
-    const cartQr = document.getElementById('cartBankQrImg');
-    const invQr = document.getElementById('invBankQrImg');
-    if (cartQr) cartQr.src = url;
-    if (invQr) invQr.src = url;
-}
-
-function toggleBankTransferDetails() {
-    const sel = document.getElementById('paymentMethodSelect');
-    const box = document.getElementById('bankTransferBox');
-    if (!sel || !box) return;
-    if (sel.value.includes('تحويل بنكي')) box.classList.add('active');
-    else box.classList.remove('active');
-}
-
-function copyBankIban() {
-    navigator.clipboard.writeText(STORE_CONFIG.bankIban).then(() => showToast('تم نسخ رقم الآيبان بنجاح ◈')).catch(() => showToast('تعذر النسخ التلقائي'));
-}
-
-function formatNationalAddress(city, postal, street) {
-    const parts = [];
-    if (city) parts.push(city);
-    if (street) parts.push(street);
-    if (postal) parts.push(`الرمز البريدي: ${postal}`);
-    return parts.length ? parts.join(' — ') : '-';
-}
-
-const screenModal = document.getElementById('holoScreenModal');
-const entranceStage = document.getElementById('ezwaHoloStage');
-const entranceVideo = document.getElementById('ezwaEntranceVideo');
-const entranceSoundBtn = document.getElementById('entranceSoundBtn');
-const entranceSoundIcon = document.getElementById('entranceSoundIcon');
-
-const HOLO_PLAYLIST = [
-    { src: "https://res.cloudinary.com/wdaldoah/video/upload/v1795791436/logo-reveal.mp4", label: "◈ هوية عِزوة الملكية • EZWA ◈" },
-    { src: "https://res.cloudinary.com/wdaldoah/video/upload/v1795791409/video_1.mp4.mp4", label: "◈ تشكيلة المصمك • قصة بوكس فيت ◈" }
-];
-let currentVideoIndex = 0;
-
-function updateScreenTabsUI(idx) {
-    [0, 1].forEach(i => {
-        const tab = document.getElementById('scrTab' + i);
-        if (tab) tab.classList.toggle('active', i === idx);
-    });
-}
-
-function playHubVideoAt(idx) {
-    if (!HOLO_PLAYLIST.length || !entranceVideo) return;
-    currentVideoIndex = (idx + HOLO_PLAYLIST.length) % HOLO_PLAYLIST.length;
-    const item = HOLO_PLAYLIST[currentVideoIndex];
-    updateScreenTabsUI(currentVideoIndex);
-    entranceVideo.style.opacity = '0.25';
-    setTimeout(() => {
-        entranceVideo.src = item.src;
-        entranceVideo.play().catch(() => {});
-        entranceVideo.style.opacity = '1';
-        const lbl = document.getElementById('hubScreenLabel');
-        if (lbl) lbl.innerText = item.label || '◈ إصدارات عِزوة المحدودة ◈';
-    }, 150);
-}
-
-function switchHubSlide(delta) { playHubVideoAt(currentVideoIndex + delta); }
-function selectScreenTab(idx) { playHubVideoAt(idx); }
-
-function openHoloScreenModal() {
-    if (screenModal) screenModal.classList.add('active');
-    if (entranceVideo) {
-        if (!entranceVideo.src) playHubVideoAt(0);
-        else entranceVideo.play().catch(() => {});
-    }
-}
-
-function closeHoloScreenModal() {
-    if (entranceVideo) entranceVideo.pause();
-    if (screenModal) screenModal.classList.remove('active');
-}
-
-function applyLocalEntranceFiles(fileList) {
-    const videos = Array.from(fileList).filter(f => f.type.startsWith('video/'));
-    if (!videos.length) return;
-    const localItems = videos.map((file, i) => ({ src: URL.createObjectURL(file), label: `◈ عرض محلي (${i + 1}/${videos.length}) ◈` }));
-    HOLO_PLAYLIST.length = 0;
-    HOLO_PLAYLIST.push(...localItems);
-    playHubVideoAt(0);
-    showToast(`تم تشغيل ${videos.length} فيديو من جهازك ◈`);
-}
-
-function loadLocalEntranceVideos(event) { applyLocalEntranceFiles(event.target.files); }
-
-if (entranceStage) {
-    entranceStage.addEventListener('dragover', (e) => { e.preventDefault(); entranceStage.classList.add('drag-over'); });
-    entranceStage.addEventListener('dragleave', () => { entranceStage.classList.remove('drag-over'); });
-    entranceStage.addEventListener('drop', (e) => {
-        e.preventDefault();
-        entranceStage.classList.remove('drag-over');
-        if (e.dataTransfer && e.dataTransfer.files.length) applyLocalEntranceFiles(e.dataTransfer.files);
-    });
-}
-
-if (entranceVideo) {
-    entranceVideo.src = HOLO_PLAYLIST[0].src;
-    entranceVideo.loop = false;
-    entranceVideo.addEventListener('ended', () => playHubVideoAt(currentVideoIndex + 1));
-}
-
-if (entranceSoundBtn && entranceVideo) {
-    entranceSoundBtn.addEventListener('click', () => {
-        entranceVideo.muted = !entranceVideo.muted;
-        entranceSoundIcon.innerHTML = entranceVideo.muted
-            ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
-            : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
-    });
-}
-
-let guestbookEntries = [
-    { name: "عبدالرحمن السبيعي", rating: "★★★★★", note: "خامة البوكس فيت فخمة جداً، وفكرة الـ NFC في السدو السفلي مميزة.", date: "2026-11-20", sig: "" },
-    { name: "فيصل القحطاني", rating: "★★★★★", note: "تغليف البرواز كهدية كان مبهر، والتعامل راقي وسريع.", date: "2026-11-24", sig: "" }
-];
-try { const rawGb = localStorage.getItem('ezwa_guestbook_v1'); if (rawGb) guestbookEntries = JSON.parse(rawGb); } catch(e) {}
-
-let sigCanvasInitialized = false, sigHasStroke = false;
-
-function initVisitorSigCanvas() {
-    if (sigCanvasInitialized) return;
-    const c = document.getElementById('visitorSigCanvas');
-    if (!c) return;
-    const sctx = c.getContext('2d');
-    sctx.strokeStyle = '#f5d69c'; sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
-    let drawing = false;
-    function getPos(e) {
-        const rect = c.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: (cx - rect.left) * (c.width / rect.width), y: (cy - rect.top) * (c.height / rect.height) };
-    }
-    function startDraw(e) { e.preventDefault(); drawing = true; sigHasStroke = true; const p = getPos(e); sctx.beginPath(); sctx.moveTo(p.x, p.y); }
-    function moveDraw(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); sctx.lineTo(p.x, p.y); sctx.stroke(); }
-    function endDraw() { drawing = false; }
-    c.addEventListener('mousedown', startDraw); c.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
-    c.addEventListener('touchstart', startDraw, { passive: false }); c.addEventListener('touchmove', moveDraw, { passive: false }); c.addEventListener('touchend', endDraw);
-    sigCanvasInitialized = true;
-}
-
-function clearVisitorSignature() {
-    const c = document.getElementById('visitorSigCanvas');
-    if (!c) return;
-    c.getContext('2d').clearRect(0, 0, c.width, c.height);
-    sigHasStroke = false;
-}
-
-function renderGuestbookList() {
-    const feed = document.getElementById('guestbookFeed');
-    if (!feed) return;
-    feed.innerHTML = guestbookEntries.map(item => `
-        <div class="guest-entry-card">
-            <div class="guest-entry-head"><span>${item.name}</span><span style="color:#D4AF37;">${item.rating}</span></div>
-            ${item.note ? `<div style="font-size:11px;color:#e2e8f0;line-height:1.5;">${item.note}</div>` : ''}
-            ${item.sig ? `<img src="${item.sig}" alt="توقيع ${item.name}" class="guest-sig-preview">` : ''}
-            <div style="font-size:9px;color:#94a3b8;margin-top:3px;">${item.date}</div>
-        </div>
-    `).join('');
-}
-
-function openGuestbookModal() {
-    const m = document.getElementById('guestbookModal');
-    if (m) m.classList.add('active');
-    initVisitorSigCanvas();
-    renderGuestbookList();
-}
-
-function saveVisitorGuestbook() {
-    const name = document.getElementById('gbNameInput').value.trim();
-    const rating = document.getElementById('gbRatingSelect').value;
-    const note = document.getElementById('gbNoteInput').value.trim();
-    if (!name) { showToast('يرجى كتابة اسمك الكريم أولاً'); return; }
-    const c = document.getElementById('visitorSigCanvas');
-    const sigData = (c && sigHasStroke) ? c.toDataURL('image/png') : '';
-    guestbookEntries.unshift({ name, rating, note, date: new Date().toLocaleDateString('ar-SA'), sig: sigData });
-    try { localStorage.setItem('ezwa_guestbook_v1', JSON.stringify(guestbookEntries)); } catch(e) {}
-    document.getElementById('gbNameInput').value = ''; document.getElementById('gbNoteInput').value = '';
-    clearVisitorSignature(); renderGuestbookList();
-    showToast('تم حفظ توقيعك وتقييمك في سجل الزوار ◈');
-}
-
-function openCustomOrderModal() {
-    const m = document.getElementById('customOrderModal');
-    if (m) m.classList.add('active');
-}
-
-async function submitCustomApparelOrder(e) {
-    e.preventDefault();
-    const btn = document.getElementById('coSubmitBtn');
-    btn.disabled = true; btn.innerText = 'جاري إرسال طلب التصميم الخاص...';
-    const pieceType = document.getElementById('coType').value;
-    const pieceSize = document.getElementById('coSize').value;
-    const pieceColor = document.getElementById('coColor').value.trim();
-    const mediaType = document.getElementById('coMediaType').value;
-    const mediaLink = document.getElementById('coMediaLink').value.trim() || 'سيتم الإرسال عبر واتساب';
-    const notes = document.getElementById('coNotes').value.trim();
-    const clientName = document.getElementById('coClientName').value.trim();
-    const clientPhone = document.getElementById('coClientPhone').value.trim();
-    try {
-        await fetch(STORE_CONFIG.formspreeEndpoint, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-                _subject: `طلب تصميم خاص مع NFC (${pieceType}) - ${clientName}`,
-                نوع_الطلب: 'تصميم حسب الطلب + برمجة بطاقة NFC', القطعة: pieceType, المقاس: pieceSize, اللون: pieceColor,
-                محتوى_بطاقة_NFC: mediaType, رابط_الفيديو_او_الصوت: mediaLink, تفاصيل_التصميم: notes,
-                اسم_العميل: clientName, رقم_الجوال: clientPhone
-            })
-        });
-    } catch (err) {}
-    btn.disabled = false; btn.innerText = 'إرسال الطلب ◈';
-    closeModal('customOrderModal');
-    showToast('تم استلام طلب التصميم الخاص وسنتواصل معك فوراً ◈');
-}
-
-const COLLECTOR_REGISTRY = {
-    "EZWA-001": { title: "إصدار المصمك المحدود — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (قصر المصمك — طباعة)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• الخامة: قطن 100% فاخر" },
-    "EZWA-199": { title: "إصدار عِزوة الملكي — Drop 01", details: "• القطعة: تيشيرت بوكس فيت (المصمك / EZWA — طباعة)<br>• حالة التوثيق: قطعة أصلية مسجّلة سحابياً بشريحة NFC في شريط السدو السفلي<br>• التغليف المعتمد: برواز الصورة المبتكر" }
-};
-
-function openCollectorVaultModal() {
-    const inp = document.getElementById('vaultSerialInput');
-    const card = document.getElementById('vaultResultCard');
-    const m = document.getElementById('collectorVaultModal');
-    if (inp) inp.value = '';
-    if (card) card.classList.remove('active');
-    if (m) m.classList.add('active');
-}
-
-function verifyCollectorSerial() {
-    const raw = document.getElementById('vaultSerialInput').value.trim().toUpperCase();
-    const card = document.getElementById('vaultResultCard');
-    const titleEl = document.getElementById('vaultEditionTitle');
-    const detEl = document.getElementById('vaultEditionDetails');
-    if (!raw) { showToast('أدخل الرقم التسلسلي الموجود على بطاقة القطعة'); return; }
-    const found = COLLECTOR_REGISTRY[raw];
-    if (found) { titleEl.innerText = found.title + ` (${raw})`; detEl.innerHTML = found.details; card.classList.add('active'); }
-    else if (raw.startsWith('EZWA-') || raw.startsWith('EZ-')) { titleEl.innerText = `إصدار عِزوة الموثّق (${raw})`; detEl.innerHTML = "• حالة القطعة: مسجّلة ضمن إصدارات عِزوة الأصلية المدمجة بتقنية NFC<br>• الخامة: قطن 100% — توثيق ملكية سحابي نشط."; card.classList.add('active'); }
-    else { titleEl.innerText = `الرقم (${raw}) غير مسجل`; detEl.innerHTML = "تأكد من كتابة الرقم التسلسلي بشكل صحيح كما يظهر عند مسح شريحة الـ NFC."; card.classList.add('active'); }
-}
+const ADMIN_PIN = "2026";
+const DEFAULT_WHATSAPP = "966502777884";
+const DEFAULT_IBAN = "SA6280000448608016270480";
+const DEFAULT_BENEFICIARY = "يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات";
+const DEFAULT_DOC_NO = "FL-749408046";
+const DEFAULT_VIP_CODE = "EZWA-VIP-101";
 
 const DEFAULT_PRODUCTS = [
     {
-        id: "ezwa-masmak-edition",
+        id: 1,
         cat: "tshirts",
-        nameAr: "تيشيرت بوكس فيت — المصمك",
-        nameEn: "EZWA Box Fit Tee — Masmak",
+        modelCode: "EZWA-01",
+        name: "تيشيرت بيج • طباعة أمامية",
+        nameEn: "Beige Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
         price: 199,
-        earlyAccessMode: "public",
+        colorName: "بيج",
         sizes: ["S", "M", "L", "XL"],
-        videoUrl: STORE_CONFIG.defaultProductVideo,
-        storyAr: "<strong>الخامة والطباعة:</strong> قطن 100% فاخر بقَصّة بوكس فيت مريحة وطباعة عالية الدقة.<br><strong>تقنية NFC:</strong> شريحة NFC مدمجة في السدو السفلي لتوثيق الملكية.<br><strong>القصة:</strong> مستوحى من رمزية قصر المصمك بهوية عِزوة المعاصرة، ويُغسل مقلوباً بماء بارد للحفاظ على الطباعة والسدو.",
-        storyEn: "100% Cotton Box Fit • Precision Print • NFC in bottom Sadu trim • Masmak Heritage Edition.",
-        descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 % • السعر 199 ﷼",
-        descEn: "Box Fit integrated with NFC • 100% Cotton • 199 SAR",
-        variants: [
-            {
-                colorAr: "برغندي",
-                colorEn: "Burgundy",
-                swatch: "#5a1a24",
-                bodyHex: "#5a1a24",
-                sleeveHex: "#5a1a24",
-                frontImage: "197057.png",
-                backImage: "197063.png",
-                image: "197057.png"
-            },
-            {
-                colorAr: "أسود",
-                colorEn: "Black",
-                swatch: "#151518",
-                bodyHex: "#151518",
-                sleeveHex: "#151518",
-                frontImage: "197067.png",
-                backImage: "197066.png",
-                image: "197067.png"
-            }
-        ]
+        img: "202030.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "قصة بوكسي فيت عصرية، طباعة عالية الدقة، وشريحة NFC مدمجة في السدو السفلي لتوثيق الملكية والوصول إلى المحتوى الرقمي.",
+        story: "إصدار بيج مستوحى من هدوء الكثبان النجدية بتوازن أنيق بين الكلاسيكية والحداثة، مع طباعة أمامية متقنة وشريحة NFC مدمجة في السدو السفلي."
+    },
+    {
+        id: 2,
+        cat: "tshirts",
+        modelCode: "EZWA-02",
+        name: "تيشيرت أسود • طباعة أمامية",
+        nameEn: "Black Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "أسود",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202013.png",
+        backImg: "202026.png",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "تيشيرت أسود بقصة بوكسي فيت وطباعة أمامية وخلفية دقيقة، مزود بشريحة NFC في السدو السفلي لفتح تجربة حصرية.",
+        story: "الأسود الليلي يمنح الحضور هيبة ووضوحاً، مع تفاصيل طباعية مدروسة وشريحة NFC مدمجة أسفل القطعة في السدو السفلي."
+    },
+    {
+        id: 3,
+        cat: "tshirts",
+        modelCode: "EZWA-03",
+        name: "تيشيرت أخضر • طباعة أمامية",
+        nameEn: "Green Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "أخضر",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202043.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "درجة خضراء مميزة بقصة بوكسي فيت مريحة وطباعة أمامية ثابتة مع شريحة NFC في السدو السفلي.",
+        story: "مستوحى من الواحات والانتماء الأصيل، يجمع بين الراحة اليومية والهوية الرقمية المدمجة في السدو السفلي."
+    },
+    {
+        id: 4,
+        cat: "tshirts",
+        modelCode: "EZWA-04",
+        name: "تيشيرت كحلي • طباعة أمامية",
+        nameEn: "Navy Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "كحلي",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202015.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون كحلي عميق بقصة بوكسي فيت وطباعة أمامية واضحة وشريحة NFC مدمجة في السدو السفلي.",
+        story: "تصميم يجمع بين رصانة الكحلي ودقة التفاصيل، مع بطاقة NFC مخفية في السدو السفلي للتحقق السريع."
+    },
+    {
+        id: 5,
+        cat: "tshirts",
+        modelCode: "EZWA-05",
+        name: "تيشيرت أبيض • طباعة أمامية",
+        nameEn: "White Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "أبيض",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202022.png",
+        backImg: "202031.png",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "أبيض نقي بقصة بوكسي فيت وطباعة أمامية وخلفية أنيقة وشريحة NFC مدمجة في السدو السفلي.",
+        story: "نقاء اللون الأبيض يبرز تفاصيل الطباعة وقصة البوكسي فيت، مع تجربة NFC مدمجة في السدو السفلي."
+    },
+    {
+        id: 6,
+        cat: "tshirts",
+        modelCode: "EZWA-06",
+        name: "تيشيرت سماوي • طباعة أمامية",
+        nameEn: "Sky Blue Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "سماوي",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202032.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون سماوي منعش بقصة بوكسي فيت وطباعة أمامية دقيقة وشريحة NFC في السدو السفلي.",
+        story: "إطلالة خفيفة وعصرية بلون سماوي مميز يرافقك في مشاويرك اليومية مع شريحة NFC في السدو السفلي."
+    },
+    {
+        id: 7,
+        cat: "tshirts",
+        modelCode: "EZWA-07",
+        name: "تيشيرت زيتوني • طباعة أمامية",
+        nameEn: "Olive Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "زيتوني",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202036.png",
+        backImg: "202039.png",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون زيتوني أنيق بقصة بوكسي فيت وطباعة أمامية وخلفية متقنة وشريحة NFC في السدو السفلي.",
+        story: "درجة زيتونية غنية تمنح القطعة طابعاً عملياً فاخراً مع NFC في السدو السفلي."
+    },
+    {
+        id: 8,
+        cat: "tshirts",
+        modelCode: "EZWA-08",
+        name: "تيشيرت أحمر • طباعة أمامية",
+        nameEn: "Red Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "أحمر",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202038.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون أحمر جريء بقصة بوكسي فيت وطباعة أمامية واضحة وشريحة NFC مدمجة في السدو السفلي.",
+        story: "حضور لافت بلون أحمر مدروس وقصة بوكسي فيت مع شريحة NFC في السدو السفلي."
+    },
+    {
+        id: 9,
+        cat: "tshirts",
+        modelCode: "EZWA-09",
+        name: "تيشيرت عنابي • طباعة أمامية",
+        nameEn: "Burgundy Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "عنابي",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202042.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون عنابي فاخر بقصة بوكسي فيت وطباعة أمامية أنيقة وشريحة NFC مدمجة في السدو السفلي.",
+        story: "عنابي عميق يجمع بين الفخامة والبساطة، مزود بشريحة NFC في السدو السفلي."
+    },
+    {
+        id: 10,
+        cat: "tshirts",
+        modelCode: "EZWA-10",
+        name: "تيشيرت رمادي • طباعة أمامية",
+        nameEn: "Grey Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "رمادي",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202044.png",
+        backImg: "",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون رمادي متوازن بقصة بوكسي فيت وطباعة أمامية دقيقة وشريحة NFC في السدو السفلي.",
+        story: "رمادي عملي يسهل تنسيقه مع مختلف الإطلالات، مع شريحة NFC مدمجة في السدو السفلي."
+    },
+    {
+        id: 11,
+        cat: "tshirts",
+        modelCode: "EZWA-11",
+        name: "تيشيرت رصاصي • طباعة أمامية",
+        nameEn: "Charcoal Tee • Front Print",
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price: 199,
+        colorName: "رصاصي",
+        sizes: ["S", "M", "L", "XL"],
+        img: "202046.png",
+        backImg: "202048.png",
+        videoUrl: "",
+        earlyAccess: "public",
+        specs: "لون رصاصي داكن بقصة بوكسي فيت وطباعة أمامية وخلفية دقيقة وشريحة NFC في السدو السفلي.",
+        story: "رصاصي أنيق بقصة بوكسي فيت وشريحة NFC مدمجة في السدو السفلي."
     }
 ];
+
+const COLLECTOR_VAULT_ITEMS = {
+    "EZWA-001": {
+        title: "إصدار المصمك الذهبي #001",
+        details: "المالك: مقتني معتمد • التاريخ: 2026 • شريحة NFC: مفعّلة في السدو السفلي • الحالة: أصلية 100%"
+    },
+    "EZWA-014": {
+        title: "تيشيرت بيج بوكسي فيت #014",
+        details: "المالك: مقتني معتمد • التاريخ: 2026 • شريحة NFC: مفعّلة في السدو السفلي • الحالة: أصلية 100%"
+    }
+};
 
 const DEFAULT_VIP_MEMBERS = [
     {
         id: "EZWA-VIP-101",
-        name: "نواف العتيبي",
-        joinDate: "2026/12/01",
-        discount: 15
+        name: "نبيل النمر",
+        discount: 15,
+        joinDate: "2026/10/01"
     }
 ];
 
-let PRODUCTS = [];
-try { const savedProds = localStorage.getItem('ezwa_retail_products_v15'); PRODUCTS = savedProds ? JSON.parse(savedProds) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); } catch(e) { PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
-
-let vipMembers = [];
-try { const rawVip = localStorage.getItem('ezwa_vip_members_v1'); vipMembers = rawVip ? JSON.parse(rawVip) : JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS)); } catch(e) { vipMembers = JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS)); }
-
-let activeVipMember = null;
-try { const rawActiveVip = sessionStorage.getItem('ezwa_active_vip_v1'); if (rawActiveVip) activeVipMember = JSON.parse(rawActiveVip); } catch(e) {}
-
-let savedOrders = [];
-try { const rawOrders = localStorage.getItem('ezwa_store_orders_v1'); if (rawOrders) savedOrders = JSON.parse(rawOrders); } catch(e) {}
-
-async function persistProductsState() {
-    try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
-    await cloudFetchPut('products', PRODUCTS);
-}
-
-async function persistVipMembersState() {
-    try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
-    await cloudFetchPut('vipMembers', vipMembers);
-}
-
-async function syncCloudStoreData() {
-    const cloudProds = await cloudFetchGet('products');
-    if (Array.isArray(cloudProds) && cloudProds.length) {
-        PRODUCTS = cloudProds;
-        try { localStorage.setItem('ezwa_retail_products_v15', JSON.stringify(PRODUCTS)); } catch(e) {}
-        renderProducts();
-    }
-    const cloudVip = await cloudFetchGet('vipMembers');
-    if (Array.isArray(cloudVip) && cloudVip.length) {
-        vipMembers = cloudVip;
-        try { localStorage.setItem('ezwa_vip_members_v1', JSON.stringify(vipMembers)); } catch(e) {}
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const vipParam = params.get('vip');
-            if (vipParam) {
-                const found = vipMembers.find(m => m.id.toUpperCase() === vipParam.toUpperCase());
-                if (found) activeVipMember = found;
-            }
-        } catch(e) {}
-        syncVipSessionUI();
-    }
-}
-
-let selectedCardVariantIdx = {}, currentLang = 'ar', currentCat = 'all', cart = [];
-let activeModalProduct = null, activeModalVarIdx = 0, activeModalSize = 'L', activeModalQty = 1;
-let activeZoomProdId = null, activeZoomVarIdx = 0, activeZoomSide = 'front', activeZoomMode = 'photo', customUploadedVideoUrl = '';
-let isVoiceMuted = false, pendingPinTarget = 'store_mgmt';
-
-const advisorContext = {
-    turns: [],
-    lastProductId: null,
-    lastVarIdx: 0,
-    lastSize: 'L',
-    lastTopic: 'general'
+let storeState = {
+    lang: "ar",
+    category: "all",
+    storeTitle: "عِـزوة — EZWA",
+    whatsapp: DEFAULT_WHATSAPP,
+    products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+    cart: [],
+    orders: [],
+    guestbook: [],
+    vipMembers: JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS)),
+    activeVipId: "",
+    appliedCode: "",
+    discountPct: 0,
+    lastInvoice: null,
+    advisorHistory: []
 };
 
-function syncVipSessionUI() {
-    const banner = document.getElementById('vipActiveBanner');
-    const bannerTxt = document.getElementById('vipBannerText');
-    const mini = document.getElementById('vipStatusMini');
-    if (activeVipMember) {
-        if (banner) banner.classList.add('active');
-        if (bannerTxt) bannerTxt.innerText = `👑 VIP: ${activeVipMember.name} (${activeVipMember.discount}% خصم)`;
-        if (mini) mini.innerText = `عضوية VIP: ${activeVipMember.id}`;
-    } else {
-        if (banner) banner.classList.remove('active');
-        if (mini) mini.innerText = 'عضوية VIP: غير مفعّلة';
-    }
+let currentProductModal = null;
+let currentModalQty = 1;
+let currentModalSize = "L";
+let pendingPinTarget = null;
+let lastOrderWhatsAppText = "";
+let receiptBase64Data = "";
+let receiptFileNameStr = "";
+let isVoiceMuted = false;
+let isListening = false;
+let recognition = null;
+let activeZoomProduct = null;
+let zoomSideState = "front";
+let zoomModeState = "side";
+let isZoomedIn = false;
+const productLocalVideos = {};
+const HUB_SLIDES = [
+    { src: "ezwa-identity.mp4", label: "◈ هوية عِزوة الملكية • EZWA ◈" },
+    { src: "masmak-collection.mp4", label: "◈ تشكيلة المصمك • MASMAK COLLECTION ◈" }
+];
+let currentHubSlideIndex = 0;
+
+function loadStoreState() {
     try {
-        if (activeVipMember) sessionStorage.setItem('ezwa_active_vip_v1', JSON.stringify(activeVipMember));
-        else sessionStorage.removeItem('ezwa_active_vip_v1');
-    } catch(e) {}
-    renderProducts();
-    updateCartUI();
-}
-
-function activateVipMemberByCode(codeOverride) {
-    const inp = document.getElementById('vipActivateCodeInput');
-    const code = (codeOverride || (inp ? inp.value : '') || '').trim().toUpperCase();
-    if (!code) { showToast('أدخل رقم العضوية أولاً'); return; }
-    const found = vipMembers.find(m => m.id.toUpperCase() === code);
-    if (!found) { showToast('رقم العضوية غير مسجل'); return; }
-    activeVipMember = found;
-    syncVipSessionUI();
-    renderVipCardSheet(found);
-    showToast(`تم تفعيل عضوية VIP للمميز ${found.name} ◈`);
-}
-
-function clearVipSession() {
-    activeVipMember = null;
-    syncVipSessionUI();
-    showToast('تم إلغاء تفعيل عضوية VIP');
-}
-
-function buildVipVerifyUrl(memberId) {
-    const base = window.location.href.split('#')[0].split('?')[0];
-    return `${base}?vip=${encodeURIComponent(memberId)}`;
-}
-
-function renderVipCardSheet(member) {
-    const container = document.getElementById('vipCardPreviewContainer');
-    if (!container) return;
-    const target = member || activeVipMember || vipMembers[0];
-    if (!target) {
-        container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px;">أدخل رقم عضوية VIP لتفعيلها.</div>`;
-        return;
-    }
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&color=D4AF37&bgcolor=070709&data=${encodeURIComponent(buildVipVerifyUrl(target.id))}`;
-    container.innerHTML = `
-        <div class="vip-card-sheet">
-            <span class="vip-card-badge">EZWA VIP MEMBER</span>
-            <img src="ezwa-logo.png" alt="عِزوة" class="vip-card-logo" onerror="this.style.display='none';">
-            <div class="vip-card-member-name">${target.name}</div>
-            <div class="vip-card-member-id">${target.id}</div>
-            <div class="vip-card-meta-grid">
-                <div><span>الخصم</span><strong>${target.discount}%</strong></div>
-                <div><span>الانضمام</span><strong>${target.joinDate}</strong></div>
-                <div><span>الحالة</span><strong>نشط</strong></div>
-            </div>
-            <img src="${qrSrc}" alt="QR العضوية" class="vip-card-qr">
-            <div class="vip-card-footer">وصول مبكر للإصدارات وتوثيق NFC في السدو السفلي • صادرة من متجر عزوة</div>
-        </div>
-    `;
-}
-
-function openVipCardModal() {
-    const inp = document.getElementById('vipActivateCodeInput');
-    if (inp && activeVipMember) inp.value = activeVipMember.id;
-    renderVipCardSheet(activeVipMember || vipMembers[0]);
-    document.getElementById('vipCardModal').classList.add('active');
-}
-
-function copyVipLink() {
-    const target = activeVipMember || vipMembers[0];
-    if (!target) return;
-    navigator.clipboard.writeText(buildVipVerifyUrl(target.id)).then(() => showToast('تم نسخ رابط تفعيل العضوية ◈'));
-}
-
-function shareVipCardWhatsapp() {
-    const target = activeVipMember || vipMembers[0];
-    if (!target) return;
-    const msg = `بطاقة عضوية VIP — متجر عِزوة (EZWA)\nالاسم: ${target.name}\nرقم العضوية: ${target.id}\nتاريخ الانضمام: ${target.joinDate}\nرابط التفعيل: ${buildVipVerifyUrl(target.id)}\nصادرة من متجر عزوة`;
-    window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-}
-
-function playCuteRobotChime() {
-    try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        [560, 840].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + i * 0.075);
-            gain.gain.setValueAtTime(0.06, now + i * 0.075);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.12);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.075);
-            osc.stop(now + i * 0.075 + 0.12);
-        });
+        const saved = localStorage.getItem("ezwa_store_state_v3");
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            storeState = { ...storeState, ...parsed };
+            if (!Array.isArray(storeState.products) || storeState.products.length === 0) {
+                storeState.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            } else {
+                storeState.products = storeState.products.map((p, idx) => ({
+                    ...p,
+                    modelCode: p.modelCode || ("EZWA-" + String(idx + 1).padStart(2, "0"))
+                }));
+            }
+            if (!Array.isArray(storeState.cart)) storeState.cart = [];
+            if (!Array.isArray(storeState.orders)) storeState.orders = [];
+            if (!Array.isArray(storeState.guestbook)) storeState.guestbook = [];
+            if (!Array.isArray(storeState.vipMembers) || storeState.vipMembers.length === 0) {
+                storeState.vipMembers = JSON.parse(JSON.stringify(DEFAULT_VIP_MEMBERS));
+            }
+            if (!Array.isArray(storeState.advisorHistory)) storeState.advisorHistory = [];
+        }
     } catch (e) {}
 }
 
-function playRobotSynthPulse(durationSec = 0.45, baseFreq = 320) {
+function saveStoreState() {
     try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        const carrier = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const mainGain = ctx.createGain();
-
-        carrier.type = 'sawtooth';
-        carrier.frequency.setValueAtTime(baseFreq, now);
-        carrier.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + durationSec * 0.5);
-        carrier.frequency.exponentialRampToValueAtTime(baseFreq * 0.9, now + durationSec);
-
-        lfo.type = 'square';
-        lfo.frequency.setValueAtTime(18, now);
-        lfoGain.gain.setValueAtTime(65, now);
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(carrier.frequency);
-
-        mainGain.gain.setValueAtTime(0.001, now);
-        mainGain.gain.linearRampToValueAtTime(0.05, now + 0.03);
-        mainGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
-
-        carrier.connect(mainGain);
-        mainGain.connect(ctx.destination);
-
-        carrier.start(now);
-        lfo.start(now);
-        carrier.stop(now + durationSec + 0.02);
-        lfo.stop(now + durationSec + 0.02);
+        const toSave = {
+            ...storeState,
+            products: storeState.products.map(p => ({
+                ...p,
+                img: (p.img && p.img.startsWith("data:")) ? (p.fallbackImg || "202030.png") : p.img,
+                backImg: (p.backImg && p.backImg.startsWith("data:")) ? "" : p.backImg
+            }))
+        };
+        localStorage.setItem("ezwa_store_state_v3", JSON.stringify(toSave));
     } catch (e) {}
 }
 
-function speakAiVoice(plainText) {
-    setHostSpeakingPulse(true);
-    if (isVoiceMuted) {
-        setTimeout(() => setHostSpeakingPulse(false), 1800);
-        return;
-    }
-
-    const cleanText = String(plainText || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!cleanText) {
-        setHostSpeakingPulse(false);
-        return;
-    }
-
-    playRobotSynthPulse(0.38, 340);
-
-    if (!('speechSynthesis' in window)) {
-        setTimeout(() => setHostSpeakingPulse(false), 2000);
-        return;
-    }
-
-    try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        utter.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
-        utter.rate = 1.12;
-        utter.pitch = 1.65;
-
-        const voices = window.speechSynthesis.getVoices() || [];
-        const preferred = voices.find(v =>
-            /robot|bot|google|microsoft|siri|zira|david|ar/i.test(v.name) &&
-            v.lang.toLowerCase().startsWith(currentLang === 'ar' ? 'ar' : 'en')
-        );
-        if (preferred) utter.voice = preferred;
-
-        utter.onstart = () => {
-            document.getElementById('voiceWaveBars')?.classList.add('speaking');
-            setHostSpeakingPulse(true);
-        };
-        utter.onend = () => {
-            document.getElementById('voiceWaveBars')?.classList.remove('speaking');
-            setHostSpeakingPulse(false);
-        };
-        utter.onerror = () => {
-            document.getElementById('voiceWaveBars')?.classList.remove('speaking');
-            setHostSpeakingPulse(false);
-        };
-
-        window.speechSynthesis.speak(utter);
-    } catch (e) {
-        setHostSpeakingPulse(false);
-    }
+function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
 }
 
-function stopAiVoice() {
-    setHostSpeakingPulse(false);
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {}
-}
-
-function toggleVoiceMute() {
-    isVoiceMuted = !isVoiceMuted;
-    document.getElementById('muteToggleBtn').innerText = isVoiceMuted ? '🔇' : '🔊';
-    if (isVoiceMuted) stopAiVoice();
-    else speakAiVoice('تم تفعيل الصوت، تفضل بسؤالي');
-}
-
-function startVoiceRecognition() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { showToast('المتصفح لا يدعم المايكروفون، استخدم الأزرار السريعة'); return; }
-    stopAiVoice();
-    const rec = new SpeechRec(); rec.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
-    const btn = document.getElementById('micSpeakBtn'), lbl = document.getElementById('micBtnLabel');
-    rec.onstart = () => { btn.classList.add('listening'); lbl.innerText = 'أستمع إليك الآن...'; document.getElementById('voiceWaveBars').classList.add('speaking'); setHostSpeakingPulse(true); };
-    rec.onresult = (event) => handleSpokenQuery(event.results[0][0].transcript);
-    rec.onend = () => { btn.classList.remove('listening'); lbl.innerText = 'تحدّث بصوتك'; document.getElementById('voiceWaveBars').classList.remove('speaking'); setHostSpeakingPulse(false); };
-    rec.start();
-}
-
-function resolveProductFromQuery(q) {
-    for (let i = 0; i < PRODUCTS.length; i++) {
-        const p = PRODUCTS[i];
-        const tokens = (p.nameAr || '').split(/[\s—\-]+/).filter(w => w.length >= 3);
-        if (tokens.some(t => q.includes(t.toLowerCase()))) return p;
-    }
-    if (advisorContext.lastProductId) {
-        return PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
-    }
-    return PRODUCTS[0];
-}
-
-function handleSpokenQuery(text) {
-    const q = text.toLowerCase();
-    const targetProd = resolveProductFromQuery(q);
-    if (targetProd) advisorContext.lastProductId = targetProd.id;
-
-    let chosenSize = advisorContext.lastSize || 'L';
-    if (q.includes('سمول') || q.includes('small') || /\bs\b/.test(q)) chosenSize = 'S';
-    else if (q.includes('ميديم') || q.includes('وسط') || /\bm\b/.test(q)) chosenSize = 'M';
-    else if (q.includes('اكس لارج') || q.includes('إكس لارج') || q.includes('xl')) chosenSize = 'XL';
-    else if (q.includes('لارج') || q.includes('كبير') || /\bl\b/.test(q)) chosenSize = 'L';
-    advisorContext.lastSize = chosenSize;
-
-    advisorContext.turns.push({ role: 'user', text, productId: targetProd ? targetProd.id : null, size: chosenSize });
-
-    if (q.includes('افتح') || q.includes('اعرض') || q.includes('وجهني') || q.includes('صفحة') || q.includes('المنتج')) {
-        const reply = `أوجّهك الآن إلى <strong>${targetProd.nameAr}</strong> لاستعراض المقاسات والتفاصيل.`;
-        advisorContext.turns.push({ role: 'bot', text: reply });
-        appendAiChat(text, reply);
-        speakAiVoice(`أوجّهك الآن إلى ${targetProd.nameAr}.`);
-        setTimeout(() => { closeAiModal(); openProductModal(targetProd.id, advisorContext.lastVarIdx || 0); }, 750);
-        return;
-    }
-
-    if (q.includes('أضف') || q.includes('اضف') || q.includes('ابي') || q.includes('أبي') || q.includes('اطلب') || q.includes('سلة')) {
-        const vIdx = selectedCardVariantIdx[targetProd.id] || 0;
-        const activeVar = targetProd.variants[vIdx] || targetProd.variants[0];
-        const cartKey = `${targetProd.id}__${vIdx}__${chosenSize}`;
-        const existing = cart.find(i => i.cartKey === cartKey);
-        if (existing) existing.qty += 1;
-        else cart.push({ cartKey, id: targetProd.id, nameAr: targetProd.nameAr, nameEn: targetProd.nameEn, colorAr: activeVar.colorAr, colorEn: activeVar.colorEn, size: chosenSize, price: targetProd.price, qty: 1 });
-        updateCartUI();
-        const reply = `أضفت <strong>${targetProd.nameAr}</strong> مقاس <strong style="color:#f5d69c;">${chosenSize}</strong> إلى سلتك بناءً على حديثنا.<br><button type="button" class="primary-holo-btn" style="padding:6px;font-size:10.5px;margin-top:6px;" onclick="closeAiModal();openCartModal();">🛒 افتح السلة الآن</button>`;
-        advisorContext.turns.push({ role: 'bot', text: reply });
-        appendAiChat(text, reply);
-        speakAiVoice(`تمت إضافة ${targetProd.nameAr} مقاس ${chosenSize} إلى سلتك.`);
-        return;
-    }
-
-    if (q.includes('مقاس') || q.includes('طول') || q.includes('وزن')) {
-        document.getElementById('sizeCalcBox').classList.add('active');
-        advisorContext.lastTopic = 'sizing';
-        const reply = `نحن نتحدث عن <strong>${targetProd.nameAr}</strong>؛ أدخل طولك ووزنك لأحسب لك المقاس الأنسب فوراً.`;
-        appendAiChat(text, reply); speakAiVoice(reply);
-    } else if (q.includes('nfc') || q.includes('شريحة') || q.includes('سدو')) {
-        advisorContext.lastTopic = 'nfc';
-        askAiTopic('nfc', text);
-    } else if (q.includes('برواز') || q.includes('غسيل')) {
-        advisorContext.lastTopic = 'frame';
-        askAiTopic('frame', text);
-    } else {
-        askAiTopic('outfit', text);
-    }
-}
-
-function getHologramSvg(cat, variant) {
-    const body = (variant && variant.bodyHex) ? variant.bodyHex : '#151518';
-    return `<svg viewBox="0 0 140 140" fill="none"><path d="M45 26L58 20C62 26 78 26 82 20L95 26L118 44L106 64L92 55V116H48V55L34 64L22 44L45 26Z" fill="${body}" stroke="#D4AF37" stroke-width="2.2"/><text x="70" y="63" fill="#f5d69c" font-size="8" font-weight="bold" text-anchor="middle">عزوة</text></svg>`;
-}
-
-function getVariantSideImage(v, side) {
-    if (!v) return '';
-    if (side === 'back') return v.backImage || v.image || v.frontImage || '';
-    return v.frontImage || v.image || v.backImage || '';
-}
-
-function renderVariantVisual(prod, varIdx, side = 'front') {
-    const v = (prod.variants || [])[varIdx] || (prod.variants || [])[0] || { bodyHex: '#151518', image: '' };
-    const imgSrc = getVariantSideImage(v, side);
-    const fallbackSvg = getHologramSvg(prod.cat, v).replace(/"/g, "'");
-    if (imgSrc && imgSrc.trim() !== '') return `<img src="${imgSrc}" alt="${prod.nameAr}" onerror="this.outerHTML=\`${fallbackSvg}\`">`;
-    return getHologramSvg(prod.cat, v);
-}
-
-function renderProducts() {
-    const grid = document.getElementById('productsGrid');
-    if (!grid) return;
-    const byCat = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
-    const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
-    let cardsHtml = '';
-    let hasTeaser = false;
-
-    byCat.forEach(p => {
-        const mode = p.earlyAccessMode || 'public';
-        const isVip = Boolean(activeVipMember);
-        if (mode !== 'public' && !isVip) {
-            if (mode === 'teaser') hasTeaser = true;
-            return;
-        }
-        const variants = (p.variants && p.variants.length) ? p.variants : [{}];
-        variants.forEach((activeVar, vIdx) => {
-            const name = currentLang === 'ar' ? p.nameAr : (p.nameEn || p.nameAr);
-            const colorLabel = activeVar ? (currentLang === 'ar' ? activeVar.colorAr : activeVar.colorEn) : '';
-            const sizesTxt = (p.sizes || ["S","M","L","XL"]).join(' • ');
-            const vipTag = (mode !== 'public' && isVip) ? ' • VIP' : '';
-            cardsHtml += `
-            <div class="product-holo-stage">
-                <div class="product-top-hud">
-                    <button type="button" class="zoom-micro-btn" onclick="openZoomLightbox('${p.id}', ${vIdx})">🔍</button>
-                    <span class="nfc-micro-chip">NFC${vipTag} ◈</span>
-                </div>
-                <div class="product-floater-visual" id="vis-${p.id}-${vIdx}" onclick="openZoomLightbox('${p.id}', ${vIdx})">${renderVariantVisual(p, vIdx, 'front')}</div>
-                <div class="product-holo-beam"></div><div class="product-holo-pad"></div>
-                <div class="product-holo-meta" onclick="openProductModal('${p.id}', ${vIdx})">
-                    <div class="product-holo-name">${name}</div>
-                    <div class="product-holo-bundle">${colorLabel ? colorLabel + ' • ' : ''}<span dir="ltr">${sizesTxt}</span></div>
-                    <div class="product-holo-price">${p.price} ${curr}</div>
-                </div>
-            </div>`;
-        });
-    });
-
-    if (hasTeaser) {
-        cardsHtml += `
-            <div class="vip-teaser-card">
-                <div style="text-align:start;">
-                    <div style="font-size:12px;font-weight:900;color:var(--gold-light);">👑 إصدار مبكر متاح لأعضاء VIP</div>
-                    <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">فعّل رقم عضويتك لعرض الإصدار الحصري قبل طرحه للجميع.</div>
-                </div>
-                <button type="button" class="copy-iban-btn" onclick="openVipCardModal()">تفعيل VIP</button>
-            </div>
-        `;
-    }
-
-    grid.innerHTML = cardsHtml;
-}
-
-function selectCategory(cat, el) {
-    currentCat = cat;
-    document.querySelectorAll('.cat-holo-unit').forEach(u => u.classList.remove('active'));
-    if (el) el.classList.add('active');
-    renderProducts();
-}
-
-function openReturnPolicyModal() { document.getElementById('returnPolicyModal').classList.add('active'); }
-function openAiAssistantModal() {
-    document.getElementById('aiModal').classList.add('active');
-    attachHoloScannerAndParticles(document.getElementById('hostPhotoHoloStage'));
-    speakAiVoice(advisorContext.turns.length ? 'أهلاً بعودتك، نكمل حديثنا عن تشكيل عِزوة.' : 'حياك الله في عِزوة، كيف أساعدك؟');
-}
-function closeAiModal() { stopAiVoice(); closeModal('aiModal'); }
-function toggleSizeCalc() { document.getElementById('sizeCalcBox').classList.toggle('active'); }
-function appendAiChat(userTxt, botHtml) { const f = document.getElementById('aiChatFeed'); f.innerHTML += `<div class="ai-user-bubble">${userTxt}</div><div class="ai-msg-bubble">${botHtml}</div>`; f.scrollTop = f.scrollHeight; }
-
-function calculateSmartSize() {
-    const h = Number(document.getElementById('userHeightInput').value) || 175;
-    const w = Number(document.getElementById('userWeightInput').value) || 74;
-    const order = ['S', 'M', 'L', 'XL'];
-    let idx = w < 62 && h < 172 ? 0 : (w < 75 && h < 178 ? 1 : (w < 90 ? 2 : 3));
-    const finalSize = order[idx];
-    advisorContext.lastSize = finalSize;
-    appendAiChat(`الطول: ${h} سم | الوزن: ${w} كجم`, `مقاسك المثالي في <strong>عِزوة</strong> هو <strong style="color:#f5d69c;">${finalSize}</strong> • قصة بوكس فيت مدمج بـ NFC في السدو السفلي<br><button type="button" class="cyan-holo-btn" style="padding:6px;font-size:11px;margin-top:6px;" onclick="applyRecommendedSize('${finalSize}')">اعتماد مقاس ${finalSize} وفتح القطعة ◈</button>`);
-    speakAiVoice(`مقاسك المثالي في عِزوة هو ${finalSize}.`);
-    document.getElementById('sizeCalcBox').classList.remove('active');
-}
-
-function applyRecommendedSize(size) {
-    activeModalSize = size;
-    advisorContext.lastSize = size;
-    closeAiModal();
-    const target = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
-    if (target) { openProductModal(target.id, advisorContext.lastVarIdx || 0); selectModalSize(size); }
-}
-
-function askAiTopic(topic, customUserText) {
-    const prod = PRODUCTS.find(p => p.id === advisorContext.lastProductId) || PRODUCTS[0];
-    if (topic === 'nfc') {
-        const r = 'كل قطعة مزوّدة بشريحة NFC في السدو السفلي لتوثيق الملكية سحابياً، ومقاومة للغسيل.';
-        appendAiChat(customUserText || 'ميزة NFC', r); speakAiVoice(r);
-    } else if (topic === 'frame') {
-        const r = 'تغليف البرواز المبتكر بديل فاخر للإهداء، ويُغسل التيشيرت مقلوباً بماء بارد.';
-        appendAiChat(customUserText || 'البرواز والغسيل', r); speakAiVoice(r);
-    } else {
-        appendAiChat(customUserText || 'ترشيح وتوجيه', `أرشّح لك <strong>${prod.nameAr}</strong> (${prod.price} ر.س) بمقاس <strong>${advisorContext.lastSize}</strong>.<br><button type="button" class="primary-holo-btn" style="padding:7px;font-size:11px;margin-top:6px;" onclick="closeAiModal();openProductModal('${prod.id}', 0);">↗ توجيهي لصفحة القطعة</button>`);
-        speakAiVoice(`أرشّح لك ${prod.nameAr}. يمكنك الانتقال إلى صفحة القطعة مباشرة.`);
-    }
-}
-
-function setZoomTabActive(tabId) {
-    ['zoomSideToggleBtn', 'zoomHotspotsBtn', 'zoomVideoBtn', 'zoomStoryBtn'].forEach(id => {
-        const btn = document.getElementById(id);
-        if (btn) btn.classList.toggle('active', id === tabId);
-    });
-}
-
-function renderZoomContent() {
-    const prod = PRODUCTS.find(p => p.id === activeZoomProdId) || PRODUCTS[0];
-    if (!prod) return;
-    const activeVar = (prod.variants || [])[activeZoomVarIdx] || (prod.variants || [])[0];
-    const stage = document.getElementById('zoomStageArea');
-    const wrap = document.getElementById('zoomMediaWrap');
-    const hotspot = document.getElementById('zoomHotspotTag');
-    const titlePill = document.getElementById('zoomTitlePill');
-
-    stage.classList.remove('zoomed-in');
-    const colorTxt = activeVar ? ` (${activeVar.colorAr})` : '';
-    titlePill.innerText = `${prod.nameAr}${colorTxt}`;
-
-    if (activeZoomMode === 'hotspots') {
-        setZoomTabActive('zoomHotspotsBtn');
-        hotspot.innerText = '📍 اضغط على أي مستطيل وصف لفتح صورة أو فيديو أوضح';
-        const pinsHtml = activeZoomSide === 'back'
-            ? `<button type="button" class="ezwa-callout to-left" style="top:38%;left:50%;" onclick="event.stopPropagation();openEzwaPinModal('backprint')">
-                <span class="ezwa-target-dot"></span>
-                <span class="ezwa-leader-line"></span>
-                <span class="ezwa-label-box">الطبعة الخلفية</span>
-               </button>`
-            : `<button type="button" class="ezwa-callout to-left" style="top:42.5%;left:61.5%;" onclick="event.stopPropagation();openEzwaPinModal('print')">
-                <span class="ezwa-target-dot"></span>
-                <span class="ezwa-leader-line"></span>
-                <span class="ezwa-label-box">طباعة الشعار</span>
-               </button>
-               <button type="button" class="ezwa-callout to-left" style="top:52.5%;left:68%;" onclick="event.stopPropagation();openEzwaPinModal('sleeve')">
-                <span class="ezwa-target-dot"></span>
-                <span class="ezwa-leader-line"></span>
-                <span class="ezwa-label-box">سدو الكم</span>
-               </button>
-               <button type="button" class="ezwa-callout to-right" style="top:65.5%;right:62%;" onclick="event.stopPropagation();openEzwaPinModal('nfc')">
-                <span class="ezwa-target-dot"></span>
-                <span class="ezwa-leader-line"></span>
-                <span class="ezwa-label-box">السدو السفلي NFC</span>
-               </button>`;
-
-        wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
-            ${renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide)}
-            ${pinsHtml}
-        </div>`;
-        return;
-    }
-
-    if (activeZoomMode === 'video') {
-        setZoomTabActive('zoomVideoBtn');
-        const src = customUploadedVideoUrl || prod.videoUrl || STORE_CONFIG.defaultProductVideo;
-        hotspot.innerText = '🎬 فيديو القطعة • اضغط «رفع فيديو» لتجربة ملف من جهازك';
-        wrap.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;">
-            <video src="${src}" controls autoplay playsinline style="width:100%;max-height:78%;border-radius:12px;background:#050507;"></video>
-            <button type="button" class="tool-pill-btn" onclick="event.stopPropagation();document.getElementById('productLocalVideoPicker').click()">📁 رفع فيديو من جهازي</button>
-        </div>`;
-        return;
-    }
-
-    if (activeZoomMode === 'story') {
-        setZoomTabActive('zoomStoryBtn');
-        hotspot.innerText = '📜 الخامة والقصة • عِزوة EZWA';
-        const storyHtml = prod.storyAr || `<strong>الخامة:</strong> قطن 100% بقَصّة بوكس فيت وطباعة دقيقة.<br><strong>NFC:</strong> مدمج في السدو السفلي.<br><strong>القصة:</strong> ${prod.descAr}`;
-        wrap.innerHTML = `<div class="zoom-story-card" onclick="event.stopPropagation()">${storyHtml}</div>`;
-        return;
-    }
-
-    setZoomTabActive('zoomSideToggleBtn');
-    const sideLabel = activeZoomSide === 'front' ? 'الواجهة الأمامية' : 'التصميم الخلفي';
-    hotspot.innerText = `◈ ${sideLabel} • قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %`;
-    wrap.innerHTML = renderVariantVisual(prod, activeZoomVarIdx, activeZoomSide);
-}
-
-function openZoomLightbox(prodId, varIdx) {
-    const prod = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
-    if (!prod) return;
-    activeZoomProdId = prod.id;
-    advisorContext.lastProductId = prod.id;
-    activeZoomVarIdx = varIdx || 0;
-    activeZoomSide = 'front';
-    activeZoomMode = 'photo';
-    renderZoomContent();
-    document.getElementById('zoomLightbox').classList.add('active');
-}
-
-function handleZoomStageClick() {
-    if (activeZoomMode === 'photo') {
-        document.getElementById('zoomStageArea').classList.toggle('zoomed-in');
-    }
-}
-
-function toggleZoomSide() {
-    activeZoomMode = 'photo';
-    activeZoomSide = activeZoomSide === 'front' ? 'back' : 'front';
-    renderZoomContent();
-}
-
-function openZoomHotspotsMode() {
-    activeZoomMode = 'hotspots';
-    renderZoomContent();
-}
-
-function openZoomVideoMode() {
-    activeZoomMode = 'video';
-    renderZoomContent();
-}
-
-function handleProductLocalVideo(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    customUploadedVideoUrl = URL.createObjectURL(file);
-    activeZoomMode = 'video';
-    renderZoomContent();
-    showToast('تم تحميل فيديو القطعة من جهازك ◈');
-}
-
-function openZoomStoryMode() {
-    activeZoomMode = 'story';
-    renderZoomContent();
-}
-
-function closeZoomLightbox() {
-    const vid = document.querySelector('#zoomMediaWrap video');
-    if (vid) vid.pause();
-    document.getElementById('zoomLightbox').classList.remove('active');
-    document.getElementById('zoomStageArea').classList.remove('zoomed-in');
-}
-
-function openOrderFromZoom() {
-    const pid = activeZoomProdId;
-    const vIdx = activeZoomVarIdx;
-    closeZoomLightbox();
-    openProductModal(pid, vIdx);
-}
-
-function openProductModal(id, varIdx = 0) {
-    const prod = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
-    if (!prod) return;
-    activeModalProduct = prod;
-    advisorContext.lastProductId = prod.id;
-    activeModalVarIdx = varIdx || 0;
-    advisorContext.lastVarIdx = activeModalVarIdx;
-    if (!(prod.sizes || ["S","M","L","XL"]).includes(activeModalSize)) activeModalSize = 'L';
-    activeModalQty = 1;
-    updateProductModalContent();
-    document.getElementById('productModal').classList.add('active');
-}
-
-function selectModalSize(sz) {
-    activeModalSize = sz;
-    advisorContext.lastSize = sz;
-    updateProductModalContent();
-}
-
-function updateProductModalContent() {
-    const prod = activeModalProduct;
-    if (!prod) return;
-    const activeVar = (prod.variants || [])[activeModalVarIdx] || (prod.variants || [])[0] || { colorAr: '' };
-    document.getElementById('pmTitle').innerText = currentLang === 'ar' ? prod.nameAr : (prod.nameEn || prod.nameAr);
-    document.getElementById('pmVisual').innerHTML = renderVariantVisual(prod, activeModalVarIdx, 'front');
-    document.getElementById('pmQtyVal').innerText = activeModalQty;
-    document.getElementById('pmSizesRow').innerHTML = (prod.sizes || ["S","M","L","XL"]).map(sz => `<button type="button" class="size-pill-btn ${sz === activeModalSize ? 'active' : ''}" onclick="selectModalSize('${sz}')">${sz}</button>`).join('');
-    document.getElementById('pmSpecs').innerHTML = `<div>${prod.descAr}</div><div style="margin-top:6px;color:#f5d69c;font-weight:800;">◈ اللون المختار: ${activeVar.colorAr} | المقاس المختار: ${activeModalSize}</div>`;
-}
-
-function changeModalQty(d) { activeModalQty = Math.max(1, activeModalQty + d); document.getElementById('pmQtyVal').innerText = activeModalQty; }
-
-function addCurrentProductToCart() {
-    if (!activeModalProduct) return;
-    const activeVar = (activeModalProduct.variants || [])[activeModalVarIdx] || (activeModalProduct.variants || [])[0] || { colorAr: '', colorEn: '' };
-    const cartKey = `${activeModalProduct.id}__${activeModalVarIdx}__${activeModalSize}`;
-    const ex = cart.find(i => i.cartKey === cartKey);
-    if (ex) ex.qty += activeModalQty;
-    else cart.push({ cartKey, id: activeModalProduct.id, nameAr: activeModalProduct.nameAr, nameEn: activeModalProduct.nameEn, colorAr: activeVar.colorAr, colorEn: activeVar.colorEn, size: activeModalSize, price: activeModalProduct.price, qty: activeModalQty });
-    updateCartUI(); closeModal('productModal'); showToast('تمت إضافة القطعة إلى السلة ◈');
-}
-
-function getCartPricing() {
-    const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
-    const vipDiscountPct = activeVipMember ? Number(activeVipMember.discount || 0) : 0;
-    const discountAmount = Math.round((subtotal * vipDiscountPct) / 100);
-    const finalTotal = Math.max(0, subtotal - discountAmount);
-    return { subtotal, vipDiscountPct, discountAmount, finalTotal };
-}
-
-function applyReferralOrVipFromCart() {
-    const inp = document.getElementById('referralInputCode');
-    if (!inp) return;
-    const code = inp.value.trim().toUpperCase();
-    const matched = vipMembers.find(m => m.id.toUpperCase() === code);
-    if (matched) {
-        activeVipMember = matched;
-        syncVipSessionUI();
-        showToast(`تم تطبيق خصم عضوية VIP (${matched.discount}%) ◈`);
-    } else {
-        updateCartUI();
-    }
-}
-
-function updateCartUI() {
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-    const { vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
-    const curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
-    const badge = document.getElementById('cartCountBadge');
-    const grandTotal = document.getElementById('cmGrandTotal');
-    const discBox = document.getElementById('cartDiscountSummary');
-    if (badge) badge.innerText = totalItems;
-    if (discBox) {
-        if (activeVipMember && discountAmount > 0) {
-            discBox.style.display = 'flex';
-            discBox.innerHTML = `<span>خصم VIP (${activeVipMember.name} — ${vipDiscountPct}%):</span><span>−${discountAmount} ${curr}</span>`;
-        } else {
-            discBox.style.display = 'none';
-        }
-    }
-    if (grandTotal) grandTotal.innerText = `${finalTotal} ${curr}`;
-    refreshBankQrCodes(finalTotal);
-}
-
-function openCartModal() {
-    const c = document.getElementById('cartItemsContainer'), curr = currentLang === 'ar' ? STORE_CONFIG.currencyAr : STORE_CONFIG.currencyEn;
-    const refInp = document.getElementById('referralInputCode');
-    if (refInp && activeVipMember && !refInp.value) refInp.value = activeVipMember.id;
-    if (!c) return;
-    c.innerHTML = cart.length === 0
-        ? `<p style="text-align:center;color:#94a3b8;font-size:12px;padding:16px 0;">السلة فارغة حالياً</p>`
-        : cart.map((it, idx) => `<div class="cart-item-row"><div class="cart-item-info"><span class="cart-item-name">${it.nameAr} (${it.colorAr} • ${it.size})</span><span class="cart-item-sub">${it.qty} × ${it.price} ${curr} = ${it.qty * it.price} ${curr}</span></div><button type="button" class="del-item-btn" onclick="removeCartItem(${idx})">✕</button></div>`).join('');
-    toggleBankTransferDetails(); updateCartUI(); document.getElementById('cartModal').classList.add('active');
-}
-function removeCartItem(i) { cart.splice(i, 1); openCartModal(); }
-
-function formatSaudiPhoneForWa(phoneRaw) {
-    const digits = String(phoneRaw || '').replace(/\D+/g, '');
-    if (!digits) return '';
-    if (digits.startsWith('966')) return digits;
-    if (digits.startsWith('05') && digits.length === 10) return '966' + digits.slice(1);
-    if (digits.startsWith('5') && digits.length === 9) return '966' + digits;
-    return digits;
-}
-
-function buildInvoiceTextSummary(order) {
-    const receiptReminder = order.isBankTransfer ? '\n*(مرفق صورة إيصال التحويل البنكي)*' : '';
-    const vipPart = order.vipInfo ? `\nعضوية VIP: ${order.vipInfo}` : '';
-    const itemsLines = Array.isArray(order.items) && order.items.length
-        ? '\nالقطع:\n' + order.items.map(i => `• ${i.nameAr} (${i.size}) × ${i.qty} = ${i.qty * i.price} ر.س`).join('\n')
-        : '';
-    return `*فاتورة عِزوة* #${order.invoiceNo}\nالتاريخ: ${order.date || ''}\nالعميل: ${order.clientName}\nالجوال: ${order.clientPhone || '-'}\nالعنوان الوطني: ${order.fullAddress || '-'}${itemsLines}\nالدفع: ${order.paymentMethod || 'تحويل بنكي (الراجحي)'}${vipPart}\nالإجمالي: ${order.totalPrice} ر.س${receiptReminder}`;
-}
-
-async function dispatchInvoiceAutomatically(order) {
-    if (!EZWA_APPS_SCRIPT_URL) return;
-    try {
-        await fetch(EZWA_APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-                invoiceNo: order.invoiceNo,
-                date: order.date || '',
-                clientName: order.clientName || '',
-                clientEmail: (order.clientEmail || order.email || '').trim(),
-                clientPhone: order.clientPhone || '',
-                clientWaPhone: formatSaudiPhoneForWa(order.clientPhone),
-                fullAddress: order.fullAddress || '',
-                packaging: order.packaging || '',
-                paymentMethod: order.paymentMethod || 'تحويل بنكي (الراجحي)',
-                vipInfo: order.vipInfo || '',
-                isBankTransfer: order.isBankTransfer !== false,
-                totalPrice: order.totalPrice || 0,
-                items: Array.isArray(order.items) ? order.items : [],
-                summaryText: buildInvoiceTextSummary(order)
-            })
-        });
-    } catch (e) {}
-}
-
-async function submitDirectStoreOrder() {
-    if (cart.length === 0) { showToast('أضف قطعة واحدة على الأقل أولاً'); return; }
-    const clientName = document.getElementById('merchantNameInput').value.trim();
-    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
-    const clientEmail = (document.getElementById('clientEmailInput')?.value || '').trim();
-    const clientCity = document.getElementById('clientCityInput').value.trim();
-    const nationalPostal = document.getElementById('nationalPostalInput').value.trim();
-    const nationalStreet = document.getElementById('nationalStreetInput').value.trim();
-    const fullAddress = formatNationalAddress(clientCity, nationalPostal, nationalStreet);
-    const paymentMethod = document.getElementById('paymentMethodSelect').value;
-    const transferRef = document.getElementById('transferRefInput').value.trim();
-    const pkg = document.getElementById('packagingOption').value;
-    const refCode = document.getElementById('referralInputCode').value.trim();
-    if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
-
-    const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
-    const invoiceNo = 'EZ-' + Math.floor(100000 + Math.random() * 900000), todayStr = new Date().toLocaleDateString('ar-SA');
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-    const { subtotal, vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
-    const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
-    const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
-    const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
-    const orderRecord = { invoiceNo, date: todayStr, clientName, clientEmail, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
-
-    try {
-        await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, بريد_العميل: clientEmail || 'غير محدد', رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
-        });
-    } catch (e) {}
-
-    savedOrders.unshift(orderRecord);
-    try { localStorage.setItem('ezwa_store_orders_v1', JSON.stringify(savedOrders)); } catch(e) {}
-
-    cart = []; uploadedReceiptName = '';
-    const recInput = document.getElementById('transferReceiptInput');
-    const recStatus = document.getElementById('receiptFileStatus');
-    const emailInput = document.getElementById('clientEmailInput');
-    if (recInput) recInput.value = '';
-    if (recStatus) recStatus.style.display = 'none';
-    if (emailInput) emailInput.value = '';
-
-    updateCartUI(); btn.disabled = false; closeModal('cartModal'); showGeneratedInvoice(orderRecord);
-}
-
-function showGeneratedInvoice(order) {
-    refreshBankQrCodes(order.totalPrice);
-    document.getElementById('invNumberTag').innerText = '#' + order.invoiceNo;
-    document.getElementById('invDateTag').innerText = order.date;
-    document.getElementById('invClientName').innerText = order.clientName;
-    document.getElementById('invClientPhone').innerText = order.clientPhone;
-    document.getElementById('invClientAddressFull').innerText = order.fullAddress || '-';
-    document.getElementById('invPackaging').innerText = order.packaging;
-    document.getElementById('invPaymentMethod').innerText = order.paymentMethod || 'تحويل بنكي (الراجحي)';
-    const vipLine = document.getElementById('invVipLine');
-    if (vipLine) {
-        if (order.vipInfo) {
-            vipLine.style.display = 'block';
-            vipLine.innerText = `👑 عضوية VIP: ${order.vipInfo}`;
-        } else {
-            vipLine.style.display = 'none';
-        }
-    }
-    document.getElementById('invBankSummaryRow').style.display = (order.isBankTransfer !== false) ? 'flex' : 'none';
-    document.getElementById('invGrandTotalVal').innerText = order.totalPrice + ' ر.س';
-    document.getElementById('invItemsTbody').innerHTML = order.items.map(item => `<tr><td>${item.nameAr} (${item.size})</td><td>${item.qty}</td><td>${item.qty * item.price} ر.س</td></tr>`).join('');
-
-    const msg = buildInvoiceTextSummary(order);
-    const waStoreBtn = document.getElementById('invWaShareBtn');
-    if (waStoreBtn) {
-        waStoreBtn.onclick = () => {
-            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-        };
-    }
-
-    const dispatchKey = String(order.invoiceNo || '') + '_' + String(order.clientPhone || '') + '_' + String(order.clientEmail || '');
-    if (order._lastDispatchedKey !== dispatchKey) {
-        order._lastDispatchedKey = dispatchKey;
-        dispatchInvoiceAutomatically(order);
-    }
-
-    document.getElementById('invoiceModal').classList.add('active');
-}
-
-function openPinModal(target = 'store_mgmt') {
-    pendingPinTarget = target;
-    const title = document.getElementById('pinModalTitle');
-    if (title) title.innerText = target === 'control_panel' ? 'قفل لوحة التحكم' : 'قفل إدارة المتجر';
-    document.getElementById('adminPinInput').value = '';
-    document.getElementById('pinErr').style.display = 'none';
-    document.getElementById('pinModal').classList.add('active');
-}
-
-function verifyAdminPin(e) {
-    e.preventDefault();
-    if (document.getElementById('adminPinInput').value.trim() === STORE_CONFIG.adminPin) {
-        closeModal('pinModal');
-        if (pendingPinTarget === 'control_panel') {
-            attachDeviceImageUploaders();
-            renderAdminProductsList();
-            loadSettingsForm();
-            switchControlPanelTab('add');
-            document.getElementById('controlPanelModal').classList.add('active');
-        } else {
-            renderAdminOrdersList();
-            renderVipMembersList();
-            switchStoreMgmtTab('orders');
-            document.getElementById('storeMgmtModal').classList.add('active');
-        }
-    } else document.getElementById('pinErr').style.display = 'block';
-}
-
-function switchStoreMgmtTab(tab) {
-    document.getElementById('smOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
-    document.getElementById('smVipSection').style.display = tab === 'vip' ? 'block' : 'none';
-    document.getElementById('smTabOrdersBtn').classList.toggle('active', tab === 'orders');
-    document.getElementById('smTabVipBtn').classList.toggle('active', tab === 'vip');
-}
-
-function renderAdminOrdersList() {
-    document.getElementById('adminOrdersList').innerHTML = savedOrders.length === 0 ? `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">لا توجد طلبات محلية بعد.</div>`
-        : savedOrders.map((ord, idx) => `<div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><strong>#${ord.invoiceNo}</strong><span>${ord.totalPrice} ر.س</span></div><div style="font-size:10.5px;">${ord.clientName} — ${ord.fullAddress || ''}</div><button type="button" class="pill-mini-btn vip-gold" onclick="viewSavedOrderInvoice(${idx})">🧾 عرض الفاتورة</button></div>`).join('');
-}
-
-function viewSavedOrderInvoice(idx) { const ord = savedOrders[idx]; if (ord) { closeModal('storeMgmtModal'); showGeneratedInvoice(ord); } }
-
-async function createVipMemberCard(e) {
-    e.preventDefault();
-    const name = document.getElementById('vipMemberNameInput').value.trim();
-    const customId = document.getElementById('vipMemberIdInput').value.trim().toUpperCase();
-    const discount = Number(document.getElementById('vipDiscountInput').value) || 0;
-    const joinDate = document.getElementById('vipJoinDateInput').value.trim() || new Date().toLocaleDateString('ar-SA');
-    if (!name) return;
-    const id = customId || `EZWA-VIP-${Math.floor(100 + Math.random() * 899)}`;
-    const newMember = { id, name, joinDate, discount };
-    vipMembers.unshift(newMember);
-    await persistVipMembersState();
-    e.target.reset();
-    document.getElementById('vipDiscountInput').value = '15';
-    document.getElementById('vipJoinDateInput').value = '2026/12/01';
-    renderVipMembersList();
-    showToast(`تم إصدار بطاقة ${id} لـ ${name} ◈`);
-}
-
-function renderVipMembersList() {
-    const list = document.getElementById('vipMembersList');
-    if (!list) return;
-    list.innerHTML = vipMembers.map((m, idx) => `
-        <div class="admin-prod-item">
-            <div>
-                <div style="font-weight:900;color:var(--gold-light);">${m.name} <span dir="ltr">(${m.id})</span></div>
-                <div style="font-size:10px;color:#cbd5e1;">خصم ${m.discount}% • انضمام: ${m.joinDate}</div>
-            </div>
-            <div style="display:flex;gap:4px;">
-                <button type="button" class="copy-iban-btn" onclick="previewMemberFromStoreMgmt(${idx})">بطاقة</button>
-                <button type="button" class="del-item-btn" onclick="deleteVipMember(${idx})">حذف</button>
-            </div>
-        </div>
-    `).join('');
-}
-
-function previewMemberFromStoreMgmt(idx) {
-    const m = vipMembers[idx];
-    if (!m) return;
-    activeVipMember = m;
-    syncVipSessionUI();
-    closeModal('storeMgmtModal');
-    openVipCardModal();
-}
-
-async function deleteVipMember(idx) {
-    vipMembers.splice(idx, 1);
-    await persistVipMembersState();
-    renderVipMembersList();
-}
-
-function switchControlPanelTab(tab) {
-    document.getElementById('cpAddSection').style.display = tab === 'add' ? 'block' : 'none';
-    document.getElementById('cpManageSection').style.display = tab === 'manage' ? 'block' : 'none';
-    document.getElementById('cpSettingsSection').style.display = tab === 'settings' ? 'block' : 'none';
-    document.getElementById('cpTabAddBtn').classList.toggle('active', tab === 'add');
-    document.getElementById('cpTabManageBtn').classList.toggle('active', tab === 'manage');
-    document.getElementById('cpTabSettingsBtn').classList.toggle('active', tab === 'settings');
-}
-
-function renderAdminProductsList() {
-    document.getElementById('adminProductsList').innerHTML = PRODUCTS.map((p, idx) => {
-        const mode = p.earlyAccessMode || 'public';
-        return `
-            <div class="admin-prod-item" style="gap:6px;">
-                <div style="flex:1;">
-                    <div style="font-weight:800;">${p.nameAr}</div>
-                    <div style="font-size:10px;color:var(--gold-light);">${p.price} ر.س</div>
-                </div>
-                <select onchange="updateProductEarlyMode(${idx}, this.value)" style="width:auto;padding:4px 6px;font-size:10px;background:#0c0c10;color:#fff;border:1px solid rgba(212,175,55,0.45);border-radius:8px;">
-                    <option value="public" ${mode === 'public' ? 'selected' : ''}>متاح للجميع</option>
-                    <option value="hidden" ${mode === 'hidden' ? 'selected' : ''}>إخفاء للزوار</option>
-                    <option value="teaser" ${mode === 'teaser' ? 'selected' : ''}>تنبيه تشويقي</option>
-                </select>
-                <button type="button" class="copy-iban-btn" onclick="openEditProductModal(${idx})">تعديل</button>
-                <button type="button" class="del-item-btn" onclick="deleteProduct(${idx})">حذف</button>
-            </div>
-        `;
-    }).join('');
-}
-
-async function handleEditProductImageFile(e, side) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const isBack = side === 'back';
-    const btn = document.getElementById(isBack ? 'epBackFileBtn' : 'epFrontFileBtn');
-    const inp = document.getElementById(isBack ? 'epBackImg' : 'epImg');
-    const origHtml = btn ? btn.innerHTML : '';
-    if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<span>⏳</span><span>جاري رفع الصورة...</span>';
-    }
-    const url = await uploadImageFileToCloud(file);
-    if (url && inp) {
-        inp.value = url;
-        showToast(isBack ? 'تم تجهيز صورة الخلف الجديدة ◈' : 'تم تجهيز صورة الأمام الجديدة ◈');
-    }
-    if (btn) {
-        btn.disabled = false;
-        btn.innerHTML = origHtml || '<span>📁</span><span>رفع صورة من الجهاز</span>';
-    }
-}
-
-function openEditProductModal(idx) {
-    const p = PRODUCTS[idx];
-    if (!p) return;
-    const v = (p.variants && p.variants[0]) || {};
-    document.getElementById('epIndex').value = idx;
-    document.getElementById('epName').value = p.nameAr || '';
-    document.getElementById('epPrice').value = p.price || 199;
-    document.getElementById('epColorName').value = v.colorAr || '';
-    document.getElementById('epSizes').value = (p.sizes || ["S", "M", "L", "XL"]).join(', ');
-    document.getElementById('epImg').value = v.frontImage || v.image || '';
-    document.getElementById('epBackImg').value = v.backImage || '';
-    document.getElementById('epEarlyAccess').value = p.earlyAccessMode || 'public';
-    document.getElementById('editProductModal').classList.add('active');
-}
-
-async function saveEditedProduct(e) {
-    e.preventDefault();
-    const idx = Number(document.getElementById('epIndex').value);
-    const p = PRODUCTS[idx];
-    if (!p) return;
-
-    const btn = document.getElementById('epSaveBtn');
-    if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'جاري الحفظ...';
-    }
-
-    const newName = document.getElementById('epName').value.trim();
-    const newPrice = Number(document.getElementById('epPrice').value) || p.price;
-    const newColor = document.getElementById('epColorName').value.trim() || 'برغندي';
-    const newSizes = document.getElementById('epSizes').value
-        .split(/[,،/\s]+/)
-        .map(s => s.trim().toUpperCase())
-        .filter(Boolean);
-    const newFront = document.getElementById('epImg').value.trim();
-    const newBack = document.getElementById('epBackImg').value.trim() || newFront;
-    const newEarly = document.getElementById('epEarlyAccess').value || 'public';
-
-    p.nameAr = newName;
-    p.nameEn = newName;
-    p.price = newPrice;
-    p.sizes = newSizes.length ? newSizes : (p.sizes || ["S", "M", "L", "XL"]);
-    p.earlyAccessMode = newEarly;
-
-    if (!Array.isArray(p.variants) || !p.variants.length) {
-        p.variants = [{ colorAr: newColor, colorEn: newColor, swatch: '#D4AF37', bodyHex: '#151518' }];
-    }
-    p.variants[0].colorAr = newColor;
-    p.variants[0].colorEn = newColor;
-    p.variants[0].frontImage = newFront;
-    p.variants[0].backImage = newBack;
-    p.variants[0].image = newFront;
-
-    await persistProductsState();
-    renderProducts();
-    renderAdminProductsList();
-
-    if (btn) {
-        btn.disabled = false;
-        btn.innerText = '💾 حفظ التعديلات';
-    }
-    closeModal('editProductModal');
-    showToast('تم حفظ تعديلات القطعة والصور ◈');
-}
-
-async function addNewProduct(e) {
-    e.preventDefault();
-    const imgVal = document.getElementById('npImg').value.trim();
-    const backImgVal = document.getElementById('npBackImg').value.trim() || imgVal;
-    const earlyMode = document.getElementById('npEarlyAccess') ? document.getElementById('npEarlyAccess').value : 'public';
-    const parsedSizes = document.getElementById('npSizes').value
-        .split(/[,،/\s]+/)
-        .map(s => s.trim().toUpperCase())
-        .filter(Boolean);
-    PRODUCTS.unshift({
-        id: 'ezwa-' + Date.now(),
-        cat: 'tshirts',
-        nameAr: document.getElementById('npName').value.trim(),
-        nameEn: document.getElementById('npName').value.trim(),
-        price: Number(document.getElementById('npPrice').value),
-        earlyAccessMode: earlyMode,
-        sizes: parsedSizes.length ? parsedSizes : ["S", "M", "L", "XL"],
-        videoUrl: STORE_CONFIG.defaultProductVideo,
-        descAr: "قصة بوكس فيت مدمج بـ NFC في السدو السفلي • طباعة دقيقة • قطن 100 %",
-        descEn: "Box Fit • NFC • 100% Cotton",
-        variants: [{ colorAr: document.getElementById('npColorName').value.trim() || 'برغندي', colorEn: 'Burgundy', swatch: '#D4AF37', bodyHex: '#151518', frontImage: imgVal, backImage: backImgVal, image: imgVal }]
-    });
-    await persistProductsState();
-    renderProducts(); renderAdminProductsList(); e.target.reset(); showToast('تمت إضافة القطعة ◈');
-}
-
-async function deleteProduct(idx) {
-    PRODUCTS.splice(idx, 1);
-    await persistProductsState();
-    renderProducts(); renderAdminProductsList();
-}
-
-async function updateProductEarlyMode(idx, mode) {
-    if (!PRODUCTS[idx]) return;
-    PRODUCTS[idx].earlyAccessMode = mode;
-    await persistProductsState();
-    renderProducts();
-    showToast('تم تحديث حالة وصول القطعة ◈');
-}
-
-function loadSettingsForm() {
-    const titleEl = document.getElementById('uiStoreTitle');
-    const tInp = document.getElementById('cpStoreTitleInput');
-    const wInp = document.getElementById('cpWhatsappInput');
-    if (tInp && titleEl) tInp.value = titleEl.innerText;
-    if (wInp) wInp.value = STORE_CONFIG.whatsappNumber;
-}
-
-function saveControlPanelSettings() {
-    const titleEl = document.getElementById('uiStoreTitle');
-    const tInp = document.getElementById('cpStoreTitleInput');
-    const wInp = document.getElementById('cpWhatsappInput');
-    if (tInp && titleEl && tInp.value.trim()) titleEl.innerText = tInp.value.trim();
-    if (wInp && wInp.value.trim()) STORE_CONFIG.whatsappNumber = wInp.value.trim().replace(/\D/g, '');
-    showToast('تم حفظ إعدادات المتجر ◈');
-}
-
-function exportUpdatedHtmlCode() { navigator.clipboard.writeText('<!DOCTYPE html>\n' + document.documentElement.outerHTML).then(() => showToast('تم نسخ الكود المحدّث ◈')); }
-
-function toggleLang() {
-    currentLang = currentLang === 'ar' ? 'en' : 'ar';
-    const isAr = currentLang === 'ar';
-    document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
-    document.getElementById('langBtn').innerText = isAr ? 'EN' : 'عربي';
-    document.getElementById('topCustomBtn').innerHTML = isAr ? '🎨 تصميم خاص' : '🎨 Custom';
-    document.getElementById('topGuestBtn').innerHTML = isAr ? '✍️ توقيع وتقييم' : '✍️ Sign & Rate';
-    document.getElementById('topFounderBtn').innerHTML = isAr ? '🪪 المؤسس' : '🪪 Founder';
-    document.getElementById('catAll').innerText = isAr ? 'الكل' : 'All';
-    document.getElementById('catScreen').innerText = isAr ? 'الشاشة' : 'Screen';
-    document.getElementById('catAdvisor').innerText = isAr ? 'المستشار' : 'Advisor';
-    document.getElementById('catCart').innerText = isAr ? 'السلة' : 'Cart';
-    renderProducts(); updateCartUI();
+function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("active");
 }
 
 function closeModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.remove('active');
+    if (el) el.classList.remove("active");
 }
-function showToast(msg) { const t = document.getElementById('toastBox'); if (!t) return; t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
 
-document.addEventListener('pointerdown', e => {
-    const r = document.createElement('div'); r.className = 'water-ripple-ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
-    document.body.appendChild(r); setTimeout(() => r.remove(), 1050);
-});
-
-const canvas = document.getElementById('quantum-canvas'), ctx = canvas ? canvas.getContext('2d') : null;
-let particles = [];
-function resizeCanvas() { if (!canvas) return; canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-window.addEventListener('resize', resizeCanvas); resizeCanvas();
-if (canvas) {
-    for (let i = 0; i < 24; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.3 + 0.4, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22, gold: Math.random() > 0.35 });
+function dismissHoloWelcome() {
+    const ov = document.getElementById("holoWelcomeOverlay");
+    if (ov) ov.classList.add("hidden");
+    showToast("أهلاً بك في عِزوة ◈");
 }
-function animateParticles() {
-    if (!ctx || !canvas) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1; if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.gold ? 'rgba(212,175,55,0.65)' : 'rgba(212,175,55,0.28)'; ctx.fill();
-    });
-    requestAnimationFrame(animateParticles);
-}
-animateParticles();
 
-window.addEventListener('DOMContentLoaded', () => {
-    const heroAvatar = document.getElementById('holoAvatarImg');
-    if (heroAvatar) makeBlackBackgroundTransparent(heroAvatar);
-    attachHoloScannerAndParticles(document.getElementById('holoFigureWrap'));
-    attachHoloScannerAndParticles(document.getElementById('hostPhotoHoloStage'));
-
-    setTimeout(() => speakHoloWelcome(false), 200);
-    const onFirstInteraction = () => {
-        if (!holoVoiceStarted && !holoVoiceFinished) speakHoloWelcome(false);
-    };
-    document.addEventListener('pointerdown', onFirstInteraction, { once: true });
-    holoWelcomeTimer = setTimeout(dismissHoloWelcome, 9500);
-
-    try {
-        const params = new URLSearchParams(window.location.search);
-        const vipParam = params.get('vip');
-        if (vipParam) {
-            const found = vipMembers.find(m => m.id.toUpperCase() === vipParam.toUpperCase());
-            if (found) {
-                activeVipMember = found;
-                dismissHoloWelcome();
-            }
-        }
-    } catch(e) {}
-});
-
-window.onload = function() {
-    syncVipSessionUI();
-    renderProducts();
-    updateCartUI();
-    syncCloudStoreData();
-};
-
-const EZWA_PIN_DETAILS = {
-    print: {
-        title: 'طباعة الشعار والهوية',
-        media: 'رابط_صورة_أو_فيديو_الشعار_هنا',
-        desc: 'طباعة عالية الدقة ثابتة ومقاومة للغسيل بتفاصيل بارزة.'
-    },
-    sleeve: {
-        title: 'سدو الكم',
-        media: 'رابط_صورة_أو_فيديو_سدو_الكم_هنا',
-        desc: 'نقشة السدو الأصيلة مطبوعة بدقة عالية على طرف الكم بلمسة تراثية فاخرة.'
-    },
-    nfc: {
-        title: 'السدو السفلي + شريحة NFC',
-        media: 'رابط_صورة_أو_فيديو_السدو_السفلي_NFC_هنا',
-        desc: 'شريحة NFC ذكية مدمجة في السدو السفلي لتوثيق أصالة وملكية قطعتك.'
-    },
-    backprint: {
-        title: 'الطبعة الخلفية',
-        media: 'رابط_صورة_أو_فيديو_الطبعة_الخلفية_هنا',
-        desc: 'طباعة خلفية متقنة بألوان ثابتة وتفاصيل واضحة.'
-    }
-};
-
-function openEzwaPinModal(key) {
-    const item = EZWA_PIN_DETAILS[key];
-    if (!item) return;
-    document.getElementById('ezwaPinTitle').innerText = item.title;
-    document.getElementById('ezwaPinDesc').innerText = item.desc;
-
-    const mediaBox = document.getElementById('ezwaPinMedia');
-    const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(item.media);
-
-    if (item.media.startsWith('http')) {
-        mediaBox.innerHTML = isVideo
-            ? `<video src="${item.media}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>`
-            : `<img src="${item.media}" alt="${item.title}" style="width:100%;height:100%;object-fit:contain;">`;
+function applyCustomHoloAvatar(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const wrap = document.getElementById("holoFigureWrap");
+    if (!wrap) return;
+    if (file.type.startsWith("video/")) {
+        wrap.innerHTML = `<video src="${url}" autoplay loop muted playsinline class="avatar-real"></video>`;
     } else {
-        mediaBox.innerHTML = `<span style="color:#94a3b8;font-size:0.85rem;">أضف رابط الصورة أو الفيديو الخاص بـ (${item.title})</span>`;
+        wrap.innerHTML = `<img src="${url}" alt="شخصية مخصصة" class="avatar-real">`;
+    }
+    showToast("تم تطبيق الوسائط المخصصة للشخصية ✓");
+}
+
+function toggleLang() {
+    storeState.lang = storeState.lang === "ar" ? "en" : "ar";
+    applyLanguageUI();
+    saveStoreState();
+}
+
+function applyLanguageUI() {
+    const isEn = storeState.lang === "en";
+    document.documentElement.lang = isEn ? "en" : "ar";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+    document.getElementById("langBtn").textContent = isEn ? "AR" : "EN";
+    document.getElementById("topCustomBtn").textContent = isEn ? "🎨 Custom" : "🎨 تصميم خاص";
+    document.getElementById("topGuestBtn").textContent = isEn ? "✍️ Guestbook" : "✍️ توقيع وتقييم";
+    document.getElementById("topFounderBtn").textContent = isEn ? "🪪 Founder" : "🪪 المؤسس";
+    document.getElementById("uiStoreTitle").textContent = isEn ? "EZWA — ROYAL ATELIER" : (storeState.storeTitle || "عِـزوة — EZWA");
+    document.getElementById("uiStoreSub").textContent = isEn ? "Luxury Menswear with NFC & Cloud Ownership" : "أزياء رجالية فاخرة مدمجة بتقنية NFC وتوثيق الملكية السحابي";
+    document.getElementById("uiRetailBadge").textContent = isEn ? "◈ EXCLUSIVE DROPS • FAST SHIPPING ◈" : "◈ إصدارات حصرية • شحن سريع ◈";
+    document.getElementById("catAll").textContent = isEn ? "All" : "الكل";
+    document.getElementById("catScreen").textContent = isEn ? "Screen" : "الشاشة";
+    document.getElementById("catAdvisor").textContent = isEn ? "Advisor" : "المستشار";
+    document.getElementById("catCart").textContent = isEn ? "Cart" : "السلة";
+    document.getElementById("uiVerifTitle").textContent = isEn ? "Officially Verified Store" : "متجر موثّق رسمياً";
+    document.getElementById("uiVerifSub").textContent = isEn ? "Freelance Platform — Saudi Arabia" : "منصة العمل الحر — المملكة العربية السعودية";
+    document.getElementById("uiDocLbl").textContent = isEn ? "Doc No:" : "رقم الوثيقة:";
+    document.getElementById("uiVerifBtn").textContent = isEn ? "Verify Document" : "التحقق من صحة الوثيقة";
+    document.getElementById("uiScanHint").textContent = isEn ? "Scan to Verify" : "امسح للتحقق";
+    document.getElementById("uiReturnPolicyBtn").textContent = isEn ? "📜 Returns" : "📜 سياسة الاسترجاع";
+    document.getElementById("uiVaultBtn").textContent = isEn ? "🏛️ Vault" : "🏛️ خزانة المقتنين";
+    document.getElementById("uiSupportBtn").textContent = isEn ? "💬 WhatsApp" : "💬 واتساب";
+    renderProductsGrid();
+    renderVipStatusUI();
+}
+
+function selectCategory(cat, el) {
+    storeState.category = cat;
+    document.querySelectorAll(".cat-holo-unit").forEach(u => u.classList.remove("active"));
+    if (el) el.classList.add("active");
+    renderProductsGrid();
+}
+
+function isVipActive() {
+    return !!storeState.activeVipId && storeState.vipMembers.some(m => m.id === storeState.activeVipId);
+}
+
+function getActiveVipMember() {
+    return storeState.vipMembers.find(m => m.id === storeState.activeVipId) || null;
+}
+
+function renderVipStatusUI() {
+    const banner = document.getElementById("vipActiveBanner");
+    const mini = document.getElementById("vipStatusMini");
+    const vip = getActiveVipMember();
+    if (vip) {
+        banner.classList.add("active");
+        document.getElementById("vipBannerText").textContent = `👑 عضوية VIP: ${vip.name} (خصم ${vip.discount}%)`;
+        mini.textContent = `👑 VIP: ${vip.id}`;
+        mini.style.color = "var(--gold-light)";
+    } else {
+        banner.classList.remove("active");
+        mini.textContent = "عضوية VIP: غير مفعّلة";
+        mini.style.color = "#94a3b8";
+    }
+}
+
+function clearVipSession() {
+    storeState.activeVipId = "";
+    if (storeState.appliedCode && storeState.appliedCode.startsWith("EZWA-VIP-")) {
+        storeState.appliedCode = "";
+        storeState.discountPct = 0;
+    }
+    saveStoreState();
+    renderVipStatusUI();
+    renderProductsGrid();
+    showToast("تم تسجيل الخروج من عضوية VIP");
+}
+
+function renderProductsGrid() {
+    const grid = document.getElementById("productsGrid");
+    if (!grid) return;
+    const vipActive = isVipActive();
+    const isEn = storeState.lang === "en";
+    const list = storeState.products.filter(p => {
+        if (storeState.category !== "all" && p.cat !== storeState.category) return false;
+        if (p.earlyAccess === "hidden" && !vipActive) return false;
+        return true;
+    });
+
+    let html = list.map(p => {
+        const realIdx = storeState.products.findIndex(item => item.id === p.id);
+        const displayName = isEn ? (p.nameEn || p.name) : p.name;
+        const modelTag = p.modelCode || ("EZWA-" + String(realIdx + 1).padStart(2, "0"));
+        const visualHtml = p.img
+            ? `<img src="${p.img}" alt="${displayName}" onerror="this.style.display='none';">`
+            : `<svg width="140" height="140" viewBox="0 0 120 120"><polygon points="60,15 105,60 60,105 15,60" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>`;
+
+        const teaserBadge = (p.earlyAccess === "teaser" && !vipActive)
+            ? `<div style="font-size:8.5px;color:#f5d69c;background:rgba(212,175,55,0.14);border:1px solid rgba(212,175,55,0.45);padding:2px 7px;border-radius:8px;margin-top:2px;">👑 VIP وصول مبكر</div>`
+            : "";
+
+        return `
+        <div class="product-holo-stage">
+            <div class="product-top-hud">
+                <span class="nfc-micro-chip">NFC • BOTTOM</span>
+                <button type="button" class="zoom-micro-btn" onclick="event.stopPropagation();openZoomLightbox(${realIdx}, 'front')">🔍</button>
+            </div>
+            <div class="product-floater-visual" onclick="openZoomLightbox(${realIdx}, 'front')">
+                ${visualHtml}
+            </div>
+            <div class="product-holo-beam"></div>
+            <div class="product-holo-pad"></div>
+            <div class="product-holo-meta" onclick="openProductModal(${realIdx})">
+                <div class="product-holo-name">${displayName}</div>
+                <div class="product-holo-bundle">${p.bundle || "قطن فاخر • NFC بالسدو السفلي"}</div>
+                <div class="product-holo-model" dir="ltr">MOD: ${modelTag}</div>
+                ${teaserBadge}
+                <div class="product-holo-price">${p.price} ${isEn ? "SAR" : "ر.س"}</div>
+            </div>
+        </div>`;
+    }).join("");
+
+    if (!vipActive) {
+        html += `
+        <div class="vip-teaser-card">
+            <div style="text-align:start;">
+                <div style="font-size:12px;font-weight:900;color:var(--gold-light);">👑 إصدارات النخبة والوصول المبكر لـ VIP</div>
+                <div style="font-size:10px;color:#cbd5e1;margin-top:2px;">فعّل بطاقة عضوية VIP لفتح القطع الحصرية والخصومات المباشرة.</div>
+            </div>
+            <button type="button" class="primary-holo-btn" style="width:auto;padding:8px 13px;font-size:11px;white-space:nowrap;" onclick="openVipCardModal()">تفعيل VIP</button>
+        </div>`;
     }
 
-    document.getElementById('ezwaPinModal').style.display = 'flex';
+    grid.innerHTML = html || `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#cbd5e1;font-size:12px;">لا توجد قطع مطابقة حالياً</div>`;
 }
 
-function closeEzwaPinModal() {
-    document.getElementById('ezwaPinMedia').innerHTML = '';
-    document.getElementById('ezwaPinModal').style.display = 'none';
+function openHoloScreenModal() {
+    openModal("holoScreenModal");
+    renderHubSlide();
 }
-</script>
 
-<div id="ezwaPinModal" onclick="if(event.target===this)closeEzwaPinModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;padding:16px;">
-    <div style="background:#0f141d;border:1px solid rgba(212,175,55,0.65);border-radius:18px;width:min(92vw,390px);padding:14px;text-align:center;box-shadow:0 0 30px rgba(0,0,0,0.8);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <strong id="ezwaPinTitle" style="color:#f5d076;font-size:0.95rem;">تفصيل القطعة</strong>
-            <button type="button" onclick="closeEzwaPinModal()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(212,175,55,0.5);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;">✕</button>
+function closeHoloScreenModal() {
+    const vid = document.getElementById("ezwaEntranceVideo");
+    if (vid) vid.pause();
+    closeModal("holoScreenModal");
+}
+
+function selectScreenTab(index) {
+    currentHubSlideIndex = index;
+    renderHubSlide();
+}
+
+function switchHubSlide(dir) {
+    currentHubSlideIndex = (currentHubSlideIndex + dir + HUB_SLIDES.length) % HUB_SLIDES.length;
+    renderHubSlide();
+}
+
+function renderHubSlide() {
+    const slide = HUB_SLIDES[currentHubSlideIndex] || HUB_SLIDES[0];
+    const vid = document.getElementById("ezwaEntranceVideo");
+    const cap = document.getElementById("hubScreenLabel");
+    if (cap) cap.textContent = slide.label;
+    document.querySelectorAll(".screen-tab-chip").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentHubSlideIndex);
+    });
+    if (vid) {
+        vid.src = slide.src;
+        vid.play().catch(() => {});
+    }
+}
+
+function loadLocalEntranceVideos(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    files.forEach((f, i) => {
+        const url = URL.createObjectURL(f);
+        if (i === 0) HUB_SLIDES[0] = { src: url, label: "◈ فيديو محلي 1 • EZWA ◈" };
+        if (i === 1) HUB_SLIDES[1] = { src: url, label: "◈ فيديو محلي 2 • EZWA ◈" };
+    });
+    currentHubSlideIndex = 0;
+    renderHubSlide();
+    showToast("تم تحميل الفيديو المحلي على الشاشة ✓");
+}
+
+(function initScreenSoundToggle() {
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("entranceSoundBtn");
+        const vid = document.getElementById("ezwaEntranceVideo");
+        const icon = document.getElementById("entranceSoundIcon");
+        if (!btn || !vid) return;
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            vid.muted = !vid.muted;
+            if (!vid.muted) vid.play().catch(() => {});
+            if (icon) {
+                icon.innerHTML = vid.muted
+                    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
+                    : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+            }
+        });
+    });
+})();
+
+function openAiAssistantModal() {
+    openModal("aiModal");
+    renderAdvisorFeed();
+}
+
+function closeAiModal() {
+    stopVoiceRecognition();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeakingVisual(false);
+    closeModal("aiModal");
+}
+
+function setSpeakingVisual(active) {
+    const wave = document.getElementById("voiceWaveBars");
+    const stage = document.getElementById("hostPhotoHoloStage");
+    if (wave) wave.classList.toggle("speaking", !!active);
+    if (stage) stage.classList.toggle("speaking", !!active);
+}
+
+function renderAdvisorFeed() {
+    const feed = document.getElementById("aiChatFeed");
+    if (!feed || !storeState.advisorHistory.length) return;
+    feed.innerHTML = storeState.advisorHistory.slice(-8).map(item =>
+        item.role === "user"
+            ? `<div class="ai-user-bubble">${item.text}</div>`
+            : `<div class="ai-msg-bubble">${item.text}</div>`
+    ).join("");
+    feed.scrollTop = feed.scrollHeight;
+}
+
+function appendAdvisorTurn(role, text) {
+    storeState.advisorHistory.push({ role, text });
+    if (storeState.advisorHistory.length > 20) storeState.advisorHistory.shift();
+    saveStoreState();
+    renderAdvisorFeed();
+}
+
+function speakTextReply(plainText) {
+    if (isVoiceMuted || !("speechSynthesis" in window)) return;
+    try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(plainText);
+        utter.lang = "ar-SA";
+        utter.rate = 1.02;
+        utter.onstart = () => setSpeakingVisual(true);
+        utter.onend = () => setSpeakingVisual(false);
+        utter.onerror = () => setSpeakingVisual(false);
+        window.speechSynthesis.speak(utter);
+    } catch (e) {}
+}
+
+function toggleSizeCalc() {
+    document.getElementById("sizeCalcBox").classList.toggle("active");
+}
+
+function calculateSmartSize() {
+    const h = parseFloat(document.getElementById("userHeightInput").value) || 175;
+    const w = parseFloat(document.getElementById("userWeightInput").value) || 74;
+    const fit = document.getElementById("userFitPref").value;
+    let rec = "L";
+    if (w < 64 && h < 170) rec = "S";
+    else if (w < 75 && h < 178) rec = "M";
+    else if (w < 88 && h < 185) rec = "L";
+    else rec = "XL";
+    if (fit === "oversized" && rec !== "XL") {
+        const order = ["S", "M", "L", "XL"];
+        rec = order[Math.min(order.length - 1, order.indexOf(rec) + 1)];
+    }
+    currentModalSize = rec;
+    const msg = `بناءً على طولك ${h} سم ووزنك ${w} كجم وقَصّة (${fit === "oversized" ? "أوفرسايز" : "بوكسي فيت"})، المقاس الأنسب لك هو <strong>${rec}</strong>.`;
+    appendAdvisorTurn("assistant", msg);
+    speakTextReply(`المقاس الأنسب لك هو ${rec}.`);
+}
+
+function handleAdvisorIntent(rawText) {
+    const text = (rawText || "").trim();
+    if (!text) return;
+    appendAdvisorTurn("user", text);
+    const low = text.toLowerCase();
+
+    if (low.includes("مصمك") || low.includes("شاش") || low.includes("فيديو")) {
+        closeAiModal();
+        openHoloScreenModal();
+        selectScreenTab(1);
+        return;
+    }
+    if (low.includes("سلة") || low.includes("cart")) {
+        closeAiModal();
+        openCartModal();
+        return;
+    }
+    if (low.includes("مقاس") || low.includes("لارج") || low.includes("ميديم") || low.includes("سمول") || low.includes("اكس")) {
+        if (low.includes("سمول") || low.includes("small") || /\bs\b/.test(low)) currentModalSize = "S";
+        else if (low.includes("ميديم") || low.includes("medium") || /\bm\b/.test(low)) currentModalSize = "M";
+        else if (low.includes("اكس") || low.includes("xl")) currentModalSize = "XL";
+        else currentModalSize = "L";
+    }
+    if (low.includes("أضف") || low.includes("اضف") || low.includes("اطلب")) {
+        const target = storeState.products[0];
+        if (target) {
+            const code = target.modelCode || "EZWA-01";
+            storeState.cart.push({
+                id: target.id,
+                modelCode: code,
+                name: `${target.name} (${currentModalSize})`,
+                price: target.price,
+                qty: 1
+            });
+            saveStoreState();
+            updateCartBadge();
+            const reply = `أضفت <strong>${target.name}</strong> (${code}) بمقاس <strong>${currentModalSize}</strong> إلى السلة.`;
+            appendAdvisorTurn("assistant", reply);
+            speakTextReply(`تمت إضافة القطعة بمقاس ${currentModalSize} إلى السلة.`);
+            return;
+        }
+    }
+
+    const replies = {
+        outfit: "أرشّح لك <strong>تيشيرت بيج بوكسي فيت</strong> (EZWA-01) أو <strong>تيشيرت أسود</strong> (EZWA-02) بقَصّة مريحة وشريحة NFC في السدو السفلي.",
+        nfc: "شريحة <strong>NFC</strong> مدمجة في <strong>السدو السفلي</strong> للقطعة لتوثيق الملكية والوصول السريع لتجربة عِزوة الرقمية.",
+        frame: "نوفّر خيار <strong>برواز الصورة المبتكر</strong> للإهداء، ويُنصح بالغسيل اللطيف والكيّ على حرارة مناسبة للحفاظ على الطباعة والسدو."
+    };
+    const key = low.includes("nfc") ? "nfc" : (low.includes("برواز") || low.includes("غسيل") ? "frame" : "outfit");
+    const ans = replies[key];
+    appendAdvisorTurn("assistant", ans);
+    speakTextReply(ans.replace(/<[^>]+>/g, ""));
+}
+
+function askAiTopic(topic) {
+    const map = {
+        outfit: "رشّح لي أفضل قطعة وإطلالة",
+        nfc: "اشرح لي ميزة NFC في السدو السفلي",
+        frame: "أخبرني عن البرواز وطريقة الغسيل"
+    };
+    handleAdvisorIntent(map[topic] || topic);
+}
+
+function startVoiceRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById("micSpeakBtn");
+    const lbl = document.getElementById("micBtnLabel");
+    if (!SpeechRec) {
+        handleAdvisorIntent("رشّح لي أفضل قطعة ومقاس");
+        return;
+    }
+    if (isListening && recognition) {
+        recognition.stop();
+        return;
+    }
+    recognition = new SpeechRec();
+    recognition.lang = "ar-SA";
+    recognition.interimResults = false;
+    recognition.onstart = () => {
+        isListening = true;
+        btn.classList.add("listening");
+        lbl.textContent = "جاري الاستماع...";
+        setSpeakingVisual(true);
+    };
+    recognition.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        handleAdvisorIntent(transcript);
+    };
+    recognition.onerror = () => {
+        stopVoiceRecognition();
+    };
+    recognition.onend = () => {
+        stopVoiceRecognition();
+    };
+    recognition.start();
+}
+
+function stopVoiceRecognition() {
+    isListening = false;
+    const btn = document.getElementById("micSpeakBtn");
+    const lbl = document.getElementById("micBtnLabel");
+    if (btn) btn.classList.remove("listening");
+    if (lbl) lbl.textContent = "تحدّث بصوتك";
+    if (!("speechSynthesis" in window) || !window.speechSynthesis.speaking) {
+        setSpeakingVisual(false);
+    }
+}
+
+function toggleVoiceMute() {
+    isVoiceMuted = !isVoiceMuted;
+    document.getElementById("muteToggleBtn").textContent = isVoiceMuted ? "🔇" : "🔊";
+    if (isVoiceMuted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        setSpeakingVisual(false);
+    }
+    showToast(isVoiceMuted ? "تم كتم الصوت" : "تم تفعيل الصوت");
+}
+
+function tiltEzwaPhotoStage(e, stageId) {
+    const stage = document.getElementById(stageId);
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const touch = e.touches && e.touches[0];
+    const clientX = touch ? touch.clientX : e.clientX;
+    const clientY = touch ? touch.clientY : e.clientY;
+    const px = ((clientX - rect.left) / rect.width - 0.5) * 2;
+    const py = ((clientY - rect.top) / rect.height - 0.5) * 2;
+    stage.style.transform = `perspective(700px) rotateY(${(px * 8).toFixed(1)}deg) rotateX(${(-py * 8).toFixed(1)}deg)`;
+}
+
+function resetEzwaPhotoStage(stageId) {
+    const stage = document.getElementById(stageId);
+    if (stage) stage.style.transform = "";
+}
+    function openZoomLightbox(idx, side = "front") {
+    const p = storeState.products[idx];
+    if (!p) return;
+    activeZoomProduct = { ...p, idx };
+    zoomSideState = side;
+    zoomModeState = "side";
+    isZoomedIn = false;
+    document.getElementById("zoomStageArea").classList.remove("zoomed-in");
+    document.getElementById("zoomTitlePill").textContent = `${p.name} • ${p.modelCode || ""}`;
+    document.querySelectorAll(".zoom-action-tabs .tool-pill-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("zoomSideToggleBtn").classList.add("active");
+    renderZoomMedia();
+    document.getElementById("zoomLightbox").classList.add("active");
+}
+
+function closeZoomLightbox() {
+    document.getElementById("zoomLightbox").classList.remove("active");
+    isZoomedIn = false;
+}
+
+function handleZoomStageClick() {
+    if (zoomModeState !== "side") return;
+    isZoomedIn = !isZoomedIn;
+    document.getElementById("zoomStageArea").classList.toggle("zoomed-in", isZoomedIn);
+}
+
+function toggleZoomSide() {
+    if (!activeZoomProduct) return;
+    zoomModeState = "side";
+    zoomSideState = zoomSideState === "front" ? "back" : "front";
+    document.querySelectorAll(".zoom-action-tabs .tool-pill-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("zoomSideToggleBtn").classList.add("active");
+    renderZoomMedia();
+}
+
+function openZoomHotspotsMode() {
+    zoomModeState = "hotspots";
+    isZoomedIn = false;
+    document.getElementById("zoomStageArea").classList.remove("zoomed-in");
+    document.querySelectorAll(".zoom-action-tabs .tool-pill-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("zoomHotspotsBtn").classList.add("active");
+    renderZoomMedia();
+}
+
+function openZoomVideoMode() {
+    zoomModeState = "video";
+    isZoomedIn = false;
+    document.getElementById("zoomStageArea").classList.remove("zoomed-in");
+    document.querySelectorAll(".zoom-action-tabs .tool-pill-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("zoomVideoBtn").classList.add("active");
+    renderZoomMedia();
+}
+
+function openZoomStoryMode() {
+    zoomModeState = "story";
+    isZoomedIn = false;
+    document.getElementById("zoomStageArea").classList.remove("zoomed-in");
+    document.querySelectorAll(".zoom-action-tabs .tool-pill-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("zoomStoryBtn").classList.add("active");
+    renderZoomMedia();
+}
+
+function handleProductLocalVideo(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file || !activeZoomProduct) return;
+    productLocalVideos[activeZoomProduct.id] = URL.createObjectURL(file);
+    zoomModeState = "video";
+    renderZoomMedia();
+    showToast("تم تحميل فيديو القطعة ✓");
+}
+
+function renderZoomMedia() {
+    const wrap = document.getElementById("zoomMediaWrap");
+    const tag = document.getElementById("zoomHotspotTag");
+    if (!wrap || !activeZoomProduct) return;
+    const p = activeZoomProduct;
+
+    if (zoomModeState === "story") {
+        tag.textContent = `◈ قصة القطعة • ${p.modelCode || ""}`;
+        wrap.innerHTML = `<div class="zoom-story-card"><strong>${p.name} (${p.modelCode || ""})</strong><br><br>${p.story || p.specs || "إصدار من عِزوة بقَصّة بوكسي فيت وشريحة NFC في السدو السفلي."}</div>`;
+        return;
+    }
+
+    if (zoomModeState === "video") {
+        const vSrc = productLocalVideos[p.id] || p.videoUrl || "";
+        tag.textContent = "◈ معاينة فيديو القطعة";
+        if (vSrc) {
+            wrap.innerHTML = `<video src="${vSrc}" controls autoplay playsinline></video>`;
+        } else {
+            wrap.innerHTML = `<div class="zoom-story-card" style="text-align:center;"><strong>لا يوجد فيديو مرفق لهذه القطعة حالياً</strong><br><br><button type="button" class="primary-holo-btn" onclick="document.getElementById('productLocalVideoPicker').click()">📁 اختيار فيديو من الجهاز</button></div>`;
+        }
+        return;
+    }
+
+    const chosenImg = (zoomSideState === "back" && p.backImg) ? p.backImg : p.img;
+    tag.textContent = zoomSideState === "back"
+        ? "◈ الوجه الخلفي • طباعة دقيقة"
+        : "◈ قصة بوكس فيت مدمج بـ NFC في السدو السفلي • قطن 100 %";
+
+    let hotspotsHtml = "";
+    if (zoomModeState === "hotspots") {
+        hotspotsHtml = `
+            <button type="button" class="ezwa-callout to-right" style="top:26%;left:52%;" onclick="event.stopPropagation();showToast('قَصّة بوكسي فيت واسعة ومريحة')">
+                <span class="ezwa-target-dot"></span><span class="ezwa-leader-line"></span><span class="ezwa-label-box">بوكسي فيت</span>
+            </button>
+            <button type="button" class="ezwa-callout to-left" style="top:72%;right:50%;" onclick="event.stopPropagation();showToast('شريحة NFC مدمجة في السدو السفلي')">
+                <span class="ezwa-target-dot"></span><span class="ezwa-leader-line"></span><span class="ezwa-label-box">NFC السدو السفلي</span>
+            </button>`;
+    }
+
+    const imgTag = chosenImg
+        ? `<img src="${chosenImg}" alt="${p.name}" onerror="this.style.display='none';">`
+        : `<svg width="200" height="200" viewBox="0 0 120 120"><polygon points="60,15 105,60 60,105 15,60" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>`;
+
+    wrap.innerHTML = `<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${imgTag}${hotspotsHtml}</div>`;
+}
+
+function openOrderFromZoom() {
+    if (!activeZoomProduct) return;
+    const idx = activeZoomProduct.idx;
+    closeZoomLightbox();
+    openProductModal(idx);
+}
+
+function openProductModal(idx) {
+    const p = storeState.products[idx];
+    if (!p) return;
+    currentProductModal = p;
+    currentModalQty = 1;
+    currentModalSize = (p.sizes && p.sizes.includes("L")) ? "L" : ((p.sizes && p.sizes[0]) || "L");
+    const isEn = storeState.lang === "en";
+    const modelTag = p.modelCode || ("EZWA-" + String(idx + 1).padStart(2, "0"));
+
+    document.getElementById("pmTitle").textContent = `${isEn ? (p.nameEn || p.name) : p.name} (${modelTag})`;
+    document.getElementById("pmQtyVal").textContent = currentModalQty;
+    document.getElementById("pmSpecs").innerHTML = `<div><strong>رقم الموديل:</strong> <span dir="ltr">${modelTag}</span> • <strong>اللون:</strong> ${p.colorName || "-"}</div><div style="margin-top:4px;">${p.specs || ""}</div>`;
+    document.getElementById("pmVisual").innerHTML = p.img
+        ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';">`
+        : `<svg width="140" height="140" viewBox="0 0 120 120"><polygon points="60,15 105,60 60,105 15,60" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>`;
+
+    const sizes = p.sizes && p.sizes.length ? p.sizes : ["S", "M", "L", "XL"];
+    document.getElementById("pmSizesRow").innerHTML = sizes.map(sz =>
+        `<button type="button" class="size-pill-btn ${sz === currentModalSize ? "active" : ""}" onclick="selectProductSize('${sz}', this)">${sz}</button>`
+    ).join("");
+
+    openModal("productModal");
+}
+
+function selectProductSize(sz, btn) {
+    currentModalSize = sz;
+    document.querySelectorAll("#pmSizesRow .size-pill-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+}
+
+function changeModalQty(delta) {
+    currentModalQty = Math.max(1, currentModalQty + delta);
+    document.getElementById("pmQtyVal").textContent = currentModalQty;
+}
+
+function addCurrentProductToCart() {
+    if (!currentProductModal) return;
+    const p = currentProductModal;
+    const idx = storeState.products.findIndex(item => item.id === p.id);
+    const modelTag = p.modelCode || ("EZWA-" + String((idx >= 0 ? idx : 0) + 1).padStart(2, "0"));
+    storeState.cart.push({
+        id: p.id,
+        modelCode: modelTag,
+        name: `${p.name} (${currentModalSize})`,
+        price: Number(p.price) || 0,
+        qty: currentModalQty
+    });
+    saveStoreState();
+    updateCartBadge();
+    closeModal("productModal");
+    showToast(`تمت إضافة (${modelTag}) إلى السلة ✓`);
+}
+
+function updateCartBadge() {
+    const badge = document.getElementById("cartCountBadge");
+    if (!badge) return;
+    const totalQty = storeState.cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+    badge.textContent = totalQty;
+}
+
+function openCartModal() {
+    renderCartItems();
+    const vip = getActiveVipMember();
+    if (vip && !document.getElementById("referralInputCode").value) {
+        document.getElementById("referralInputCode").value = vip.id;
+        applyReferralOrVipFromCart();
+    }
+    openModal("cartModal");
+}
+
+function renderCartItems() {
+    const container = document.getElementById("cartItemsContainer");
+    if (!container) return;
+    if (!storeState.cart.length) {
+        container.innerHTML = `<div style="text-align:center;padding:18px;color:#cbd5e1;font-size:12px;">السلة فارغة حالياً</div>`;
+        recalcCartTotal();
+        return;
+    }
+    container.innerHTML = storeState.cart.map((item, idx) => {
+        const mCode = item.modelCode || "EZWA-STD";
+        return `
+        <div class="cart-item-row">
+            <div class="cart-item-info">
+                <span class="cart-item-name">${item.name}</span>
+                <span class="cart-item-sub">موديل: <strong dir="ltr">${mCode}</strong> • الكمية: ${item.qty} × ${item.price} ر.س</span>
+            </div>
+            <button type="button" class="del-item-btn" onclick="removeCartItem(${idx})">حذف</button>
+        </div>`;
+    }).join("");
+    recalcCartTotal();
+}
+
+function removeCartItem(idx) {
+    storeState.cart.splice(idx, 1);
+    saveStoreState();
+    updateCartBadge();
+    renderCartItems();
+}
+
+function applyReferralOrVipFromCart() {
+    const code = (document.getElementById("referralInputCode").value || "").trim().toUpperCase();
+    storeState.appliedCode = code;
+    const vipMatch = storeState.vipMembers.find(m => m.id.toUpperCase() === code);
+    if (vipMatch) {
+        storeState.discountPct = Number(vipMatch.discount) || 15;
+        showToast(`تم تطبيق خصم عضوية VIP (${storeState.discountPct}%) ✓`);
+    } else if (code === "EZWA10" || code === "NAMER10") {
+        storeState.discountPct = 10;
+        showToast("تم تطبيق كود الخصم (10%) ✓");
+    } else {
+        storeState.discountPct = 0;
+    }
+    saveStoreState();
+    recalcCartTotal();
+}
+
+function recalcCartTotal() {
+    const subtotal = storeState.cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.qty) || 1)), 0);
+    const pct = Number(storeState.discountPct) || 0;
+    const discountAmt = Math.round((subtotal * pct) / 100);
+    const finalTotal = Math.max(0, subtotal - discountAmt);
+
+    const discRow = document.getElementById("cartDiscountSummary");
+    if (pct > 0 && subtotal > 0) {
+        discRow.style.display = "flex";
+        discRow.innerHTML = `<span>الخصم (${pct}%):</span><span>-${discountAmt} ر.س</span>`;
+    } else {
+        discRow.style.display = "none";
+    }
+    document.getElementById("cmGrandTotal").textContent = `${finalTotal} ر.س`;
+    return { subtotal, discountAmt, finalTotal };
+}
+
+function toggleBankTransferDetails() {
+    const method = document.getElementById("paymentMethodSelect").value;
+    const box = document.getElementById("bankTransferBox");
+    if (box) box.classList.toggle("active", method.includes("تحويل"));
+}
+
+function copyBankIban() {
+    navigator.clipboard?.writeText(DEFAULT_IBAN).catch(() => {});
+    showToast("تم نسخ رقم الآيبان ✓");
+}
+
+function previewReceiptFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    receiptFileNameStr = file.name;
+    const statusEl = document.getElementById("receiptFileStatus");
+    if (statusEl) {
+        statusEl.style.display = "block";
+        statusEl.textContent = `✓ تم إرفاق الإيصال: ${file.name}`;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+        receiptBase64Data = reader.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function generateWaybillCode() {
+    const rand = Math.floor(100000000 + Math.random() * 900000000);
+    return `AWB-EZWA-${rand}`;
+}
+
+function submitDirectStoreOrder() {
+    if (!storeState.cart.length) {
+        showToast("السلة فارغة، أضف قطعة أولاً");
+        return;
+    }
+    const name = (document.getElementById("merchantNameInput").value || "").trim();
+    const phone = (document.getElementById("clientPhoneInput").value || "").trim();
+    const email = (document.getElementById("clientEmailInput").value || "").trim();
+    const city = (document.getElementById("clientCityInput").value || "").trim();
+    const postal = (document.getElementById("nationalPostalInput").value || "").trim();
+    const street = (document.getElementById("nationalStreetInput").value || "").trim();
+    const payment = document.getElementById("paymentMethodSelect").value;
+    const packaging = document.getElementById("packagingOption").value;
+    const refCode = (document.getElementById("transferRefInput").value || "").trim();
+
+    if (!name || !phone || !city) {
+        showToast("يرجى تعبئة الاسم والجوال والمدينة");
+        return;
+    }
+
+    const totals = recalcCartTotal();
+    const invNum = "#EZ-" + Math.floor(1000 + Math.random() * 9000);
+    const waybillNo = generateWaybillCode();
+    const nowDate = new Date().toISOString().slice(0, 10);
+    const fullAddress = [city, street, postal ? `الرمز البريدي: ${postal}` : ""].filter(Boolean).join(" — ");
+
+    const invoiceObj = {
+        number: invNum,
+        waybillNo: waybillNo,
+        waybillStatus: "تم إصدار البوليصة — جاهز للشحن",
+        date: nowDate,
+        clientName: name,
+        clientPhone: phone,
+        clientEmail: email,
+        address: fullAddress,
+        payment: payment,
+        packaging: packaging,
+        transferRef: refCode,
+        receiptName: receiptFileNameStr,
+        discountPct: storeState.discountPct || 0,
+        subtotal: totals.subtotal,
+        discountAmt: totals.discountAmt,
+        total: totals.finalTotal,
+        items: storeState.cart.map(i => ({ ...i }))
+    };
+
+    storeState.orders.unshift(invoiceObj);
+    storeState.lastInvoice = invoiceObj;
+    storeState.cart = [];
+    saveStoreState();
+    updateCartBadge();
+    renderCartItems();
+    closeModal("cartModal");
+    renderInvoiceModal(invoiceObj);
+    openModal("invoiceModal");
+    showToast(`تم إصدار الفاتورة ${invNum} وبوليصة الشحن ${waybillNo} ✓`);
+}
+
+function renderInvoiceModal(inv) {
+    if (!inv) return;
+    document.getElementById("invNumberTag").textContent = inv.number;
+    document.getElementById("invDateTag").textContent = inv.date;
+    document.getElementById("invClientName").textContent = inv.clientName;
+    document.getElementById("invClientPhone").textContent = inv.clientPhone;
+    document.getElementById("invClientAddressFull").textContent = inv.address || "-";
+    document.getElementById("invWaybillNo").textContent = inv.waybillNo || generateWaybillCode();
+    document.getElementById("invWaybillStatus").textContent = inv.waybillStatus || "بانتظار التجهيز";
+    document.getElementById("invPackaging").textContent = inv.packaging;
+    document.getElementById("invPaymentMethod").textContent = inv.payment + (inv.transferRef ? ` (مرجع: ${inv.transferRef})` : "");
+
+    const vipLine = document.getElementById("invVipLine");
+    if (inv.discountPct > 0) {
+        vipLine.style.display = "block";
+        vipLine.textContent = `✓ خصم مطبّق (${inv.discountPct}%): -${inv.discountAmt} ر.س (قبل الخصم: ${inv.subtotal} ر.س)`;
+    } else {
+        vipLine.style.display = "none";
+    }
+
+    document.getElementById("invItemsTbody").innerHTML = (inv.items || []).map(item => {
+        const mCode = item.modelCode || "EZWA-STD";
+        const lineSum = (Number(item.price) || 0) * (Number(item.qty) || 1);
+        return `<tr><td>${item.name}<br><span style="font-size:9px;color:#f5d69c;" dir="ltr">MOD: ${mCode}</span></td><td>${item.qty}</td><td>${lineSum} ر.س</td></tr>`;
+    }).join("");
+
+    document.getElementById("invGrandTotalVal").textContent = `${inv.total} ر.س`;
+
+    const itemsSummary = (inv.items || []).map(i =>
+        `• ${i.name} [موديل: ${i.modelCode || "EZWA-STD"}] × ${i.qty} = ${(Number(i.price) || 0) * (Number(i.qty) || 1)} ر.س`
+    ).join("\n");
+
+    const waMsg =
+`طلب جديد من متجر عِزوة (EZWA)
+رقم الفاتورة: ${inv.number}
+رقم بوليصة الشحن: ${inv.waybillNo}
+التاريخ: ${inv.date}
+العميل: ${inv.clientName}
+الجوال: ${inv.clientPhone}${inv.clientEmail ? `\nالبريد: ${inv.clientEmail}` : ""}
+العنوان الوطني: ${inv.address}
+التغليف: ${inv.packaging}
+الدفع: ${inv.payment}${inv.transferRef ? `\nمرجع التحويل: ${inv.transferRef}` : ""}${inv.receiptName ? `\nإيصال مرفق: ${inv.receiptName}` : ""}
+
+القطع المطلوبة:
+${itemsSummary}
+
+الإجمالي النهائي: ${inv.total} ر.س`;
+
+    lastOrderWhatsAppText = waMsg;
+    const waBtn = document.getElementById("invWaShareBtn");
+    waBtn.onclick = () => {
+        const waNum = storeState.whatsapp || DEFAULT_WHATSAPP;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lastOrderWhatsAppText)}`, "_blank", "noopener,noreferrer");
+    };
+}
+
+function openVipCardModal() {
+    const vip = getActiveVipMember() || storeState.vipMembers[0] || {
+        id: DEFAULT_VIP_CODE,
+        name: "نبيل النمر",
+        discount: 15,
+        joinDate: "2026/10/01"
+    };
+    document.getElementById("vipActivateCodeInput").value = vip.id;
+    renderVipCardSheet(vip);
+    openModal("vipCardModal");
+}
+
+function activateVipMemberByCode() {
+    const code = (document.getElementById("vipActivateCodeInput").value || "").trim().toUpperCase();
+    if (!code) {
+        showToast("أدخل رقم العضوية أولاً");
+        return;
+    }
+    let found = storeState.vipMembers.find(m => m.id.toUpperCase() === code);
+    if (!found && code.startsWith("EZWA-VIP-")) {
+        found = { id: code, name: "عضو VIP مميز", discount: 15, joinDate: "2026/12/01" };
+        storeState.vipMembers.push(found);
+    }
+    if (!found) {
+        showToast("رقم العضوية غير موجود");
+        return;
+    }
+    storeState.activeVipId = found.id;
+    storeState.appliedCode = found.id;
+    storeState.discountPct = Number(found.discount) || 15;
+    saveStoreState();
+    renderVipStatusUI();
+    renderProductsGrid();
+    renderVipCardSheet(found);
+    showToast(`تم تفعيل عضوية VIP (${found.id}) ✓`);
+}
+
+function renderVipCardSheet(vip) {
+    const box = document.getElementById("vipCardPreviewContainer");
+    if (!box || !vip) return;
+    const qrData = encodeURIComponent(`https://namer-io.github.io/Nabil-card/?vip=${vip.id}`);
+    box.innerHTML = `
+    <div class="vip-card-sheet">
+        <div class="vip-card-badge">EZWA VIP PRIVILEGE</div>
+        <img src="ezwa-logo.png" alt="EZWA" class="vip-card-logo" onerror="this.style.display='none';">
+        <div class="vip-card-member-name">${vip.name}</div>
+        <div class="vip-card-member-id">${vip.id}</div>
+        <div class="vip-card-meta-grid">
+            <div><span>الخصم</span><strong>${vip.discount}%</strong></div>
+            <div><span>الوصول</span><strong>مبكر</strong></div>
+            <div><span>الانضمام</span><strong>${vip.joinDate || "2026"}</strong></div>
         </div>
-        <div id="ezwaPinMedia" style="width:100%;height:260px;background:#070a0f;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;"></div>
-        <p id="ezwaPinDesc" style="color:#cbd5e1;font-size:0.84rem;line-height:1.6;margin:0;"></p>
-    </div>
-</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=${qrData}" alt="VIP QR" class="vip-card-qr">
+        <div class="vip-card-footer">بطاقة عضوية حصرية من <strong>عِزوة — EZWA</strong> • أزياء رجالية مدمجة بـ NFC</div>
+    </div>`;
+}
+
+function copyVipLink() {
+    const code = (document.getElementById("vipActivateCodeInput").value || DEFAULT_VIP_CODE).trim().toUpperCase();
+    const link = `${location.origin}${location.pathname}?vip=${encodeURIComponent(code)}`;
+    navigator.clipboard?.writeText(link).catch(() => {});
+    showToast("تم نسخ رابط التفعيل ✓");
+}
+
+function shareVipCardWhatsapp() {
+    const code = (document.getElementById("vipActivateCodeInput").value || DEFAULT_VIP_CODE).trim().toUpperCase();
+    const link = `${location.origin}${location.pathname}?vip=${encodeURIComponent(code)}`;
+    const txt = `بطاقة عضوية VIP من متجر عِزوة (EZWA)\nرقم العضوية: ${code}\nرابط التفعيل: ${link}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
+}
+
+function openGuestbookModal() {
+    renderGuestbookFeed();
+    openModal("guestbookModal");
+}
+
+function clearVisitorSignature() {
+    const canvas = document.getElementById("visitorSigCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+(function initSignatureCanvas() {
+    document.addEventListener("DOMContentLoaded", () => {
+        const canvas = document.getElementById("visitorSigCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        ctx.strokeStyle = "#f5d69c";
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        let drawing = false;
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const t = e.touches && e.touches[0];
+            const cx = t ? t.clientX : e.clientX;
+            const cy = t ? t.clientY : e.clientY;
+            return {
+                x: ((cx - rect.left) / rect.width) * canvas.width,
+                y: ((cy - rect.top) / rect.height) * canvas.height
+            };
+        }
+
+        canvas.addEventListener("mousedown", (e) => {
+            drawing = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+        });
+        canvas.addEventListener("mousemove", (e) => {
+            if (!drawing) return;
+            const p = getPos(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+        });
+        window.addEventListener("mouseup", () => { drawing = false; });
+
+        canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            drawing = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+        }, { passive: false });
+        canvas.addEventListener("touchmove", (e) => {
+            e.preventDefault();
+            if (!drawing) return;
+            const p = getPos(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+        }, { passive: false });
+        window.addEventListener("touchend", () => { drawing = false; });
+    });
+})();
+
+function saveVisitorGuestbook() {
+    const name = (document.getElementById("gbNameInput").value || "").trim();
+    const rating = document.getElementById("gbRatingSelect").value;
+    const note = (document.getElementById("gbNoteInput").value || "").trim();
+    const canvas = document.getElementById("visitorSigCanvas");
+    if (!name) {
+        showToast("يرجى كتابة الاسم أولاً");
+        return;
+    }
+    let sigData = "";
+    try {
+        sigData = canvas.toDataURL("image/png");
+    } catch (e) {}
+
+    storeState.guestbook.unshift({
+        name,
+        rating,
+        note: note || "تجربة رائعة في متجر عِزوة",
+        sig: sigData,
+        date: new Date().toISOString().slice(0, 10)
+    });
+    saveStoreState();
+    document.getElementById("gbNameInput").value = "";
+    document.getElementById("gbNoteInput").value = "";
+    clearVisitorSignature();
+    renderGuestbookFeed();
+    showToast("تم حفظ توقيعك وتقييمك ✓");
+}
+
+function renderGuestbookFeed() {
+    const feed = document.getElementById("guestbookFeed");
+    if (!feed) return;
+    if (!storeState.guestbook.length) {
+        feed.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:10px;">كن أول من يترك توقيعه وانطباعه</div>`;
+        return;
+    }
+    feed.innerHTML = storeState.guestbook.map(entry => `
+        <div class="guest-entry-card">
+            <div class="guest-entry-head"><span>${entry.name}</span><span>${entry.rating}</span></div>
+            <div style="font-size:11px;color:#e2e8f0;">${entry.note}</div>
+            ${entry.sig ? `<img src="${entry.sig}" alt="توقيع" class="guest-sig-preview">` : ""}
+        </div>`).join("");
+}
+
+function openCustomOrderModal() {
+    openModal("customOrderModal");
+}
+
+function submitCustomApparelOrder(event) {
+    event.preventDefault();
+    const type = document.getElementById("coType").value;
+    const size = document.getElementById("coSize").value;
+    const color = document.getElementById("coColor").value.trim();
+    const mediaType = document.getElementById("coMediaType").value;
+    const mediaLink = document.getElementById("coMediaLink").value.trim();
+    const notes = document.getElementById("coNotes").value.trim();
+    const clientName = document.getElementById("coClientName").value.trim();
+    const clientPhone = document.getElementById("coClientPhone").value.trim();
+
+    const msg =
+`طلب تصميم خاص (NFC) — متجر عِزوة
+القطعة: ${type}
+المقاس: ${size}
+اللون: ${color}
+محتوى NFC: ${mediaType}${mediaLink ? `\nالرابط: ${mediaLink}` : ""}
+التفاصيل: ${notes}
+العميل: ${clientName}
+الجوال: ${clientPhone}`;
+
+    closeModal("customOrderModal");
+    showToast("تم تجهيز طلب التصميم الخاص، جاري التحويل لواتساب...");
+    window.open(`https://wa.me/${storeState.whatsapp || DEFAULT_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+}
+
+function openCollectorVaultModal() {
+    openModal("collectorVaultModal");
+}
+
+function verifyCollectorSerial() {
+    const serial = (document.getElementById("vaultSerialInput").value || "").trim().toUpperCase();
+    const card = document.getElementById("vaultResultCard");
+    if (!serial) {
+        showToast("أدخل الرقم التسلسلي أولاً");
+        return;
+    }
+    const found = COLLECTOR_VAULT_ITEMS[serial];
+    card.classList.add("active");
+    if (found) {
+        document.getElementById("vaultEditionTitle").textContent = `✓ موثّق رسمياً: ${found.title}`;
+        document.getElementById("vaultEditionDetails").textContent = found.details;
+    } else {
+        document.getElementById("vaultEditionTitle").textContent = `◈ الرقم التسلسلي: ${serial}`;
+        document.getElementById("vaultEditionDetails").textContent = "تم تسجيل التحقق في سجل عِزوة الرقمي — شريحة NFC مدمجة في السدو السفلي.";
+    }
+}
+
+function openPinModal(target) {
+    pendingPinTarget = target;
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("pinErr").style.display = "none";
+    document.getElementById("pinModalTitle").textContent = target === "store_mgmt" ? "إدارة المتجر 🔒" : "لوحة التحكم 🔒";
+    openModal("pinModal");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+}
+
+function verifyAdminPin(event) {
+    event.preventDefault();
+    const pin = (document.getElementById("adminPinInput").value || "").trim();
+    if (pin !== ADMIN_PIN) {
+        document.getElementById("pinErr").style.display = "block";
+        return;
+    }
+    closeModal("pinModal");
+    if (pendingPinTarget === "store_mgmt") {
+        switchStoreMgmtTab("orders");
+        openModal("storeMgmtModal");
+    } else if (pendingPinTarget === "control_panel") {
+        switchControlPanelTab("add");
+        document.getElementById("cpStoreTitleInput").value = storeState.storeTitle || "عِـزوة — EZWA";
+        document.getElementById("cpWhatsappInput").value = storeState.whatsapp || DEFAULT_WHATSAPP;
+        openModal("controlPanelModal");
+    }
+}
+
+function switchStoreMgmtTab(tab) {
+    const isOrders = tab === "orders";
+    document.getElementById("smTabOrdersBtn").classList.toggle("active", isOrders);
+    document.getElementById("smTabVipBtn").classList.toggle("active", !isOrders);
+    document.getElementById("smOrdersSection").style.display = isOrders ? "block" : "none";
+    document.getElementById("smVipSection").style.display = isOrders ? "none" : "block";
+    if (isOrders) renderAdminOrdersList();
+    else renderVipMembersList();
+}
+
+function renderAdminOrdersList() {
+    const box = document.getElementById("adminOrdersList");
+    if (!box) return;
+    if (!storeState.orders.length) {
+        box.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:11.5px;padding:14px;">لا توجد طلبات مسجلة حتى الآن</div>`;
+        return;
+    }
+    box.innerHTML = storeState.orders.map((ord, idx) => `
+        <div class="admin-prod-item" style="flex-direction:column;align-items:stretch;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="color:var(--gold-light);">${ord.number} — ${ord.clientName}</strong>
+                <span style="font-size:11px;font-weight:900;color:#fff;">${ord.total} ر.س</span>
+            </div>
+            <div style="font-size:10px;color:#cbd5e1;">
+                البوليصة: <span dir="ltr" style="color:var(--gold-light);">${ord.waybillNo || "-"}</span> • الجوال: <span dir="ltr">${ord.clientPhone}</span> • ${ord.date}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:2px;">
+                <button type="button" class="copy-iban-btn" onclick="openSavedInvoice(${idx})">عرض الفاتورة</button>
+                <button type="button" class="del-item-btn" onclick="deleteOrderRecord(${idx})">حذف</button>
+            </div>
+        </div>`).join("");
+}
+
+function openSavedInvoice(idx) {
+    const ord = storeState.orders[idx];
+    if (!ord) return;
+    closeModal("storeMgmtModal");
+    renderInvoiceModal(ord);
+    openModal("invoiceModal");
+}
+
+function deleteOrderRecord(idx) {
+    storeState.orders.splice(idx, 1);
+    saveStoreState();
+    renderAdminOrdersList();
+    showToast("تم حذف سجل الطلب");
+}
+
+function createVipMemberCard(event) {
+    event.preventDefault();
+    const name = (document.getElementById("vipMemberNameInput").value || "").trim();
+    let id = (document.getElementById("vipMemberIdInput").value || "").trim().toUpperCase();
+    const discount = parseInt(document.getElementById("vipDiscountInput").value, 10) || 15;
+    const joinDate = (document.getElementById("vipJoinDateInput").value || "2026/12/01").trim();
+
+    if (!name) return;
+    if (!id) {
+        id = "EZWA-VIP-" + Math.floor(200 + Math.random() * 799);
+    }
+
+    const memberObj = { id, name, discount, joinDate };
+    storeState.vipMembers.unshift(memberObj);
+    storeState.activeVipId = id;
+    storeState.appliedCode = id;
+    storeState.discountPct = discount;
+    saveStoreState();
+
+    document.getElementById("vipMemberNameInput").value = "";
+    document.getElementById("vipMemberIdInput").value = "";
+    renderVipStatusUI();
+    renderProductsGrid();
+    renderVipMembersList();
+    showToast(`تم إصدار وتفعيل بطاقة VIP (${id}) ✓`);
+}
+
+function renderVipMembersList() {
+    const list = document.getElementById("vipMembersList");
+    if (!list) return;
+    list.innerHTML = storeState.vipMembers.map((m, idx) => `
+        <div class="admin-prod-item">
+            <div>
+                <strong style="color:var(--gold-light);">${m.name}</strong> <span style="font-size:10px;color:#cbd5e1;" dir="ltr">(${m.id})</span><br>
+                <span style="font-size:9.5px;color:#94a3b8;">خصم ${m.discount}% • انضمام ${m.joinDate}</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+                <button type="button" class="copy-iban-btn" onclick="activateSpecificVip('${m.id}')">تفعيل</button>
+                ${idx > 0 ? `<button type="button" class="del-item-btn" onclick="deleteVipMember(${idx})">حذف</button>` : ""}
+            </div>
+        </div>`).join("");
+}
+
+function activateSpecificVip(code) {
+    document.getElementById("vipActivateCodeInput").value = code;
+    activateVipMemberByCode();
+    closeModal("storeMgmtModal");
+}
+
+function deleteVipMember(idx) {
+    const removed = storeState.vipMembers[idx];
+    storeState.vipMembers.splice(idx, 1);
+    if (removed && storeState.activeVipId === removed.id) {
+        storeState.activeVipId = "";
+    }
+    saveStoreState();
+    renderVipStatusUI();
+    renderVipMembersList();
+}
+
+function switchControlPanelTab(tab) {
+    document.getElementById("cpTabAddBtn").classList.toggle("active", tab === "add");
+    document.getElementById("cpTabManageBtn").classList.toggle("active", tab === "manage");
+    document.getElementById("cpTabSettingsBtn").classList.toggle("active", tab === "settings");
+    document.getElementById("cpAddSection").style.display = tab === "add" ? "block" : "none";
+    document.getElementById("cpManageSection").style.display = tab === "manage" ? "block" : "none";
+    document.getElementById("cpSettingsSection").style.display = tab === "settings" ? "block" : "none";
+    if (tab === "manage") renderAdminProductsList();
+}
+
+function addNewProduct(event) {
+    event.preventDefault();
+    const name = (document.getElementById("npName").value || "").trim();
+    const modelCode = ((document.getElementById("npModelCode").value || "").trim().toUpperCase()) || ("EZWA-" + String(storeState.products.length + 1).padStart(2, "0"));
+    const price = Number(document.getElementById("npPrice").value) || 199;
+    const cat = document.getElementById("npCat").value || "tshirts";
+    const colorName = (document.getElementById("npColorName").value || "").trim();
+    const sizesStr = (document.getElementById("npSizes").value || "S,M,L,XL");
+    const sizes = sizesStr.split(",").map(s => s.trim()).filter(Boolean);
+    const img = (document.getElementById("npImg").value || "202030.png").trim();
+    const backImg = (document.getElementById("npBackImg").value || "").trim();
+    const earlyAccess = document.getElementById("npEarlyAccess").value || "public";
+
+    if (!name) return;
+
+    storeState.products.push({
+        id: Date.now(),
+        cat,
+        modelCode,
+        name,
+        nameEn: name,
+        bundle: "قطن فاخر • قصة بوكسي فيت • NFC بالسدو السفلي",
+        price,
+        colorName,
+        sizes: sizes.length ? sizes : ["S", "M", "L", "XL"],
+        img,
+        fallbackImg: img,
+        backImg,
+        videoUrl: "",
+        earlyAccess,
+        specs: `موديل ${modelCode} بقصة بوكسي فيت وطباعة عالية الدقة مع شريحة NFC في السدو السفلي.`,
+        story: `إصدار ${modelCode} من عِزوة بتفاصيل دقيقة وشريحة NFC في السدو السفلي.`
+    });
+
+    saveStoreState();
+    renderProductsGrid();
+    renderAdminProductsList();
+    event.target.reset();
+    document.getElementById("npModelCode").value = "EZWA-" + String(storeState.products.length + 1).padStart(2, "0");
+    showToast(`تمت إضافة القطعة (${modelCode}) بنجاح ✓`);
+}
+
+function renderAdminProductsList() {
+    const list = document.getElementById("adminProductsList");
+    if (!list) return;
+    list.innerHTML = storeState.products.map((p, idx) => {
+        const mCode = p.modelCode || ("EZWA-" + String(idx + 1).padStart(2, "0"));
+        return `
+        <div class="admin-prod-item">
+            <div style="text-align:start;">
+                <strong style="color:#fff;">${p.name}</strong> <span style="font-size:10px;color:var(--gold-light);" dir="ltr">[${mCode}]</span><br>
+                <span style="font-size:10px;color:#94a3b8;">${p.price} ر.س • الحالة: ${p.earlyAccess || "public"}</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+                <button type="button" class="copy-iban-btn" onclick="openEditProductModal(${idx})">تعديل</button>
+                <button type="button" class="del-item-btn" onclick="deleteProductItem(${idx})">حذف</button>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function openEditProductModal(idx) {
+    const p = storeState.products[idx];
+    if (!p) return;
+    document.getElementById("epIndex").value = idx;
+    document.getElementById("epName").value = p.name || "";
+    document.getElementById("epModelCode").value = p.modelCode || ("EZWA-" + String(idx + 1).padStart(2, "0"));
+    document.getElementById("epPrice").value = p.price || 199;
+    document.getElementById("epColorName").value = p.colorName || "";
+    document.getElementById("epSizes").value = (p.sizes || ["S", "M", "L", "XL"]).join(", ");
+    document.getElementById("epImg").value = p.img || "";
+    document.getElementById("epBackImg").value = p.backImg || "";
+    document.getElementById("epEarlyAccess").value = p.earlyAccess || "public";
+    openModal("editProductModal");
+}
+
+function handleEditProductImageFile(event, side) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        if (side === "front") {
+            document.getElementById("epImg").value = reader.result;
+            showToast("تم تحميل صورة الأمام الجديدة ✓");
+        } else {
+            document.getElementById("epBackImg").value = reader.result;
+            showToast("تم تحميل صورة الخلف الجديدة ✓");
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function saveEditedProduct(event) {
+    event.preventDefault();
+    const idx = parseInt(document.getElementById("epIndex").value, 10);
+    const p = storeState.products[idx];
+    if (!p) return;
+
+    p.name = (document.getElementById("epName").value || p.name).trim();
+    p.modelCode = ((document.getElementById("epModelCode").value || p.modelCode || "").trim().toUpperCase());
+    p.price = Number(document.getElementById("epPrice").value) || p.price;
+    p.colorName = (document.getElementById("epColorName").value || "").trim();
+    p.sizes = (document.getElementById("epSizes").value || "S,M,L,XL").split(",").map(s => s.trim()).filter(Boolean);
+    p.img = (document.getElementById("epImg").value || "").trim();
+    p.backImg = (document.getElementById("epBackImg").value || "").trim();
+    p.earlyAccess = document.getElementById("epEarlyAccess").value || "public";
+
+    saveStoreState();
+    renderProductsGrid();
+    renderAdminProductsList();
+    closeModal("editProductModal");
+    showToast("تم حفظ تعديلات القطعة ✓");
+}
+
+function deleteProductItem(idx) {
+    storeState.products.splice(idx, 1);
+    saveStoreState();
+    renderProductsGrid();
+    renderAdminProductsList();
+    showToast("تم حذف القطعة");
+}
+
+function saveControlPanelSettings() {
+    const titleVal = (document.getElementById("cpStoreTitleInput").value || "").trim();
+    const waVal = (document.getElementById("cpWhatsappInput").value || "").trim().replace(/\D/g, "");
+    if (titleVal) storeState.storeTitle = titleVal;
+    if (waVal) storeState.whatsapp = waVal;
+    saveStoreState();
+    applyLanguageUI();
+    showToast("تم حفظ إعدادات المتجر ✓");
+}
+
+function exportUpdatedHtmlCode() {
+    const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    navigator.clipboard?.writeText(fullHtml).catch(() => {});
+    showToast("تم نسخ كود الصفحة المحدّث إلى الحافظة ✓");
+}
+
+(function initQuantumBackdrop() {
+    const canvas = document.getElementById("quantum-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.5 + 0.15
+    }));
+
+    window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+    });
+
+    function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const pt of particles) {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.x < 0) pt.x = w;
+            if (pt.x > w) pt.x = 0;
+            if (pt.y < 0) pt.y = h;
+            if (pt.y > h) pt.y = 0;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 175, 55, ${pt.a})`;
+            ctx.fill();
+        }
+        requestAnimationFrame(tick);
+    }
+    tick();
+
+    document.addEventListener("click", (e) => {
+        const ring = document.createElement("div");
+        ring.className = "water-ripple-ring";
+        ring.style.left = `${e.clientX}px`;
+        ring.style.top = `${e.clientY}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1000);
+    });
+})();
+
+(function bootEzwaStore() {
+    loadStoreState();
+    const urlParams = new URLSearchParams(window.location.search);
+    const vipParam = urlParams.get("vip");
+    if (vipParam) {
+        const cleanVip = vipParam.trim().toUpperCase();
+        if (!storeState.vipMembers.some(m => m.id.toUpperCase() === cleanVip)) {
+            storeState.vipMembers.unshift({ id: cleanVip, name: "عضو VIP", discount: 15, joinDate: "2026/12/01" });
+        }
+        storeState.activeVipId = cleanVip;
+        storeState.appliedCode = cleanVip;
+        storeState.discountPct = 15;
+        saveStoreState();
+    }
+    applyLanguageUI();
+    updateCartBadge();
+    renderVipStatusUI();
+})();
+</script>
 </body>
 </html>
