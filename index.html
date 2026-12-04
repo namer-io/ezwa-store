@@ -85,8 +85,22 @@ body{
     100%{height:22px;}
 }
 @keyframes ezwaHoloBreath{
-    0%,100%{transform:scale(1) translateY(0px);filter:contrast(1.22) brightness(1.08);}
-    50%{transform:scale(1.018) translateY(-4px);filter:contrast(1.26) brightness(1.15);}
+    0%,100%{transform:scale(1) translateY(0px) rotate(0deg);filter:contrast(1.22) brightness(1.08);}
+    50%{transform:scale(1.022) translateY(-5px) rotate(0.7deg);filter:contrast(1.26) brightness(1.15);}
+}
+@keyframes ezwaTalkSway{
+    0%,100%{transform:scale(1.015) translateY(-2px) rotate(-1.2deg);filter:contrast(1.25) brightness(1.14);}
+    25%{transform:scale(1.032) translateY(-6px) rotate(0.9deg);filter:contrast(1.28) brightness(1.18);}
+    50%{transform:scale(1.02) translateY(-3px) rotate(1.3deg);filter:contrast(1.26) brightness(1.15);}
+    75%{transform:scale(1.03) translateY(-7px) rotate(-0.8deg);filter:contrast(1.28) brightness(1.18);}
+}
+@keyframes ezwaListenLean{
+    0%,100%{transform:scale(1.03) translateY(-3px) rotate(-1.4deg);filter:contrast(1.24) brightness(1.16);}
+    50%{transform:scale(1.045) translateY(-6px) rotate(0.5deg);filter:contrast(1.28) brightness(1.2);}
+}
+@keyframes ezwaListenRing{
+    0%,100%{box-shadow:0 0 18px rgba(239,68,68,0.45), inset 0 0 18px rgba(239,68,68,0.22);border-color:rgba(248,113,113,0.8);}
+    50%{box-shadow:0 0 36px rgba(239,68,68,0.88), inset 0 0 28px rgba(248,113,113,0.45);border-color:#fca5a5;}
 }
 @keyframes ezwaVoiceHalo{
     0%,100%{box-shadow:0 0 22px rgba(56,189,248,0.45), inset 0 0 18px rgba(56,189,248,0.25);}
@@ -188,6 +202,41 @@ body{
 }
 .ezwa-photo-holo-stage.speaking{
     animation:ezwaVoiceHalo 0.7s ease-in-out infinite;
+}
+.ezwa-photo-holo-stage.speaking .ezwa-photo-holo-img{
+    animation:ezwaTalkSway 1.5s ease-in-out infinite;
+}
+.ezwa-photo-holo-stage.listening{
+    animation:ezwaListenRing 0.9s ease-in-out infinite;
+}
+.ezwa-photo-holo-stage.listening .ezwa-photo-holo-img{
+    animation:ezwaListenLean 1.6s ease-in-out infinite;
+}
+.ezwa-photo-holo-stage.thinking .ezwa-holo-scanner-beam{
+    animation-duration:1.1s;
+    background:linear-gradient(90deg, transparent 0%, #D4AF37 22%, #fef08a 50%, #D4AF37 78%, transparent 100%);
+    box-shadow:0 0 14px #D4AF37, 0 0 26px rgba(212,175,55,0.85);
+}
+.ezwa-holo-state-pill{
+    position:absolute;top:8px;right:8px;z-index:9;
+    padding:3px 10px;border-radius:999px;
+    background:rgba(7,10,16,0.88);border:1px solid rgba(56,189,248,0.6);
+    color:#bae6fd;font-size:9.5px;font-weight:800;
+    display:flex;align-items:center;gap:5px;pointer-events:none;
+}
+.ezwa-holo-state-dot{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8;}
+.ezwa-photo-holo-stage.speaking .ezwa-holo-state-dot{background:#34d399;box-shadow:0 0 9px #34d399;}
+.ezwa-photo-holo-stage.listening .ezwa-holo-state-dot{background:#f87171;box-shadow:0 0 9px #f87171;}
+.ezwa-holo-lip-sync{
+    position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:9;
+    display:flex;align-items:center;justify-content:center;gap:3px;
+    padding:4px 12px;border-radius:999px;
+    background:rgba(5,9,16,0.82);border:1px solid rgba(56,189,248,0.45);
+    pointer-events:none;
+}
+.ezwa-lip-bar{
+    width:3px;height:4px;border-radius:3px;background:#38bdf8;
+    box-shadow:0 0 6px rgba(56,189,248,0.8);transition:height 0.08s ease;
 }
 .ezwa-photo-holo-img{
     width:100%;
@@ -566,7 +615,8 @@ body{
 .voice-controls-row{display:flex;align-items:center;gap:6px;margin-top:6px;}
 .mic-speak-btn{flex:1;background:linear-gradient(135deg,rgba(212,175,55,0.22),rgba(184,146,40,0.25));border:1px solid var(--gold-primary);color:#fff;border-radius:12px;padding:9px 12px;font-size:11.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;}
 .mic-speak-btn.listening{background:rgba(239,68,68,0.28);border-color:#f87171;color:#fecaca;box-shadow:0 0 16px rgba(239,68,68,0.5);}
-.mute-toggle-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);width:38px;height:36px;border-radius:12px;font-size:15px;cursor:pointer;}
+.mute-toggle-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);color:var(--gold-light);min-width:38px;height:36px;padding:0 9px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;}
+.mute-toggle-btn.active{background:rgba(56,189,248,0.2);border-color:var(--cyan-holo);color:#bae6fd;box-shadow:0 0 12px rgba(56,189,248,0.35);}
 
 .ai-text-input-row{display:flex;gap:6px;margin-top:6px;}
 .ai-text-input{flex:1;background:#09090d;border:1px solid rgba(212,175,55,0.48);border-radius:12px;padding:8px 10px;color:#fff;font-size:11.5px;outline:none;}
@@ -987,32 +1037,36 @@ body{
      ontouchmove="tiltEzwaPhotoStage(event, 'hostPhotoHoloStage')"
      onmouseleave="resetEzwaPhotoStage('hostPhotoHoloStage')"
      ontouchend="resetEzwaPhotoStage('hostPhotoHoloStage')">
+    <div class="ezwa-holo-state-pill" id="hostStatePill"><span class="ezwa-holo-state-dot"></span><span id="hostStateLabel">جاهز للنقاش</span></div>
     <img src="201918.png" alt="مضيف عِزوة الهولوجرامي" class="ezwa-photo-holo-img" onerror="this.src='ezwa-logo.png';">
     <div class="ezwa-photo-scan"></div>
+    <div class="ezwa-holo-lip-sync" id="hostLipSyncBars">
+        <span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span><span class="ezwa-lip-bar"></span>
+    </div>
     <button type="button" class="ezwa-hotspot-zone" style="bottom:14.5%;left:31%;width:38%;height:7.5%;" title="اسألني عن أي شيء" onclick="startVoiceRecognition()"></button>
 </div>
 
 <div style="background:rgba(16,16,20,0.9);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:6px 10px;margin-bottom:8px;"><div class="voice-wave-bar-wrap" id="voiceWaveBars"><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span><span class="v-bar"></span></div></div>
 
-<div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حيّاك الله في <strong>عِزوة</strong> ◈ أنا مستشارك الذكي؛ اسألني كتابةً أو صوتاً عن <strong>المخزون المتاح، أرقام الموديل، المقاس، الشحن والتتبع، الدفع، أو الإهداء بتقنية NFC</strong>.<br>جرّب: <em>"كم باقي من المصمك؟"</em> أو <em>"تتبع طلبي"</em> أو <em>"أضف أسود لارج"</em>.</div></div>
+<div class="ai-chat-feed" id="aiChatFeed"><div class="ai-msg-bubble">حيّاك الله في <strong>عِزوة</strong> ◈ أنا مستشارك الذكي؛ تحدّث معي صوتاً أو كتابةً لأناقشك في <strong>المقاس المناسب لطولك ووزنك، المقارنة بين الألوان، المخزون المباشر، الشحن، الـ NFC، أو أُتمّ معك الطلب خطوة بخطوة هنا</strong>.<br>جرّب: <em>"أنا طولي 178 ووزني 82"</em> أو <em>"وش الفرق بين الأسود والبرغندي؟"</em> أو <em>"ابي اطلب"</em>.</div></div>
 
 <div class="size-calc-box" id="sizeCalcBox"><div class="size-calc-grid"><div class="calc-field-unit"><span class="calc-field-lbl">الطول</span><input type="number" id="userHeightInput" value="175"></div><div class="calc-field-unit"><span class="calc-field-lbl">الوزن</span><input type="number" id="userWeightInput" value="74"></div><div class="calc-field-unit"><span class="calc-field-lbl">القَصّة</span><select id="userFitPref"><option value="boxy">بوكسي فيت</option><option value="oversized">أوفرسايز</option></select></div></div><button type="button" class="cyan-holo-btn" style="margin-top:0;padding:7px;" onclick="calculateSmartSize()">احسب مقاسي ◈</button></div>
 
 <div class="ai-quick-chips">
+    <button type="button" class="ai-chip-btn" onclick="startAdvisorOrderFlow()">🛍️ اطلب عبر المستشار</button>
+    <button type="button" class="ai-chip-btn" onclick="handleSpokenQuery('قارن الألوان')">🎨 قارن الألوان</button>
     <button type="button" class="ai-chip-btn" onclick="toggleSizeCalc()">📏 حاسبة المقاسات</button>
     <button type="button" class="ai-chip-btn" onclick="askAiTopic('stock')">📦 المتوفر والمخزون</button>
     <button type="button" class="ai-chip-btn" onclick="askAiTopic('shipping')">🚚 الشحن والتتبع</button>
-    <button type="button" class="ai-chip-btn" onclick="askAiTopic('payment')">💳 الدفع والتقسيط</button>
-    <button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 تقنية NFC</button>
-    <button type="button" class="ai-chip-btn" onclick="askAiTopic('frame')">🎁 الإهداء والبرواز</button>
+    <button type="button" class="ai-chip-btn" onclick="askAiTopic('nfc')">📡 تقنية NFC والإهداء</button>
 </div>
 
 <form class="ai-text-input-row" onsubmit="submitAiTextQuery(event)">
-    <input type="text" id="aiTextInput" class="ai-text-input" placeholder="اكتب سؤالك هنا للمستشار...">
+    <input type="text" id="aiTextInput" class="ai-text-input" placeholder="اكتب سؤالك أو طلبك هنا للمستشار...">
     <button type="submit" class="ai-send-btn">إرسال</button>
 </form>
 
-<div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
+<div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="autoVoiceLoopBtn" title="محادثة صوتية مستمرة" onclick="toggleAutoVoiceLoop()">🔄</button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" title="كتم/تشغيل الصوت" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
 <div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="product-floater-visual" id="pmVisual" style="margin:0 auto 8px auto;"></div><div class="color-swatches-row" id="pmColorRow" style="margin-bottom:8px;"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" id="pmAddCartBtn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
@@ -3146,46 +3200,45 @@ async function dispatchInvoiceAutomatically(order) {
     } catch (e) {}
 }
 
-async function submitDirectStoreOrder() {
-    if (cart.length === 0) { showToast('أضف قطعة واحدة على الأقل أولاً'); return; }
-    const clientName = document.getElementById('merchantNameInput').value.trim();
-    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
-    const clientEmail = (document.getElementById('clientEmailInput')?.value || '').trim();
-    const clientCity = document.getElementById('clientCityInput').value.trim();
-    const nationalPostal = document.getElementById('nationalPostalInput').value.trim();
-    const nationalStreet = document.getElementById('nationalStreetInput').value.trim();
-    const fullAddress = formatNationalAddress(clientCity, nationalPostal, nationalStreet);
-    const paymentMethod = document.getElementById('paymentMethodSelect').value;
-    const transferRef = document.getElementById('transferRefInput').value.trim();
-    const pkg = document.getElementById('packagingOption').value;
-    const shippingCarrier = document.getElementById('shippingCarrierSelect')?.value || 'سمسا إكسبرس';
-    const refCode = document.getElementById('referralInputCode').value.trim();
-    const giftEnabled = Boolean(document.getElementById('giftEnableCheckbox')?.checked);
-    const giftRecipient = (document.getElementById('giftRecipientInput')?.value || '').trim();
-    const giftMessage = (document.getElementById('giftMessageInput')?.value || '').trim();
-    if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
+async function createAndPersistStoreOrder(payload) {
+    const orderItems = JSON.parse(JSON.stringify(payload.items || []));
+    const totalItems = orderItems.reduce((s, i) => s + (Number(i.qty) || 1), 0);
+    const subtotal = orderItems.reduce((s, i) => s + ((Number(i.price) || 0) * (Number(i.qty) || 1)), 0);
+    const vipDiscountPct = activeVipMember ? Number(activeVipMember.discount || 0) : 0;
+    const discountAmount = Math.round((subtotal * vipDiscountPct) / 100);
+    const afterDiscount = Math.max(0, subtotal - discountAmount);
+    const shippingCarrier = payload.shippingCarrier || 'سمسا إكسبرس';
+    const shippingFee = getShippingFee(shippingCarrier, afterDiscount);
+    const finalTotal = afterDiscount + shippingFee;
 
-    const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
     const randCode = Math.floor(100000 + Math.random() * 900000);
-    const invoiceNo = 'EZ-' + randCode, todayStr = new Date().toLocaleDateString('ar-SA');
+    const invoiceNo = 'EZ-' + randCode;
+    const todayStr = new Date().toLocaleDateString('ar-SA');
     const waybillNo = 'AWB-' + randCode + '-' + Math.floor(10 + Math.random() * 89);
     const nfcSerial = 'EZWA-' + randCode;
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
     const shippingWeight = `${(Math.max(1, totalItems) * 0.45).toFixed(2)} كجم`;
-    const { subtotal, vipDiscountPct, discountAmount, shippingFee, finalTotal } = getCartPricing();
-    const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
+
+    const fullAddress = formatNationalAddress(payload.clientCity, payload.nationalPostal || '', payload.nationalStreet || '');
+    const paymentMethod = payload.paymentMethod || 'تحويل بنكي مباشر (الراجحي)';
+    const transferRef = payload.transferRef || '';
+    const receiptNote = payload.receiptFileName ? ` | إيصال مرفق: ${payload.receiptFileName}` : '';
     const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
     const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
     const isCod = paymentMethod.includes('عند الاستلام');
+    const giftEnabled = Boolean(payload.giftEnabled);
+    const giftRecipient = (payload.giftRecipient || '').trim();
+    const giftMessage = (payload.giftMessage || '').trim();
 
     const orderRecord = {
         invoiceNo, waybillNo, nfcSerial, shippingCarrier, shippingStatus: 'تم إصدار البوليصة', shippingWeight, shippingFee,
-        date: todayStr, clientName, clientEmail, clientPhone, clientCity, nationalPostal, nationalStreet,
+        date: todayStr, clientName: payload.clientName, clientEmail: payload.clientEmail || '', clientPhone: payload.clientPhone,
+        clientCity: payload.clientCity, nationalPostal: payload.nationalPostal || '', nationalStreet: payload.nationalStreet || '',
         fullAddress, paymentMethod: paymentLabel, isBankTransfer: !isCod,
-        receiptImageUrl: uploadedReceiptUrl || '',
+        receiptImageUrl: payload.receiptImageUrl || '',
         giftEnabled, giftRecipient, giftMessage,
-        packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'),
-        vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal
+        packaging: payload.packaging || 'تغليف عِزوة الفاخر',
+        referral: payload.referral || (activeVipMember ? activeVipMember.id : 'لا يوجد'),
+        vipInfo, items: orderItems, totalItems, subtotal, discountAmount, totalPrice: finalTotal
     };
 
     orderRecord.items.forEach(cartItem => {
@@ -3208,8 +3261,8 @@ async function submitDirectStoreOrder() {
         title: `إصدار عِزوة الموثّق — ${orderRecord.items[0]?.nameAr || 'عِزوة'}`,
         modelNo: orderRecord.items.map(i => i.modelNo || '-').join(' ، '),
         piece: modelsListStr,
-        ownerName: (giftEnabled && giftRecipient) ? giftRecipient : clientName,
-        buyerName: clientName,
+        ownerName: (giftEnabled && giftRecipient) ? giftRecipient : payload.clientName,
+        buyerName: payload.clientName,
         isGift: giftEnabled,
         giftMessage,
         date: todayStr
@@ -3218,12 +3271,41 @@ async function submitDirectStoreOrder() {
 
     try {
         await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, رقم_البوليصة: waybillNo, شهادة_NFC: nfcSerial, شركة_الشحن: shippingCarrier, رسوم_الشحن: shippingFee === 0 ? 'مجاني' : `${shippingFee} ر.س`, القطع_والموديلات: modelsListStr, اسم_العميل: clientName, بريد_العميل: clientEmail || 'غير محدد', رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, رابط_الإيصال: uploadedReceiptUrl || 'لا يوجد', التغليف: pkg, إهداء_الى: giftEnabled ? `${giftRecipient} (${giftMessage})` : 'لا', عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${payload.clientName}`, رقم_الفاتورة: invoiceNo, رقم_البوليصة: waybillNo, شهادة_NFC: nfcSerial, شركة_الشحن: shippingCarrier, رسوم_الشحن: shippingFee === 0 ? 'مجاني' : `${shippingFee} ر.س`, القطع_والموديلات: modelsListStr, اسم_العميل: payload.clientName, بريد_العميل: payload.clientEmail || 'غير محدد', رقم_الجوال: payload.clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, رابط_الإيصال: payload.receiptImageUrl || 'لا يوجد', التغليف: orderRecord.packaging, إهداء_الى: giftEnabled ? `${giftRecipient} (${giftMessage})` : 'لا', عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
         });
     } catch (e) {}
 
     savedOrders.unshift(orderRecord);
     await persistOrdersState();
+    return orderRecord;
+}
+
+async function submitDirectStoreOrder() {
+    if (cart.length === 0) { showToast('أضف قطعة واحدة على الأقل أولاً'); return; }
+    const clientName = document.getElementById('merchantNameInput').value.trim();
+    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
+    const clientEmail = (document.getElementById('clientEmailInput')?.value || '').trim();
+    const clientCity = document.getElementById('clientCityInput').value.trim();
+    const nationalPostal = document.getElementById('nationalPostalInput').value.trim();
+    const nationalStreet = document.getElementById('nationalStreetInput').value.trim();
+    const paymentMethod = document.getElementById('paymentMethodSelect').value;
+    const transferRef = document.getElementById('transferRefInput').value.trim();
+    const pkg = document.getElementById('packagingOption').value;
+    const shippingCarrier = document.getElementById('shippingCarrierSelect')?.value || 'سمسا إكسبرس';
+    const refCode = document.getElementById('referralInputCode').value.trim();
+    const giftEnabled = Boolean(document.getElementById('giftEnableCheckbox')?.checked);
+    const giftRecipient = (document.getElementById('giftRecipientInput')?.value || '').trim();
+    const giftMessage = (document.getElementById('giftMessageInput')?.value || '').trim();
+    if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
+
+    const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
+    const orderRecord = await createAndPersistStoreOrder({
+        items: cart,
+        clientName, clientEmail, clientPhone, clientCity, nationalPostal, nationalStreet,
+        paymentMethod, transferRef, packaging: pkg, shippingCarrier, referral: refCode,
+        giftEnabled, giftRecipient, giftMessage,
+        receiptFileName: uploadedReceiptName, receiptImageUrl: uploadedReceiptUrl
+    });
 
     cart = []; uploadedReceiptName = ''; uploadedReceiptUrl = '';
     const recInput = document.getElementById('transferReceiptInput');
