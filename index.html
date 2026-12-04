@@ -106,7 +106,6 @@ body{
     100% { transform: translateY(-95px) translateX(var(--dx, 10px)) scale(1.15); opacity: 0; }
 }
 
-/* شاشة الترحيب الهولوجرامية الافتتاحية */
 .holo-welcome-overlay{
     position:fixed;inset:0;z-index:4500;
     background:#050507;
@@ -173,7 +172,6 @@ body{
 }
 .holo-welcome-actions{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}
 
-/* عرض الصورة الهولوجرامية 201918.png بحركة وماسح ضوئي وذرات متطايرة */
 .ezwa-photo-holo-stage{
     position:relative;
     width:100%;
@@ -587,7 +585,8 @@ body{
 .zoom-story-card strong{color:var(--gold-light);}
 .fabric-hotspot-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(16,16,20,0.92);border:1px solid var(--gold-primary);color:var(--gold-light);padding:3px 11px;border-radius:14px;font-size:9.3px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:10;}
 .zoom-bottom-controls{width:min(94vw,430px);display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;z-index:3620;}
-.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
+.zoom-action-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.tool-pill-btn{background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.45);color:#e2e8f0;padding:7px 4px;border-radius:11px;font-size:9.5px;font-weight:800;cursor:pointer;text-align:center;transition:all 0.2s;}
 .tool-pill-btn.active{border-color:var(--gold-light);background:rgba(212,175,55,0.22);color:var(--gold-light);}
 
 .bank-transfer-box{display:none;background:rgba(16,16,20,0.92);border:1px solid rgba(212,175,55,0.55);border-radius:14px;padding:10px 12px;margin-bottom:9px;text-align:start;}
@@ -800,7 +799,6 @@ body{
     </footer>
 </div>
 
-<!-- نافذة الشاشة التفاعلية المنبثقة -->
 <div class="holo-modal-overlay" id="holoScreenModal" onclick="closeHoloScreenModal()">
     <div class="screen-modal-box" id="ezwaHoloStage" onclick="event.stopPropagation()">
         <div class="screen-top-controls">
@@ -829,7 +827,6 @@ body{
     </div>
 </div>
 
-<!-- نافذة بطاقة تميّز VIP -->
 <div class="holo-modal-overlay" id="vipCardModal" onclick="closeModal('vipCardModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -854,16 +851,12 @@ body{
     </div>
 </div>
 
-<!-- نافذة توقيع الزوار والتقييم -->
 <div class="holo-modal-overlay" id="guestbookModal" onclick="closeModal('guestbookModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>✍️ توقيع الزوار والتقييم</h3><button type="button" class="close-x" onclick="closeModal('guestbookModal')">×</button></div><div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;"><div class="admin-field"><label>الاسم *:</label><input type="text" id="gbNameInput"></div><div class="admin-field"><label>التقييم:</label><select id="gbRatingSelect"><option value="★★★★★">★★★★★</option><option value="★★★★☆">★★★★☆</option></select></div></div><div class="admin-field"><label>رسالتك:</label><input type="text" id="gbNoteInput"></div><div class="admin-field"><label>توقيعك:</label><div class="sig-canvas-wrap"><canvas id="visitorSigCanvas" width="350" height="105"></canvas><button type="button" class="sig-clear-btn" onclick="clearVisitorSignature()">مسح</button></div></div><button type="button" class="primary-holo-btn" onclick="saveVisitorGuestbook()">حفظ التوقيع ◈</button><div class="guestbook-feed" id="guestbookFeed"></div></div></div>
 
-<!-- نافذة تصميم خاص -->
 <div class="holo-modal-overlay" id="customOrderModal" onclick="closeModal('customOrderModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🎨 تصميم حسب الطلب (NFC)</h3><button type="button" class="close-x" onclick="closeModal('customOrderModal')">×</button></div><form onsubmit="submitCustomApparelOrder(event)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>القطعة *:</label><select id="coType"><option value="تيشيرت بوكس فيت مخصص">تيشيرت بوكس فيت</option><option value="هودي أوفرسايز مخصص">هودي أوفرسايز</option></select></div><div class="admin-field"><label>المقاس *:</label><select id="coSize"><option value="S">S</option><option value="M">M</option><option value="L" selected>L</option><option value="XL">XL</option></select></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>اللون *:</label><input type="text" id="coColor" required></div><div class="admin-field"><label>محتوى NFC:</label><select id="coMediaType"><option value="مقطع فيديو لمناسبة">فيديو مناسبة</option><option value="تهنئة صوتية (بدون موسيقى)">تهنئة صوتية</option></select></div></div><div class="admin-field"><label>رابط الفيديو أو التهنئة الصوتية:</label><input type="text" id="coMediaLink"></div><div class="admin-field"><label>تفاصيل التصميم *:</label><textarea id="coNotes" rows="2" required></textarea></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>الاسم *:</label><input type="text" id="coClientName" required></div><div class="admin-field"><label>الجوال *:</label><input type="tel" id="coClientPhone" required style="direction:ltr;"></div></div><button type="submit" class="primary-holo-btn" id="coSubmitBtn">إرسال الطلب ◈</button></form></div></div>
 
-<!-- نافذة خزانة المقتنين -->
 <div class="holo-modal-overlay" id="collectorVaultModal" onclick="closeModal('collectorVaultModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>🏛️ خزانة المقتنين وتوثيق الملكية</h3><button type="button" class="close-x" onclick="closeModal('collectorVaultModal')">×</button></div><div class="admin-field"><label>الرقم التسلسلي (مثال: EZWA-001):</label><div style="display:flex;gap:6px;"><input type="text" id="vaultSerialInput" style="direction:ltr;text-transform:uppercase;"><button type="button" class="primary-holo-btn" style="width:auto;padding:0 16px;" onclick="verifyCollectorSerial()">تحقق</button></div></div><div class="vault-result-card" id="vaultResultCard"><div style="font-size:12px;font-weight:900;color:var(--gold-light);" id="vaultEditionTitle"></div><div style="font-size:11px;color:#e2e8f0;margin-top:4px;line-height:1.6;" id="vaultEditionDetails"></div></div></div></div>
 
-<!-- نافذة معاينة القطعة -->
 <div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="closeZoomLightbox()">
     <div class="zoom-top-bar" onclick="event.stopPropagation()">
         <div class="zoom-title-pill" id="zoomTitlePill">معاينة</div>
@@ -890,10 +883,9 @@ body{
         </button>
     </div>
 </div>
-<!-- نافذة سياسة الاسترجاع -->
+
 <div class="holo-modal-overlay" id="returnPolicyModal" onclick="closeModal('returnPolicyModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3>📜 سياسة الاستبدال والاسترجاع</h3><button type="button" class="close-x" onclick="closeModal('returnPolicyModal')">×</button></div><ul class="policy-list"><li><strong>المدة:</strong> الاسترجاع <strong>3 أيام</strong> والاستبدال <strong>7 أيام</strong> من الاستلام.</li><li><strong>الحالة:</strong> القطعة غير ملبوسة مع سلامة NFC والتغليف الأصلي.</li><li><strong>الطلبات الخاصة:</strong> لا يشملها الاستبدال أو الاسترجاع إلا لعيب مصنعي.</li></ul><button type="button" class="primary-holo-btn" style="margin-top:10px;" onclick="closeModal('returnPolicyModal')">فهمت ذلك ◈</button></div></div>
 
-<!-- نافذة المضيف الهولوجرامي التفاعلي -->
 <div class="holo-modal-overlay" id="aiModal" onclick="closeAiModal()"><div class="holo-projected-box ai-theme" onclick="event.stopPropagation()"><div class="modal-top"><h3>◈ المضيف الهولوجرامي التفاعلي</h3><button type="button" class="close-x" onclick="closeAiModal()">×</button></div>
 
 <div class="ezwa-photo-holo-stage" id="hostPhotoHoloStage"
@@ -916,19 +908,14 @@ body{
 
 <div class="voice-controls-row"><button type="button" class="mic-speak-btn" id="micSpeakBtn" onclick="startVoiceRecognition()"><span>🎤</span><span id="micBtnLabel">تحدّث بصوتك</span></button><button type="button" class="mute-toggle-btn" id="muteToggleBtn" onclick="toggleVoiceMute()">🔊</button></div></div></div>
 
-<!-- نافذة تفاصيل المنتج -->
 <div class="holo-modal-overlay" id="productModal" onclick="closeModal('productModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pmTitle">القطعة</h3><button type="button" class="close-x" onclick="closeModal('productModal')">×</button></div><div class="product-floater-visual" id="pmVisual" style="margin:0 auto 10px auto;"></div><div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold-light);margin-bottom:6px;" id="pmSizeLabel">اختر المقاس:</div><div class="size-selector-row" id="pmSizesRow"></div><div class="detail-specs" id="pmSpecs"></div><div class="qty-row"><span style="font-size:12px;" id="pmQtyLabel">الكمية:</span><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeModalQty(-1)">−</button><span id="pmQtyVal" style="font-family:'Orbitron',sans-serif;font-weight:900;color:var(--gold-light);">1</span><button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button></div></div><button type="button" class="primary-holo-btn" onclick="addCurrentProductToCart()"><span>➕</span><span id="pmAddBtnText">إضافة للسلة</span></button></div></div>
 
-<!-- نافذة السلة والطلب -->
-<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
+<div class="holo-modal-overlay" id="cartModal" onclick="closeModal('cartModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="cmTitle">سلة مشتريات عِزوة</h3><button type="button" class="close-x" onclick="closeModal('cartModal')">×</button></div><div id="cartItemsContainer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><div class="admin-field"><label>الاسم الكامل *:</label><input type="text" id="merchantNameInput" required></div><div class="admin-field"><label>رقم الجوال *:</label><input type="tel" id="clientPhoneInput" required style="direction:ltr;"></div></div><div class="admin-field"><label>البريد الإلكتروني لإرسال الفاتورة (اختياري):</label><input type="email" id="clientEmailInput" placeholder="name@example.com" style="direction:ltr;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>المدينة والحي *:</label><input type="text" id="clientCityInput" required></div><div class="admin-field"><label>الرمز البريدي:</label><input type="text" id="nationalPostalInput" maxlength="5" inputmode="numeric" style="direction:ltr;text-align:center;"></div></div><div class="admin-field"><label>الشارع ورقم المبنى (العنوان الوطني):</label><input type="text" id="nationalStreetInput"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-field"><label>طريقة الدفع:</label><select id="paymentMethodSelect" onchange="toggleBankTransferDetails()"><option value="تحويل بنكي مباشر (الراجحي)">تحويل بنكي (الراجحي)</option><option value="الدفع عند الاستلام / التنسيق">الدفع عند الاستلام</option></select></div><div class="admin-field"><label>التغليف:</label><select id="packagingOption"><option value="تغليف عِزوة الفاخر">تغليف عِزوة الفاخر</option><option value="برواز الصورة المبتكر (إهداء)">برواز الصورة المبتكر</option></select></div></div><div class="bank-transfer-box active" id="bankTransferBox"><div class="bank-layout-flex"><div class="bank-info-col"><div class="bank-detail-line"><strong>البنك:</strong> مصرف الراجحي</div><div class="bank-detail-line"><strong>المستفيد:</strong> يوسف محمد سعد بن رشود إدارة وتنشيط المبيعات</div><div class="bank-detail-line"><strong>الوثيقة:</strong> <span dir="ltr">FL-749408046</span></div></div><div class="bank-qr-panel"><img id="cartBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR"><span>QR الآيبان</span></div></div><div class="iban-copy-row"><span class="iban-code-str" id="uiBankIban">SA6280000448608016270480</span><button type="button" class="copy-iban-btn" onclick="copyBankIban()">نسخ الآيبان</button></div><div class="admin-field" style="margin-bottom:0;margin-top:6px;"><label>رقم مرجع التحويل (اختياري):</label><input type="text" id="transferRefInput" style="direction:ltr;"></div><div class="admin-field" style="margin-bottom:0;margin-top:8px;"><label>إرفاق صورة إيصال التحويل (اختياري):</label><input type="file" id="transferReceiptInput" accept="image/*" style="font-size:11px;padding:6px;" onchange="previewReceiptFile(event)"><div id="receiptFileStatus" style="font-size:10px;color:#f5d69c;margin-top:4px;display:none;"></div></div><div style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.5;">◈ لتأكيد أسرع: أرفق صورة الإيصال أو أرسلها مباشرة عبر واتساب بعد إصدار الفاتورة.</div></div><div class="admin-field"><label>كود الإحالة / عضوية VIP (اختياري):</label><input type="text" id="referralInputCode" style="direction:ltr;text-transform:uppercase;" onchange="applyReferralOrVipFromCart()"></div><div id="cartDiscountSummary" style="display:none;justify-content:space-between;align-items:center;padding:6px 4px;font-size:11.5px;color:#34d399;font-weight:800;"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px solid rgba(212,175,55,0.3);"><span style="font-size:12px;">الإجمالي النهائي:</span><span style="font-size:16px;font-weight:900;color:var(--gold-light);" id="cmGrandTotal">0 ر.س</span></div><button type="button" class="primary-holo-btn" id="submitOrderBtn" onclick="submitDirectStoreOrder()"><span>🧾</span><span id="cmSendWaBtn">تأكيد الطلب وإصدار الفاتورة ◈</span></button></div></div>
 
-<!-- نافذة الفاتورة -->
 <div class="holo-modal-overlay" id="invoiceModal" onclick="closeModal('invoiceModal')"><div class="holo-projected-box" onclick="event.stopPropagation()"><div class="modal-top no-print"><h3>✅ فاتورة الطلب</h3><button type="button" class="close-x" onclick="closeModal('invoiceModal')">×</button></div><div class="invoice-holo-sheet" id="invoicePrintArea"><div class="inv-header-row"><div><div style="font-size:16px;font-weight:900;color:var(--gold-light);">عِـزوة — EZWA</div><div style="font-size:9.5px;color:#cbd5e1;">وثيقة العمل الحر: <strong dir="ltr">FL-749408046</strong></div></div><div style="text-align:end;"><div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold-primary);" id="invNumberTag">#EZ-1001</div><div style="font-size:10px;" id="invDateTag">2026-12-01</div></div></div><div class="inv-meta-grid"><div><strong>العميل:</strong> <span id="invClientName">-</span></div><div><strong>الجوال:</strong> <span dir="ltr" id="invClientPhone">-</span></div><div style="grid-column:1 / -1;"><strong>العنوان الوطني:</strong> <span id="invClientAddressFull">-</span></div><div><strong>التغليف:</strong> <span id="invPackaging">-</span></div><div><strong>الدفع:</strong> <span id="invPaymentMethod">-</span></div><div id="invVipLine" style="grid-column:1 / -1;display:none;color:var(--gold-light);font-weight:800;"></div><div id="invBankSummaryRow" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px dashed rgba(212,175,55,0.25);"><div><div style="font-size:10px;color:var(--gold-light);font-weight:800;">مصرف الراجحي — IBAN</div><div dir="ltr" style="font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold-light);">SA6280000448608016270480</div></div><img id="invBankQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=D4AF37&bgcolor=070709&data=SA6280000448608016270480" alt="QR" style="width:54px;height:54px;border-radius:6px;border:1px solid rgba(212,175,55,0.45);"></div></div><table class="inv-items-table"><thead><tr><th>القطعة والمقاس</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody id="invItemsTbody"></tbody></table><div class="inv-total-banner"><span>الإجمالي المستحق:</span><span id="invGrandTotalVal">0 ر.س</span></div></div><div class="no-print" style="margin-top:10px;"><button type="button" class="primary-holo-btn" onclick="window.print()"><span>🖨️</span><span>طباعة / حفظ الفاتورة (PDF)</span></button><button type="button" class="cyan-holo-btn" id="invWaShareBtn"><span>💬</span><span>إرسال الفاتورة والإيصال عبر واتساب</span></button></div></div></div>
 
-<!-- نافذة قفل الإدارة ولوحة التحكم -->
 <div class="holo-modal-overlay" id="pinModal" onclick="closeModal('pinModal')"><div class="holo-projected-box" style="max-width:340px;text-align:center;" onclick="event.stopPropagation()"><div class="modal-top"><h3 id="pinModalTitle">قفل الإدارة</h3><button type="button" class="close-x" onclick="closeModal('pinModal')">×</button></div><form onsubmit="verifyAdminPin(event)"><div class="admin-field"><input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" style="text-align:center;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:8px;"></div><div id="pinErr" style="color:#f87171;font-size:11px;display:none;margin-bottom:8px;">الرقم السري غير صحيح</div><button type="submit" class="primary-holo-btn">فتح</button></form></div></div>
 
-<!-- نافذة إدارة المتجر (الطلبات + إصدار وإدارة بطاقات VIP) -->
 <div class="holo-modal-overlay" id="storeMgmtModal" onclick="closeModal('storeMgmtModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -959,7 +946,6 @@ body{
     </div>
 </div>
 
-<!-- نافذة لوحة التحكم (إضافة وتعديل المنتجات والوصول المبكر وإعدادات المتجر) -->
 <div class="holo-modal-overlay" id="controlPanelModal" onclick="closeModal('controlPanelModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -1010,7 +996,6 @@ body{
     </div>
 </div>
 
-<!-- نافذة تعديل قطعة قائمة وصورها -->
 <div class="holo-modal-overlay" id="editProductModal" onclick="closeModal('editProductModal')">
     <div class="holo-projected-box" onclick="event.stopPropagation()">
         <div class="modal-top">
@@ -1048,7 +1033,9 @@ body{
         </form>
     </div>
 </div>
+
 <div class="toast-notification" id="toastBox">تم التنفيذ بنجاح</div>
+
 <script>
 const STORE_CONFIG = {
     storeId: "ezwa_main",
@@ -1068,6 +1055,7 @@ const STORE_CONFIG = {
     bankIban: "SA6280000448608016270480"
 };
 
+const EZWA_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHe_BfRw0c9641qhNr8tDJubdJ7o42pyZkUbV7jfTKAkRzz5ffWgilGpCDcl-sKR7G-Q/exec";
 const EZWA_HOLO_CHARACTER_IMG = "201918.png";
 
 function getCloudBaseUrl() {
@@ -1205,13 +1193,10 @@ function attachDeviceImageUploaders() {
 let holoWelcomeTimer = null;
 let holoVoiceStarted = false;
 let holoVoiceFinished = false;
-
-const EZWA_WELCOME_VOICE_FILE = "";
 const HOLO_WELCOME_PHRASE = "أهلاً بك في عِزوة… اكتشف بُعداً جديداً للأناقة لم يسبق له مثيل حيث يلتقي وقار الهوية بقوّة التفاصيل";
-
 let ezwaWelcomeAudio = null;
 
-function playHoloCuteRobotBlip(steps = 2) {
+function playHoloCuteRobotBlip(steps = 3) {
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -1240,67 +1225,6 @@ function playHoloCuteRobotBlip(steps = 2) {
             osc.stop(startAt + 0.095);
         }
     } catch (e) {}
-}
-
-function stopHoloWelcomeVoice() {
-    if (ezwaWelcomeAudio) {
-        try {
-            ezwaWelcomeAudio.pause();
-            ezwaWelcomeAudio.currentTime = 0;
-        } catch (e) {}
-        ezwaWelcomeAudio = null;
-    }
-    try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    } catch (e) {}
-}
-
-function speakHoloWelcome(forceReplay = false) {
-    if (typeof isVoiceMuted !== 'undefined' && isVoiceMuted) return;
-    if (!forceReplay && (holoVoiceStarted || holoVoiceFinished)) return;
-
-    if (forceReplay) {
-        stopHoloWelcomeVoice();
-        holoVoiceStarted = false;
-        holoVoiceFinished = false;
-    }
-
-    holoVoiceStarted = true;
-    playHoloCuteRobotBlip(2);
-
-    if (!('speechSynthesis' in window)) {
-        setTimeout(() => {
-            holoVoiceFinished = true;
-            if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
-        }, 2200);
-        return;
-    }
-
-    try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(HOLO_WELCOME_PHRASE);
-        utter.lang = 'ar-SA';
-        utter.rate = 1.14;
-        utter.pitch = 1.65;
-
-        const voices = window.speechSynthesis.getVoices() || [];
-        const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-        if (arVoice) utter.voice = arVoice;
-
-        utter.onend = () => {
-            holoVoiceFinished = true;
-            setTimeout(() => {
-                if (typeof dismissHoloWelcome === 'function') dismissHoloWelcome();
-            }, 500);
-        };
-        utter.onerror = () => {
-            holoVoiceStarted = false;
-        };
-
-        window.speechSynthesis.speak(utter);
-    } catch (e) {
-        holoVoiceStarted = false;
-    }
 }
 
 function stopHoloWelcomeVoice() {
@@ -1362,8 +1286,10 @@ function speakHoloWelcome(forceReplay = false) {
     } catch (e) {
         holoVoiceStarted = false;
     }
-}function dismissHoloWelcome() {
-    if (typeof holoWelcomeTimer !== 'undefined' && holoWelcomeTimer) {
+}
+
+function dismissHoloWelcome() {
+    if (holoWelcomeTimer) {
         clearTimeout(holoWelcomeTimer);
         holoWelcomeTimer = null;
     }
@@ -1383,7 +1309,7 @@ window.addEventListener('pointerdown', () => {
 function applyCustomHoloAvatar(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (typeof holoWelcomeTimer !== 'undefined' && holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
+    if (holoWelcomeTimer) clearTimeout(holoWelcomeTimer);
     const url = URL.createObjectURL(file);
     const mediaHtml = file.type.startsWith('video/')
         ? `<video src="${url}" autoplay loop muted playsinline class="avatar-real" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;"></video>`
@@ -2068,7 +1994,9 @@ function speakAiVoice(plainText) {
     } catch (e) {
         setHostSpeakingPulse(false);
     }
-}function stopAiVoice() {
+}
+
+function stopAiVoice() {
     setHostSpeakingPulse(false);
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('voiceWaveBars').classList.remove('speaking'); } catch (e) {}
 }
@@ -2516,116 +2444,6 @@ function openCartModal() {
 }
 function removeCartItem(i) { cart.splice(i, 1); openCartModal(); }
 
-async function submitDirectStoreOrder() {
-    if (cart.length === 0) { showToast('أضف قطعة واحدة على الأقل أولاً'); return; }
-    const clientName = document.getElementById('merchantNameInput').value.trim();
-    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
-    const clientCity = document.getElementById('clientCityInput').value.trim();
-    const nationalPostal = document.getElementById('nationalPostalInput').value.trim();
-    const nationalStreet = document.getElementById('nationalStreetInput').value.trim();
-    const fullAddress = formatNationalAddress(clientCity, nationalPostal, nationalStreet);
-    const paymentMethod = document.getElementById('paymentMethodSelect').value;
-    const transferRef = document.getElementById('transferRefInput').value.trim();
-    const pkg = document.getElementById('packagingOption').value;
-    const refCode = document.getElementById('referralInputCode').value.trim();
-    if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
-
-    const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
-    const invoiceNo = 'EZ-' + Math.floor(100000 + Math.random() * 900000), todayStr = new Date().toLocaleDateString('ar-SA');
-    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-    const { subtotal, vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
-    const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
-    const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
-    const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
-    const orderRecord = { invoiceNo, date: todayStr, clientName, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
-
-    try {
-        await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
-        });
-    } catch (e) {}
-
-    savedOrders.unshift(orderRecord);
-    try { localStorage.setItem('ezwa_store_orders_v1', JSON.stringify(savedOrders)); } catch(e) {}
-
-    cart = []; uploadedReceiptName = '';
-    const recInput = document.getElementById('transferReceiptInput');
-    const recStatus = document.getElementById('receiptFileStatus');
-    if (recInput) recInput.value = '';
-    if (recStatus) recStatus.style.display = 'none';
-
-    updateCartUI(); btn.disabled = false; closeModal('cartModal'); showGeneratedInvoice(orderRecord);
-}
-
-function formatSaudiPhoneForWa(phoneRaw) {
-    const digits = String(phoneRaw || '').replace(/\D+/g, '');
-    if (!digits) return '';
-    if (digits.startsWith('966')) return digits;
-    if (digits.startsWith('05') && digits.length === 10) return '966' + digits.slice(1);
-    if (digits.startsWith('5') && digits.length === 9) return '966' + digits;
-    return digits;
-}
-
-function buildInvoiceTextSummary(order) {
-    const receiptReminder = order.isBankTransfer ? '\n*(مرفق صورة إيصال التحويل البنكي)*' : '';
-    const vipPart = order.vipInfo ? `\nعضوية VIP: ${order.vipInfo}` : '';
-    const itemsLines = Array.isArray(order.items) && order.items.length
-        ? '\nالقطع:\n' + order.items.map(i => `• ${i.nameAr} (${i.size}) × ${i.qty} = ${i.qty * i.price} ر.س`).join('\n')
-        : '';
-    return `*فاتورة عِزوة* #${order.invoiceNo}\nالتاريخ: ${order.date || ''}\nالعميل: ${order.clientName}\nالجوال: ${order.clientPhone || '-'}\nالعنوان الوطني: ${order.fullAddress || '-'}${itemsLines}\nالدفع: ${order.paymentMethod || 'تحويل بنكي (الراجحي)'}${vipPart}\nالإجمالي: ${order.totalPrice} ر.س${receiptReminder}`;
-}
-
-async function sendInvoiceToClientEmail(order) {
-    const endpoint = (STORE_CONFIG.formspreeEndpoint || '').trim();
-    if (!endpoint) {
-        showToast('رابط إرسال البريد غير مضبوط في إعدادات المتجر');
-        return;
-    }
-
-    let clientEmail = (order.clientEmail || order.email || '').trim();
-    if (!clientEmail) {
-        clientEmail = (prompt('أدخل البريد الإلكتروني للعميل لإرسال نسخة الفاتورة:') || '').trim();
-    }
-    if (!clientEmail || !clientEmail.includes('@')) {
-        showToast('يرجى إدخال بريد إلكتروني صحيح');
-        return;
-    }
-
-    try {
-        showToast('جاري إرسال الفاتورة إلى البريد الإلكتروني...');
-        const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                email: clientEmail,
-                subject: `فاتورة عِزوة #${order.invoiceNo}`,
-                invoiceNo: order.invoiceNo,
-                date: order.date || '',
-                clientName: order.clientName,
-                clientPhone: order.clientPhone || '',
-                fullAddress: order.fullAddress || '',
-                paymentMethod: order.paymentMethod || '',
-                packaging: order.packaging || '',
-                totalPrice: order.totalPrice,
-                message: buildInvoiceTextSummary(order).replace(/\*/g, '')
-            })
-        });
-        if (res.ok) {
-            order.clientEmail = clientEmail;
-            showToast(`تم إرسال الفاتورة إلى ${clientEmail}`);
-        } else {
-            showToast('تعذّر إرسال البريد حالياً، تحقق من إعداد Formspree');
-        }
-    } catch (e) {
-        showToast('حدث خطأ أثناء إرسال البريد الإلكتروني');
-    }
-}
-
-const EZWA_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHe_BfRw0c9641qhNr8tDJubdJ7o42pyZkUbV7jfTKAkRzz5ffWgilGpCDcl-sKR7G-Q/exec";
-
 function formatSaudiPhoneForWa(phoneRaw) {
     const digits = String(phoneRaw || '').replace(/\D+/g, '');
     if (!digits) return '';
@@ -2657,16 +2475,62 @@ async function dispatchInvoiceAutomatically(order) {
                 clientName: order.clientName || '',
                 clientEmail: (order.clientEmail || order.email || '').trim(),
                 clientPhone: order.clientPhone || '',
+                clientWaPhone: formatSaudiPhoneForWa(order.clientPhone),
                 fullAddress: order.fullAddress || '',
                 packaging: order.packaging || '',
                 paymentMethod: order.paymentMethod || 'تحويل بنكي (الراجحي)',
                 vipInfo: order.vipInfo || '',
                 isBankTransfer: order.isBankTransfer !== false,
                 totalPrice: order.totalPrice || 0,
-                items: Array.isArray(order.items) ? order.items : []
+                items: Array.isArray(order.items) ? order.items : [],
+                summaryText: buildInvoiceTextSummary(order)
             })
         });
     } catch (e) {}
+}
+
+async function submitDirectStoreOrder() {
+    if (cart.length === 0) { showToast('أضف قطعة واحدة على الأقل أولاً'); return; }
+    const clientName = document.getElementById('merchantNameInput').value.trim();
+    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
+    const clientEmail = (document.getElementById('clientEmailInput')?.value || '').trim();
+    const clientCity = document.getElementById('clientCityInput').value.trim();
+    const nationalPostal = document.getElementById('nationalPostalInput').value.trim();
+    const nationalStreet = document.getElementById('nationalStreetInput').value.trim();
+    const fullAddress = formatNationalAddress(clientCity, nationalPostal, nationalStreet);
+    const paymentMethod = document.getElementById('paymentMethodSelect').value;
+    const transferRef = document.getElementById('transferRefInput').value.trim();
+    const pkg = document.getElementById('packagingOption').value;
+    const refCode = document.getElementById('referralInputCode').value.trim();
+    if (!clientName || !clientPhone || !clientCity) { showToast('يرجى إدخال الاسم والجوال والمدينة'); return; }
+
+    const btn = document.getElementById('submitOrderBtn'); btn.disabled = true;
+    const invoiceNo = 'EZ-' + Math.floor(100000 + Math.random() * 900000), todayStr = new Date().toLocaleDateString('ar-SA');
+    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+    const { subtotal, vipDiscountPct, discountAmount, finalTotal } = getCartPricing();
+    const receiptNote = uploadedReceiptName ? ` | إيصال مرفق: ${uploadedReceiptName}` : '';
+    const paymentLabel = (transferRef ? `${paymentMethod} (مرجع: ${transferRef})` : paymentMethod) + receiptNote;
+    const vipInfo = activeVipMember ? `${activeVipMember.name} (${activeVipMember.id}) — خصم ${vipDiscountPct}% (−${discountAmount} ر.س)` : '';
+    const orderRecord = { invoiceNo, date: todayStr, clientName, clientEmail, clientPhone, clientCity, nationalPostal, nationalStreet, fullAddress, paymentMethod: paymentLabel, isBankTransfer: paymentMethod.includes('تحويل بنكي'), packaging: pkg, referral: refCode || (activeVipMember ? activeVipMember.id : 'لا يوجد'), vipInfo, items: JSON.parse(JSON.stringify(cart)), totalItems, subtotal, discountAmount, totalPrice: finalTotal };
+
+    try {
+        await fetch(STORE_CONFIG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: `طلب عِزوة (${invoiceNo}) - ${clientName}`, رقم_الفاتورة: invoiceNo, اسم_العميل: clientName, بريد_العميل: clientEmail || 'غير محدد', رقم_الجوال: clientPhone, العنوان_الوطني: fullAddress, طريقة_الدفع: paymentLabel, التغليف: pkg, عضوية_VIP: vipInfo || 'غير مفعلة', الإجمالي_النهائي: `${finalTotal} ر.س` })
+        });
+    } catch (e) {}
+
+    savedOrders.unshift(orderRecord);
+    try { localStorage.setItem('ezwa_store_orders_v1', JSON.stringify(savedOrders)); } catch(e) {}
+
+    cart = []; uploadedReceiptName = '';
+    const recInput = document.getElementById('transferReceiptInput');
+    const recStatus = document.getElementById('receiptFileStatus');
+    const emailInput = document.getElementById('clientEmailInput');
+    if (recInput) recInput.value = '';
+    if (recStatus) recStatus.style.display = 'none';
+    if (emailInput) emailInput.value = '';
+
+    updateCartUI(); btn.disabled = false; closeModal('cartModal'); showGeneratedInvoice(orderRecord);
 }
 
 function showGeneratedInvoice(order) {
@@ -2699,7 +2563,7 @@ function showGeneratedInvoice(order) {
         };
     }
 
-    const dispatchKey = String(order.invoiceNo || '') + '_' + String(order.clientPhone || '');
+    const dispatchKey = String(order.invoiceNo || '') + '_' + String(order.clientPhone || '') + '_' + String(order.clientEmail || '');
     if (order._lastDispatchedKey !== dispatchKey) {
         order._lastDispatchedKey = dispatchKey;
         dispatchInvoiceAutomatically(order);
@@ -2707,6 +2571,7 @@ function showGeneratedInvoice(order) {
 
     document.getElementById('invoiceModal').classList.add('active');
 }
+
 function openPinModal(target = 'store_mgmt') {
     pendingPinTarget = target;
     const title = document.getElementById('pinModalTitle');
@@ -3034,7 +2899,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('pointerdown', onFirstInteraction, { once: true });
     holoWelcomeTimer = setTimeout(dismissHoloWelcome, 9500);
 
-try {
+    try {
         const params = new URLSearchParams(window.location.search);
         const vipParam = params.get('vip');
         if (vipParam) {
@@ -3076,6 +2941,7 @@ const EZWA_PIN_DETAILS = {
         desc: 'طباعة خلفية متقنة بألوان ثابتة وتفاصيل واضحة.'
     }
 };
+
 function openEzwaPinModal(key) {
     const item = EZWA_PIN_DETAILS[key];
     if (!item) return;
@@ -3101,7 +2967,8 @@ function closeEzwaPinModal() {
     document.getElementById('ezwaPinModal').style.display = 'none';
 }
 </script>
-    <div id="ezwaPinModal" onclick="if(event.target===this)closeEzwaPinModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+
+<div id="ezwaPinModal" onclick="if(event.target===this)closeEzwaPinModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;padding:16px;">
     <div style="background:#0f141d;border:1px solid rgba(212,175,55,0.65);border-radius:18px;width:min(92vw,390px);padding:14px;text-align:center;box-shadow:0 0 30px rgba(0,0,0,0.8);">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
             <strong id="ezwaPinTitle" style="color:#f5d076;font-size:0.95rem;">تفصيل القطعة</strong>
